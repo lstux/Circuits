@@ -1,0 +1,80 @@
+/* Les trois niveaux de lecture d'une fiche, sous forme d'encadrés. */
+:root {
+  --circuits-decouvre: #2e9d4a;
+  --circuits-comprends: #1e78c8;
+  --circuits-loin: #8a3fc0;
+  --circuits-materiel: #b07a00;
+}
+
+.md-typeset .admonition.decouvre,
+.md-typeset details.decouvre { border-color: var(--circuits-decouvre); }
+.md-typeset .decouvre > .admonition-title,
+.md-typeset .decouvre > summary { background-color: rgb(46 157 74 / 12%); }
+.md-typeset .decouvre > .admonition-title::before,
+.md-typeset .decouvre > summary::before {
+  background-color: var(--circuits-decouvre);
+  -webkit-mask-image: var(--md-admonition-icon--decouvre);
+          mask-image: var(--md-admonition-icon--decouvre);
+}
+
+.md-typeset .admonition.comprends,
+.md-typeset details.comprends { border-color: var(--circuits-comprends); }
+.md-typeset .comprends > .admonition-title,
+.md-typeset .comprends > summary { background-color: rgb(30 120 200 / 12%); }
+.md-typeset .comprends > .admonition-title::before,
+.md-typeset .comprends > summary::before {
+  background-color: var(--circuits-comprends);
+  -webkit-mask-image: var(--md-admonition-icon--comprends);
+          mask-image: var(--md-admonition-icon--comprends);
+}
+
+.md-typeset .admonition.loin,
+.md-typeset details.loin { border-color: var(--circuits-loin); }
+.md-typeset .loin > .admonition-title,
+.md-typeset .loin > summary { background-color: rgb(138 63 192 / 12%); }
+.md-typeset .loin > .admonition-title::before,
+.md-typeset .loin > summary::before {
+  background-color: var(--circuits-loin);
+  -webkit-mask-image: var(--md-admonition-icon--loin);
+          mask-image: var(--md-admonition-icon--loin);
+}
+
+.md-typeset .admonition.materiel,
+.md-typeset details.materiel { border-color: var(--circuits-materiel); }
+.md-typeset .materiel > .admonition-title,
+.md-typeset .materiel > summary { background-color: rgb(176 122 0 / 12%); }
+.md-typeset .materiel > .admonition-title::before,
+.md-typeset .materiel > summary::before {
+  background-color: var(--circuits-materiel);
+  -webkit-mask-image: var(--md-admonition-icon--materiel);
+          mask-image: var(--md-admonition-icon--materiel);
+}
+
+:root {
+  /* Icônes Material Design (loupe, ampoule, fusée, boîte à outils) */
+  --md-admonition-icon--decouvre: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>');
+  --md-admonition-icon--comprends: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5Z"/></svg>');
+  --md-admonition-icon--loin: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.13 22.19 11.5 18.36c1.57-.58 3.04-1.36 4.4-2.27l-2.77 6.1M5.64 12.5l-3.83-1.63 6.1-2.77C7 9.46 6.22 10.93 5.64 12.5M21.61 2.39S16.66.269 11 5.93c-2.19 2.19-3.5 4.6-4.35 6.71-.28.75-.09 1.57.46 2.13l2.13 2.12c.55.56 1.37.74 2.12.46A19.1 19.1 0 0 0 18.07 13c5.66-5.65 3.54-10.61 3.54-10.61m-7.07 7.07c-.78-.78-.78-2.05 0-2.83s2.05-.78 2.83 0c.77.78.78 2.05 0 2.83-.78.78-2.05.78-2.83 0m-5.66 7.07-1.41-1.41 1.41 1.41M6.24 22l3.64-3.64c-.34-.09-.67-.24-.97-.45L4.83 22h1.41M2 22h1.41l4.77-4.76-1.42-1.41L2 20.59V22m0-2.83 4.09-4.08c-.21-.3-.36-.62-.45-.97L2 17.76v1.41Z"/></svg>');
+  --md-admonition-icon--materiel: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16h-2v-1H8v1H6v-1H2v5h20v-5h-4v1m2-8h-3V6c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v4h4v-2h2v2h8v-2h2v2h4v-4c0-1.1-.9-2-2-2m-5 0H9V6h6v2Z"/></svg>');
+}
+
+/* Petit bandeau d'en-tête de fiche (âge, durée, difficulté). */
+.md-typeset .fiche-infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding: .6rem .9rem;
+  border-radius: .3rem;
+  background: var(--md-code-bg-color);
+  font-size: .75rem;
+}
+
+/* Schémas : centrés, jamais plus larges que la page. */
+.md-typeset figure img { max-width: 100%; }
+
+/* Les schémas ont un fond clair, pour rester lisibles en mode sombre. */
+.md-typeset img.schema {
+  background: #fff;
+  border-radius: .4rem;
+  padding: .5rem;
+}

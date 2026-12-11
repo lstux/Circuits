@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="sans-serif" font-size="16" role="img" aria-labelledby="t d">
+  <title id="t">Circuit ouvert et circuit fermé</title>
+  <desc id="d">À gauche, un fil est débranché : la boucle est coupée et l'ampoule reste éteinte. À droite, la boucle est complète : l'ampoule brille.</desc>
+  <style>
+    .fil { fill: none; stroke: #c0392b; stroke-width: 5; stroke-linecap: round; }
+    .fil2 { fill: none; stroke: #2c3e50; stroke-width: 5; stroke-linecap: round; }
+    .pile { fill: #f1c40f; stroke: #333; stroke-width: 2; }
+    .verre { fill: #ecf0f1; stroke: #333; stroke-width: 2; }
+    .culot { fill: #95a5a6; stroke: #333; stroke-width: 2; }
+    .titre { font-weight: bold; font-size: 18px; }
+  </style>
+  <!-- Panneau gauche : circuit ouvert -->
+  <g transform="translate(20,20)">
+    <text x="140" y="0" text-anchor="middle" class="titre" fill="#222">Circuit ouvert</text>
+    <rect class="pile" x="30" y="100" width="70" height="110" rx="6"/>
+    <text x="65" y="135" text-anchor="middle" font-weight="bold">+</text>
+    <text x="65" y="195" text-anchor="middle" font-weight="bold">−</text>
+    <text x="65" y="165" text-anchor="middle" font-size="13">4,5 V</text>
+    <!-- fil + vers ampoule -->
+    <polyline class="fil" points="100,120 140,120 140,60 190,60"/>
+    <!-- fil − débranché -->
+    <polyline class="fil2" points="100,190 170,190 170,215"/>
+    <polyline class="fil2" points="235,140 235,190 205,190"/>
+    <text x="190" y="242" text-anchor="middle" font-size="13" fill="#222">la boucle est coupée</text>
+    <!-- ampoule éteinte -->
+    <circle class="verre" cx="235" cy="70" r="30"/>
+    <rect class="culot" x="220" y="98" width="30" height="40" rx="3"/>
+    <path d="M225 75 q10 -15 20 0" fill="none" stroke="#7f8c8d" stroke-width="2"/>
+  </g>
+  <!-- Panneau droit : circuit fermé -->
+  <g transform="translate(340,20)">
+    <text x="140" y="0" text-anchor="middle" class="titre" fill="#222">Circuit fermé</text>
+    <rect class="pile" x="30" y="100" width="70" height="110" rx="6"/>
+    <text x="65" y="135" text-anchor="middle" font-weight="bold">+</text>
+    <text x="65" y="195" text-anchor="middle" font-weight="bold">−</text>
+    <text x="65" y="165" text-anchor="middle" font-size="13">4,5 V</text>
+    <polyline class="fil" points="100,120 140,120 140,60 190,60"/>
+    <polyline class="fil2" points="100,190 235,190 235,138"/>
+    <!-- rayons de lumière -->
+    <g stroke="#f39c12" stroke-width="4" stroke-linecap="round">
+      <line x1="235" y1="25" x2="235" y2="5"/>
+      <line x1="270" y1="40" x2="288" y2="28"/>
+      <line x1="200" y1="40" x2="182" y2="28"/>
+      <line x1="278" y1="72" x2="300" y2="72"/>
+    </g>
+    <circle cx="235" cy="70" r="30" fill="#fff3a0" stroke="#333" stroke-width="2"/>
+    <rect class="culot" x="220" y="98" width="30" height="40" rx="3"/>
+    <path d="M225 75 q10 -15 20 0" fill="none" stroke="#e67e22" stroke-width="3"/>
+    <text x="170" y="242" text-anchor="middle" font-size="13" fill="#222">la boucle est complète</text>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+site_name: Circuits
+site_description: Apprendre l'électronique pas à pas, de la pile à la LED qui clignote sur Arduino ou Raspberry Pi Pico.
+site_url: https://lstux.github.io/circuits/
+repo_url: https://github.com/lstux/circuits
+repo_name: lstux/circuits
+edit_uri: edit/main/docs/
+copyright: Contenu sous licence CC BY-SA 4.0
+
+theme:
+  name: material
+  language: fr
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: amber
+      accent: deep orange
+      toggle:
+        icon: material/weather-night
+        name: Passer en mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: amber
+      accent: deep orange
+      toggle:
+        icon: material/weather-sunny
+        name: Passer en mode clair
+  icon:
+    logo: material/flash
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.footer
+    - navigation.indexes
+    - navigation.top
+    - content.action.edit
+    - search.highlight
+
+plugins:
+  - search:
+      lang: fr
+
+extra_css:
+  - assets/css/circuits.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - def_list
+  - toc:
+      permalink: true
+  - pymdownx.caret
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - assets/js/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Accueil: index.md
+  - Le parcours: plan.md
+  - Avant de commencer:
+      - La sécurité: securite.md
+      - Le matériel: materiel.md
+      - Comment lire une fiche: comment-lire.md
+  - "Module 1 · L'électricité, c'est quoi ?":
+      - module-1/index.md
+      - "1.1 · Allumer une ampoule": module-1/circuit-ferme.md
+      - "1.2 · Tension et courant": module-1/tension-courant.md
+      - "1.3 · Le multimètre": module-1/multimetre.md
+      - "1.4 · Conducteurs et isolants": module-1/conducteurs-isolants.md
+      - "Bilan du module 1": module-1/bilan.md
+  - Modules à venir:
+      - "Module 2 · La résistance": modules/module-2.md
+      - "Module 3 · Diodes et LED": modules/module-3.md
+      - "Module 4 · Le condensateur": modules/module-4.md
+      - "Module 5 · Le transistor": modules/module-5.md
+      - "Module 6 · Vers le microcontrôleur": modules/module-6.md
+  - Glossaire: glossaire.md
