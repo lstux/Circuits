@@ -278,3 +278,18 @@
 .sim-cordon.noir { stroke: #222; }
 .sim-cordon.rouge { stroke: #c0392b; }
 .sim-scene .sim-objet { font-size: 40px; }
+.sim-patte { stroke: #8a8a8a; stroke-width: 3; stroke-linecap: round; }
+.sim-res-corps { fill: #e8d3a8; stroke: #8a6d3b; stroke-width: 1.5; }
+.sim-led-halo { opacity: 0; transition: opacity .3s; filter: blur(8px); }
+.sim-led-dome { stroke: rgb(0 0 0 / 35%); stroke-width: 1.5; transition: opacity .3s, filter .3s; }
+.sim-led-bord { stroke: rgb(0 0 0 / 35%); stroke-width: 1; }
+.sim-scene .sim-grand { font-size: 18px; font-weight: 700; }
+.sim-scene .sim-calc { font-size: 17px; font-family: var(--md-code-font-family, monospace); }
+.sim-scene .sim-calc.fort { font-weight: 700; fill: #b5470b; }
+.sim-scene .sim-mm-petit { font-family: monospace; font-size: 20px; fill: #222; }
+.sim-commandes select { font: inherit; padding: .15rem .3rem; border-radius: .3rem; }
+.sim-curseur { display: inline-flex; align-items: center; gap: .5rem; }
+.sim-curseur input[type="range"] { width: 12rem; accent-color: var(--md-accent-fg-color); }
+.sim-curseur.rouge input { accent-color: #e53935; }
+.sim-curseur.vert input { accent-color: #2e9d4a; }
+.sim-curseur.bleu input { accent-color: #1e78c8; }

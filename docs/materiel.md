@@ -28,11 +28,12 @@ indicatifs : on trouve tout dans les magasins de bricolage, d'électronique ou e
 | Matériel | Utile à partir du module | Remarque |
 |---|---|---|
 | Plaque d'essai (*breadboard*) et fils de liaison | 2 | Pour monter sans souder |
-| Assortiment de résistances | 2 | Un lot de quelques centaines coûte quelques euros |
+| Assortiment de résistances (100 Ω à 10 kΩ) | 2 | Un lot de quelques centaines coûte quelques euros |
 | Potentiomètre 10 kΩ | 2 | |
-| LED de couleurs (5 mm) et une LED RGB | 2 et 3 | |
-| Coupleur de pile 9 V et pile 9 V | 2 | |
-| Diodes 1N4148 ou 1N4007 | 3 | |
+| LED de couleurs (5 mm) : rouge, jaune, verte, bleue, blanche | 2 et 3 | |
+| Diode 1N4007 | 3 | |
+| LED RGB à cathode commune | 3 | 4 pattes |
+| Boîtier pour 2 piles AA | 3 | Pour avoir 3 V |
 | Condensateurs chimiques (100 µF, 470 µF, 1000 µF) | 4 | Ils ont un sens ! |
 | Bouton poussoir | 4 | |
 | Transistors NPN BC547 ou 2N2222 | 5 | |

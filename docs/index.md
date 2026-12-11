@@ -39,7 +39,7 @@ quand tu n'as pas le matériel.
 
     Freiner le courant, et comprendre pourquoi une LED en a besoin.
 
-    [:octicons-arrow-right-24: Découvrir](module-2/index.md)
+    [:octicons-arrow-right-24: C'est parti](module-2/index.md)
 
 -   :material-led-on:{ .lg } **3 · Les diodes et les LED**
 
@@ -47,7 +47,7 @@ quand tu n'as pas le matériel.
 
     Un sens unique pour le courant, et la lumière des LED.
 
-    [:octicons-arrow-right-24: Découvrir](module-3/index.md)
+    [:octicons-arrow-right-24: C'est parti](module-3/index.md)
 
 -   :material-battery-clock:{ .lg } **4 · Le condensateur**
 
