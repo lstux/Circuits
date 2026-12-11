@@ -42,6 +42,11 @@ plus importante de toute l'électronique : **le courant a besoin d'une boucle**.
 <figcaption>Il faut que le chemin fasse tout le tour : de la pile, à l'ampoule, et retour à la pile.</figcaption>
 </figure>
 
+!!! tip "Pas de matériel sous la main ?"
+    Fais l'expérience dans le simulateur ci-dessous. Et si tu as le matériel, fais-la aussi en vrai : c'est encore mieux !
+
+<div class="sim" data-sim="circuit"></div>
+
 !!! tip "Bonus : l'interrupteur"
     Si tu as un interrupteur, place-le sur un des deux fils (il faudra alors un
     troisième fil). Appuie dessus : tu ouvres et tu fermes la boucle sans toucher aux

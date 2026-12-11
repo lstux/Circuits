@@ -78,3 +78,203 @@
   border-radius: .4rem;
   padding: .5rem;
 }
+
+/* ================= Habillage général ================= */
+:root {
+  --circuits-creme: #fff8ec;
+  --md-text-font: "Nunito";
+}
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #fffdf8;
+}
+.md-typeset h1 { font-weight: 800; letter-spacing: -.01em; }
+.md-typeset h2 { font-weight: 800; }
+.md-typeset .admonition, .md-typeset details { border-radius: .6rem; }
+.md-typeset table:not([class]) { border-radius: .5rem; overflow: hidden; }
+
+/* ================= Les mascottes dans les encadrés ================= */
+.md-typeset .admonition.decouvre,
+.md-typeset .admonition.comprends,
+.md-typeset .admonition.loin {
+  position: relative;
+  min-height: 8.5rem;
+  padding-right: 6.5rem;
+}
+.md-typeset .admonition.decouvre > .admonition-title,
+.md-typeset .admonition.comprends > .admonition-title,
+.md-typeset .admonition.loin > .admonition-title { margin-right: -6.5rem; }
+.md-typeset .admonition.decouvre::after,
+.md-typeset .admonition.comprends::after,
+.md-typeset .admonition.loin::after {
+  content: "";
+  position: absolute;
+  right: .4rem;
+  bottom: .2rem;
+  width: 5.6rem;
+  height: 5.6rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom right;
+}
+.md-typeset .admonition.decouvre::after { background-image: url("../mascottes/renard-content.webp"); }
+.md-typeset .admonition.comprends::after { background-image: url("../mascottes/hase-reflechit.webp"); }
+.md-typeset .admonition.loin::after { background-image: url("../mascottes/renard-reflechit.webp"); }
+@media screen and (max-width: 30em) {
+  .md-typeset .admonition.decouvre,
+  .md-typeset .admonition.comprends,
+  .md-typeset .admonition.loin { padding-right: .6rem; min-height: 0; }
+  .md-typeset .admonition.decouvre > .admonition-title,
+  .md-typeset .admonition.comprends > .admonition-title,
+  .md-typeset .admonition.loin > .admonition-title { margin-right: -.6rem; }
+  .md-typeset .admonition.decouvre::after,
+  .md-typeset .admonition.comprends::after,
+  .md-typeset .admonition.loin::after { display: none; }
+}
+
+/* Une mascotte posée dans le texte : ![](...){ .mascotte } */
+.md-typeset img.mascotte { width: 7rem; float: right; margin: 0 0 .5rem 1rem; }
+.md-typeset img.mascotte.gauche { float: left; margin: 0 1rem .5rem 0; }
+
+/* ================= Page d'accueil ================= */
+.circuits-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1.8rem;
+  margin: 0 0 1.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #ffe7b3 0%, #ffd0a8 55%, #f9b8a0 100%);
+  color: #3a2a12;
+}
+.circuits-hero > p { flex: 0 0 15rem; max-width: 40%; margin: 0; }
+.circuits-hero > p img { width: 100%; }
+.md-typeset .circuits-hero h1 { color: #3a2a12; margin: 0 0 .4rem; font-size: 2.2rem; }
+.circuits-hero p { font-size: .95rem; margin: .4rem 0; }
+.md-typeset .circuits-hero .md-button { color: #3a2a12; border-color: #3a2a12; margin-top: .6rem; }
+.md-typeset .circuits-hero .md-button--primary { background: #3a2a12; color: #fff; }
+@media screen and (max-width: 40em) {
+  .circuits-hero { flex-direction: column-reverse; text-align: center; }
+  .circuits-hero > p { flex-basis: auto; max-width: 60%; }
+}
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card { border-radius: .8rem; }
+.md-typeset .grid.cards .a-venir { opacity: .7; }
+
+/* ================= Simulateurs ================= */
+.sim-cadre {
+  margin: 1.5rem 0;
+  padding: .8rem 1rem 1rem;
+  border: 2px solid var(--md-accent-fg-color);
+  border-radius: .8rem;
+  background: var(--md-code-bg-color);
+}
+.sim-entete { display: flex; align-items: center; gap: .6rem; font-size: .85rem; }
+.sim-badge {
+  padding: .1rem .55rem;
+  border-radius: 1rem;
+  background: var(--md-accent-fg-color);
+  color: #fff;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.md-typeset .sim-consigne { margin: .4rem 0 .6rem; font-size: .75rem; }
+.sim-scene svg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: .6rem;
+  font-family: var(--md-text-font-family, sans-serif);
+}
+.sim-commandes { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-top: .7rem; font-size: .72rem; }
+.sim-choix { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; width: 100%; }
+.sim-legende { font-weight: 700; margin-right: .2rem; }
+.sim-commandes button {
+  padding: .3rem .7rem;
+  border: 1.5px solid var(--md-default-fg-color--lighter);
+  border-radius: 1rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.sim-commandes button:hover { border-color: var(--md-accent-fg-color); }
+.sim-commandes button.actif {
+  background: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: #fff;
+}
+.sim-commandes label { cursor: pointer; }
+.md-typeset .sim-message {
+  min-height: 2.6em;
+  margin: .7rem 0 0;
+  padding: .5rem .7rem;
+  border-left: 4px solid var(--md-accent-fg-color);
+  background: var(--md-default-bg-color);
+  border-radius: .3rem;
+  font-size: .75rem;
+}
+.sim-tableau { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; width: 100%; }
+.sim-tableau > div { padding: .4rem .6rem; background: var(--md-default-bg-color); border-radius: .4rem; }
+.md-typeset .sim-tableau ul { margin: .3rem 0 0; padding-left: 1rem; }
+.md-typeset .sim-tableau li { margin: 0; }
+
+/* Dessins des simulateurs (fond blanc, couleurs fixes) */
+.sim-scene text { fill: #222; font-size: 14px; }
+.sim-scene .sim-titre { font-weight: 700; font-size: 16px; }
+.sim-scene .sim-etiquette { font-size: 13px; fill: #555; }
+.sim-scene .sim-signe { font-weight: 700; font-size: 18px; }
+.sim-scene .sim-pile-label { font-size: 13px; }
+.sim-scene .sim-blanc { fill: #fff; font-size: 12px; }
+.sim-pile { fill: #f1c40f; stroke: #333; stroke-width: 2; }
+.sim-pile.usee { fill: #d9c27a; }
+.sim-fil { fill: none; stroke: #c0392b; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.sim-fil.retour { stroke: #2c3e50; }
+.sim-flux {
+  fill: none;
+  stroke: #f39c12;
+  stroke-width: 3;
+  stroke-dasharray: 3 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+.sim-flux.electrons { stroke: #2980b9; }
+.sim-flux.eau { stroke: #fff; stroke-width: 4; }
+@keyframes sim-flux { to { stroke-dashoffset: -34; } }
+@media (prefers-reduced-motion: reduce) { .sim-flux { animation: none !important; } }
+.sim-borne { fill: #555; }
+.sim-levier { stroke: #333; stroke-width: 5; stroke-linecap: round; transition: all .2s; }
+.sim-pince path { fill: #7f8c8d; stroke: #333; stroke-width: 1.5; }
+.sim-pince { transition: transform .2s; }
+.sim-cliquable { cursor: pointer; }
+.sim-cliquable:focus { outline: none; }
+.sim-cliquable:focus-visible rect { stroke: var(--md-accent-fg-color); stroke-width: 2; stroke-dasharray: 4 3; }
+.sim-ampoule .sim-verre { fill: #ecf0f1; stroke: #333; stroke-width: 2; transition: fill .3s; }
+.sim-ampoule .sim-halo { fill: #ffe066; opacity: 0; transition: opacity .3s; filter: blur(6px); }
+.sim-ampoule .sim-filament { fill: none; stroke: #7f8c8d; stroke-width: 2; }
+.sim-ampoule .sim-culot { fill: #95a5a6; stroke: #333; stroke-width: 2; }
+.sim-tuyau { fill: none; stroke: #3498db; stroke-width: 14; }
+.sim-pompe { fill: #7f8c8d; stroke: #333; stroke-width: 2; }
+.sim-moulin-fond { fill: #ecf0f1; stroke: #333; stroke-width: 2; }
+.sim-pales line { stroke: #8e5a2b; stroke-width: 6; stroke-linecap: round; }
+.sim-mm-corps { fill: #f39c12; stroke: #333; stroke-width: 2; }
+.sim-mm-ecran { fill: #d5e8d4; stroke: #333; stroke-width: 2; }
+.sim-scene .sim-mm-chiffres { font-family: monospace; font-size: 34px; fill: #222; }
+.sim-scene .sim-mm-chiffres.alerte { fill: #c0392b; font-weight: 700; }
+.sim-scene .sim-mm-unite { font-size: 12px; fill: #333; }
+.sim-mm-bouton { fill: #2c3e50; stroke: #333; stroke-width: 2; }
+.sim-mm-aiguille { stroke: #fff; stroke-width: 6; stroke-linecap: round; transition: transform .25s; }
+.sim-scene .sim-mm-pos { font-size: 14px; font-weight: 700; fill: #222; }
+.sim-scene .sim-mm-pos.petit { font-size: 11px; font-weight: 400; }
+.sim-cordon { fill: none; stroke-width: 5; stroke-linecap: round; }
+.sim-cordon.noir { stroke: #222; }
+.sim-cordon.rouge { stroke: #c0392b; }
+.sim-scene .sim-objet { font-size: 40px; }

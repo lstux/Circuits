@@ -49,6 +49,11 @@ laissent passer l'électricité, et lesquelles l'arrêtent.
 | … | … |
 | … | … |
 
+!!! tip "Pas de matériel sous la main ?"
+    Le simulateur remplit le tableau tout seul au fur et à mesure de tes tests.
+
+<div class="sim" data-sim="testeur"></div>
+
 7. Regarde ta colonne de gauche. Qu'ont ces objets en commun ?
 
 ## Je comprends

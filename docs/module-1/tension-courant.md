@@ -40,6 +40,11 @@ la **tension** (qui pousse) et le **courant** (qui circule).
 | 2 piles AA | … V | … |
 | Pile plate | … V | … |
 
+!!! tip "Pas de matériel sous la main ?"
+    Essaie toutes les piles dans le simulateur, et regarde aussi la pompe à eau à côté : on en parle juste après.
+
+<div class="sim" data-sim="eau"></div>
+
 ## Je comprends
 
 !!! comprends "Je comprends · dès 10 ans"

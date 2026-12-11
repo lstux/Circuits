@@ -24,10 +24,12 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Passer en mode clair
-  icon:
-    logo: material/flash
+  font:
+    text: Nunito
+    code: JetBrains Mono
+  logo: assets/mascottes/renard-content.webp
+  favicon: assets/mascottes/renard-content.webp
   features:
-    - navigation.instant
     - navigation.tracking
     - navigation.sections
     - navigation.footer
@@ -53,16 +55,19 @@ markdown_extensions:
       permalink: true
   - pymdownx.caret
   - pymdownx.details
+  - pymdownx.fancylists
   - pymdownx.superfences
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
   - pymdownx.arithmatex:
       generic: true
 
 extra_javascript:
+  - assets/js/simulateurs.js
   - assets/js/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 

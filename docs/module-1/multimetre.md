@@ -53,6 +53,11 @@
 <figcaption>Rouge sur le +, noir sur le −, sélecteur sur V⎓.</figcaption>
 </figure>
 
+!!! tip "Pas de matériel sous la main ?"
+    Entraîne-toi d'abord avec le multimètre virtuel : tu peux tout essayer, même les erreurs, sans rien abîmer.
+
+<div class="sim" data-sim="multimetre"></div>
+
 | Pile | Écrit sur la pile | Mesuré |
 |---|---|---|
 | AA neuve | 1,5 V | … |
