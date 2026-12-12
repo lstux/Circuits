@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** fabriquer un petit appareil qui dit, d'un coup d'œil, de
 quel côté est le **+** d'une pile : rouge dans un sens, vert dans l'autre.
 
+<div class="parcours" data-fiche="3.4" data-module="3" markdown>
+
+<div class="etape" data-titre="Où est le + ?" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard tient une pile](../assets/mascottes/renard-pile.webp)
+
+**Le renard** : j'ai trouvé une pile dans un tiroir, mais l'étiquette est effacée. Impossible de savoir où est le +.
+</div>
+
+<div class="bulle hase" markdown>
+![La hase tient une LED](../assets/mascottes/hase-led.webp)
+
+**La hase** : on pourrait monter deux LED dans des sens opposés : une rouge et une verte. Selon le sens de la pile, une seule s'allumerait.
+</div>
+
+<div class="quiz hypothese" markdown>
+**Avec deux LED « tête-bêche » branchées sur une pile, que se passe-t-il ?**
+
+- [ ] Les deux s'allument :: On teste !
+- [ ] Une seule s'allume :: On teste !
+- [ ] Aucune ne s'allume :: On teste !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Une LED rouge et une LED verte
     - [ ] Une résistance de 220 Ω
@@ -19,11 +47,9 @@ quel côté est le **+** d'une pile : rouge dans un sens, vert dans l'autre.
     - Ici, **une seule** résistance suffit pour les deux LED, car elles ne s'allument
       jamais en même temps. On explique pourquoi plus bas.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 9 ans"
-    Deux LED montées « tête-bêche », c'est-à-dire dans des sens opposés. Laquelle va
-    s'allumer ?
+<div class="etape" data-titre="On monte le détrompeur" markdown>
 
 1. Plante la LED **rouge** dans la plaque d'essai.
 2. Plante la LED **verte** juste à côté, mais **dans l'autre sens** : la patte longue de
@@ -37,13 +63,38 @@ quel côté est le **+** d'une pile : rouge dans un sens, vert dans l'autre.
    s'allume ?
 7. Inverse : sonde A sur le −, sonde B sur le +. Et maintenant ?
 
+</div>
+
+<div class="etape" data-titre="À toi de jouer" data-defi="detr-vert" markdown>
+
+<div class="defi" markdown>
+**Défi** : fais allumer la LED **verte**.
+</div>
+
 <div class="sim" data-sim="detrompeur"></div>
 
-## Je comprends
+<div class="reussite" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Chaque LED ne laisse passer le courant que dans un sens. Comme elles sont montées en
-    sens opposés, il y en a toujours **une** dans le bon sens, et **une** qui bloque.
+<div class="bulle hase" markdown>
+![La hase fière](../assets/mascottes/hase-fiere.webp)
+
+**La hase** : rouge dans un sens, vert dans l'autre. Il y a toujours une LED dans le bon sens et une qui bloque.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
+
+**Le renard** : notre premier vrai instrument fait maison ! On l'appelle le **détrompeur**.
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Pourquoi ça marche" data-niveau="2" markdown>
+
+Chaque LED ne laisse passer le courant que dans un sens. Comme elles sont montées en
+sens opposés, il y en a toujours **une** dans le bon sens, et **une** qui bloque.
 
 - Si le **+** est du côté de la sonde A, le courant peut traverser la LED **rouge**
   (patte longue côté +). La verte est à l'envers, elle bloque.
@@ -58,10 +109,9 @@ un boîtier de piles !
     même temps**, côte à côte. Ici, une seule LED est allumée à la fois : la résistance
     ne protège qu'une LED à chaque instant. La règle est respectée !
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    La tension inverse, et des détrompeurs partout.
+<div class="etape" data-titre="Pour aller plus loin" data-niveau="3" markdown>
 
 **La tension inverse maximale.** Une LED bloque le courant à l'envers, mais pas
 indéfiniment : au-delà d'environ **5 V en inverse**, elle peut être détruite. Dans le
@@ -76,18 +126,43 @@ détrompeur, la LED éteinte reçoit en inverse exactement la tension de la LED 
 contiennent exactement ce montage : une puce rouge et une verte tête-bêche. Si on les
 alimente très vite dans un sens puis dans l'autre, on obtient… du jaune.
 
-## Défi
+</div>
 
-1. Le détrompeur s'allume en vert. De quel côté est le + ?
-2. Que se passe-t-il si on touche une pile usée à 0,9 V ?
-3. Quelle résistance choisir pour utiliser le détrompeur sur une pile de 9 V ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. Sur la **sonde B**.
-    2. **Aucune** LED ne s'allume : 0,9 V est sous le seuil des deux LED. Le détrompeur
-       sert aussi de mini-testeur de pile !
-    3. Environ **470 Ω** : \((9 - 1{,}8) / 470 \approx 15\ \text{mA}\).
+<div class="quiz" markdown>
+**Le détrompeur s'allume en vert. De quel côté est le + ?**
 
----
+- [ ] Sur la sonde A :: Avec le + sur la sonde A, c'est la rouge qui s'allume.
+- [x] Sur la sonde B :: La verte est montée dans l'autre sens : elle s'allume quand le + est sur la sonde B.
+</div>
 
-**Fiche suivante** : [3.5 · La LED RGB](led-rgb.md)
+<div class="quiz" markdown>
+**On touche une pile usée à 0,9 V. Que se passe-t-il ?**
+
+- [x] Aucune LED ne s'allume :: 0,9 V est sous le seuil des deux LED. Le détrompeur sert aussi de mini-testeur de pile !
+- [ ] Les deux s'allument faiblement :: Une seule LED peut être dans le bon sens, et 0,9 V est sous son seuil de toute façon.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase tient une LED](../assets/mascottes/hase-led.webp)
+
+**La hase** : trois LED dans une seule, ça existe ? J'ai vu une LED à quatre pattes dans la boîte…
+</div>
+
+[Suite : 3.5 · La LED RGB →](led-rgb.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

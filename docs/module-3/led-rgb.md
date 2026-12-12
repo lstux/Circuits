@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** découvrir une LED qui sait faire **toutes les couleurs**, en
 mélangeant du rouge, du vert et du bleu.
 
+<div class="parcours" data-fiche="3.5" data-module="3" markdown>
+
+<div class="etape" data-titre="Une LED à quatre pattes" markdown>
+
+<div class="bulle hase" markdown>
+![La hase tient une LED](../assets/mascottes/hase-led.webp)
+
+**La hase** : regarde, une LED avec **quatre** pattes ! Elle s'appelle RGB : Red, Green, Blue. Rouge, vert, bleu.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard content](../assets/mascottes/renard-content.webp)
+
+**Le renard** : trois couleurs dans une seule LED ! Si on allume les trois en même temps, ça va faire du marron, comme quand je mélange toute ma peinture.
+</div>
+
+<div class="quiz hypothese" markdown>
+**Rouge + vert + bleu allumés ensemble, ça donne…**
+
+- [ ] Du marron :: C'est le pari du renard, comme avec la peinture. On teste !
+- [ ] Du noir :: On teste !
+- [ ] Du blanc :: Audacieux ! On teste.
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Une LED RGB à **cathode commune** (4 pattes)
     - [ ] 3 résistances de 220 Ω
@@ -20,11 +48,9 @@ mélangeant du rouge, du vert et du bleu.
     - La LED RGB peut être très lumineuse : ne la regarde pas de près, droit dans les
       yeux.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    Une LED RGB, ce sont **trois LED cachées dans une seule** : une rouge, une verte et
-    une bleue. Qu'est-ce qu'on obtient en les allumant ensemble ?
+<div class="etape" data-titre="On branche les trois couleurs" markdown>
 
 1. Regarde les quatre pattes. La plus **longue** est la patte **commune** : elle va au
    **−** de la pile.
@@ -44,13 +70,48 @@ mélangeant du rouge, du vert et du bleu.
 | vert + bleu | … |
 | rouge + vert + bleu | … |
 
+</div>
+
+<div class="etape" data-titre="À toi de mélanger" data-defi="rgb-blanc" markdown>
+
+<div class="defi" markdown>
+**Défi** : obtiens du **jaune**, puis du **blanc**.
+</div>
+
 <div class="sim" data-sim="rgb"></div>
 
-## Je comprends
+<div class="reaction" data-quand="rgb-jaune" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    La lumière ne se mélange pas comme la peinture. En **lumière**, rouge + vert +
-    bleu donne du **blanc** !
+<div class="bulle renard" markdown>
+![Le renard étonné](../assets/mascottes/renard-etonne.webp)
+
+**Le renard** : rouge + vert = jaune ?! Avec la peinture, ça fait du marron tout moche.
+</div>
+
+</div>
+
+<div class="reussite" markdown>
+
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : les trois ensemble donnent du **blanc** ! La lumière ne se mélange pas comme la peinture.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard embêté](../assets/mascottes/renard-oups.webp)
+
+**Le renard** : perdu pour le marron. Mais j'ai appris un truc : l'écran de la tablette est plein de minuscules LED rouges, vertes et bleues !
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Mélanger la lumière" data-niveau="2" markdown>
+
+La lumière ne se mélange pas comme la peinture. En **lumière**, rouge + vert +
+bleu donne du **blanc** !
 
 Dans la LED, les trois puces sont si proches que notre œil ne les distingue pas : il
 voit le mélange. Et les mélanges de lumière donnent :
@@ -64,10 +125,9 @@ Regarde l'écran de ta télé ou de ton téléphone à la loupe : il est fait de
 petits points rouges, verts et bleus. Exactement le même principe ! C'est d'ailleurs le
 sens de **RGB** : *Red, Green, Blue* (en français, on dit parfois **RVB**).
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    Cathode ou anode commune, des seuils différents, et des millions de couleurs.
+<div class="etape" data-titre="Anode commune et PWM" data-niveau="3" markdown>
 
 **Cathode commune ou anode commune ?** Dans une LED à **cathode commune**, les trois
 cathodes (−) sont reliées : la patte commune va au −, et on alimente chaque couleur par
@@ -95,19 +155,45 @@ en allumant et éteignant chaque couleur des centaines de fois par seconde, plus
 longtemps : c'est la **PWM**. Avec 256 niveaux par couleur, on obtient
 256³ ≈ **16,7 millions** de couleurs. Rendez-vous au module 6 !
 
-## Défi
+</div>
 
-1. Quelles couleurs faut-il allumer pour obtenir du jaune ?
-2. Ta LED RGB ne s'allume pas quand la patte longue est au −. Que peux-tu essayer ?
-3. Combien de couleurs différentes peut-on faire avec une LED RGB et trois interrupteurs
-   (sans compter « éteint ») ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. **Rouge + vert**.
-    2. C'est peut-être une LED à **anode commune** : mets la patte longue au **+**, et
-       relie les résistances des couleurs au **−**.
-    3. **7** couleurs : rouge, vert, bleu, jaune, magenta, cyan et blanc.
+<div class="quiz" markdown>
+**Quelles couleurs faut-il allumer pour obtenir du jaune ?**
 
----
+- [x] Rouge + vert :: En lumière, rouge + vert donne du jaune.
+- [ ] Rouge + bleu :: Rouge + bleu donne du magenta (rose violacé).
+- [ ] Vert + bleu :: Vert + bleu donne du cyan (bleu clair).
+</div>
 
-**Suite** : [Bilan du module 3](bilan.md)
+<div class="quiz" markdown>
+**Combien de couleurs peut-on faire avec une LED RGB et trois interrupteurs (sans compter « éteint ») ?**
+
+- [ ] 3 :: On peut aussi allumer deux ou trois couleurs à la fois.
+- [x] 7 :: Rouge, vert, bleu, jaune, magenta, cyan et blanc.
+- [ ] 8 :: Presque : 8 combinaisons, mais l'une d'elles est « tout éteint ».
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase content](../assets/mascottes/hase-content.webp)
+
+**La hase** : le module 3 est presque fini ! Il reste le bilan, avec un testeur de piles à fabriquer. Et un badge !
+</div>
+
+[Suite : Bilan du module 3 →](bilan.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

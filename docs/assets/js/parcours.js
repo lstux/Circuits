@@ -100,6 +100,20 @@
     "sp-320": (d) => d.sim === "serie-parallele" && d.mode === "serie" && d.r1 + d.r2 === 320,
     "pot-max": (d) => d.sim === "potentiometre" && d.mode === "var" && d.pos >= 95,
     "pot-1v5": (d) => d.sim === "potentiometre" && d.mode === "div" && Math.abs((4.5 * d.pos) / 100 - 1.5) <= 0.1,
+
+    /* Module 3 */
+    "diode-bloque": (d) => d.sim === "diode" && /bloquant/.test(d.message),
+    "diode-aller-retour": (d, m) => {
+      if (d.sim !== "diode") return false;
+      if (/bloquant/.test(d.message)) m.bloque = true;
+      return !!m.bloque && /passant/.test(d.message);
+    },
+    "seuil-eteinte": (d) => d.sim === "seuil" && /ne pousse pas assez/.test(d.message),
+    "seuil-bleue-juste": (d) => d.sim === "seuil" && d.led === "bleue" && d.u === 3,
+    "calc-verte-5v": (d) => d.sim === "calcul-led" && d.led === "verte" && d.u === 5 && Math.abs(d.i - 0.01) < 1e-6,
+    "detr-vert": (d) => d.sim === "detrompeur" && /retournée/.test(d.message),
+    "rgb-jaune": (d) => d.sim === "rgb" && d.r >= 80 && d.g >= 80 && d.b <= 20,
+    "rgb-blanc": (d) => d.sim === "rgb" && d.r >= 80 && d.g >= 80 && d.b >= 80,
   };
 
   const NIVEAUX = [

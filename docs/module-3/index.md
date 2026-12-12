@@ -11,6 +11,8 @@ magiques : les **diodes**, qui ne laissent passer le courant que dans un sens, e
 **La hase** : une LED ne s'allume que dans un sens… Pourquoi ? C'est le mystère de ce module. Indice : c'est une **diode** !
 </div>
 
+<div class="progression-module" data-module="3" data-fiches="3.1 3.2 3.3 3.4 3.5 3.bilan" data-badge="Badge « Maîtres de la lumière »" data-image="../assets/mascottes/hase-led.webp"></div>
+
 !!! abstract "À la fin de ce module, tu sauras…"
     - expliquer ce qu'est le **sens passant** et le **sens bloquant** d'une diode ;
     - dire ce qu'est la **tension de seuil**, et pourquoi elle change avec la couleur ;
