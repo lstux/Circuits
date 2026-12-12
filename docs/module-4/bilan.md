@@ -8,7 +8,15 @@ Bravo ! Grâce au condensateur, le **temps** est entré dans tes circuits : une 
 s'éteint doucement, une charge qu'on peut chronométrer, et le principe de tous les
 clignotants.
 
-## Ce qu'il faut retenir
+<div class="parcours" data-fiche="4.bilan" data-module="4" data-badge="Gardiens du réservoir" markdown>
+
+<div class="etape" data-titre="Ce qu'on a découvert ensemble" markdown>
+
+<div class="bulle hase" markdown>
+![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
+
+**La hase** : on relit nos notes sur le condensateur avant le quiz ?
+</div>
 
 - Un **condensateur** est un réservoir d'électricité. Sa **capacité** se mesure en
   farads, en pratique en **microfarads** (µF).
@@ -21,25 +29,66 @@ clignotants.
 - Un **clignotant** : un condensateur qui se remplit (RC), et un interrupteur
   automatique qui le vide quand il est plein.
 
-## Le quiz
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
 
-1. Que veut dire « 1000 µF 16 V » ?
-2. On peut brancher un condensateur chimique dans n'importe quel sens : vrai ou faux ?
-3. Pourquoi la LED de la veilleuse faiblit-elle au lieu de s'éteindre d'un coup ?
-4. Calcule τ pour 10 kΩ et 100 µF.
-5. Combien de τ faut-il pour qu'un condensateur soit presque plein ?
-6. Quel composant manque pour fabriquer un clignotant soi-même ?
+**Le renard** : moi je retiens qu'il ne faut pas parier contre les courbes. Elles ont toujours raison !
+</div>
 
-??? question "Réponses"
-    1. Une capacité de 1000 microfarads, et une tension maximale de 16 V.
-    2. **Faux** : patte longue au +, sinon il peut chauffer et se détériorer.
-    3. Parce que le condensateur se vide progressivement : il pousse de moins en moins
-       fort, donc le courant dans la LED baisse peu à peu.
-    4. \(10\,000 \times 0{,}0001 = 1\) seconde.
-    5. Environ **5 τ**.
-    6. Un **interrupteur commandé par l'électricité** : le transistor (module 5).
+</div>
 
-## Mini-projet : la veilleuse à minuterie
+<div class="etape" data-titre="Le quiz, première manche" markdown>
+
+<div class="quiz" markdown>
+**1. Que veut dire « 1000 µF 16 V » ?**
+
+- [x] 1000 microfarads, 16 V au maximum :: La capacité, puis la tension maximale.
+- [ ] Il fournit 16 V pendant 1000 secondes :: Ce n'est pas une pile : c'est sa capacité et sa tension maximale.
+</div>
+
+<div class="quiz" markdown>
+**2. On peut brancher un condensateur chimique dans n'importe quel sens.**
+
+- [ ] Vrai :: Il a un sens : patte longue au +, sinon il peut chauffer et s'abîmer.
+- [x] Faux :: Patte longue au +, sinon il peut chauffer et se détériorer.
+</div>
+
+<div class="quiz" markdown>
+**3. Pourquoi la LED de la veilleuse faiblit-elle au lieu de s'éteindre d'un coup ?**
+
+- [x] Le condensateur se vide progressivement :: Il pousse de moins en moins fort, donc le courant dans la LED baisse peu à peu.
+- [ ] La LED refroidit :: C'est la tension du condensateur qui baisse peu à peu.
+</div>
+
+</div>
+
+<div class="etape" data-titre="Le quiz, deuxième manche" markdown>
+
+<div class="quiz" markdown>
+**4. Combien vaut τ pour 10 kΩ et 100 µF ?**
+
+- [x] 1 seconde :: 10 000 × 0,0001 = 1 s.
+- [ ] 1 000 secondes :: 100 µF = 0,0001 F : 10 000 × 0,0001 = 1 s.
+</div>
+
+<div class="quiz" markdown>
+**5. Combien de τ faut-il pour qu'un condensateur soit presque plein ?**
+
+- [ ] 1 τ :: Après 1 τ, il n'est qu'à 63 %.
+- [x] Environ 5 τ :: Après 5 τ, il est plein à plus de 99 %.
+- [ ] 100 τ :: Pas besoin d'attendre si longtemps : 5 τ suffisent.
+</div>
+
+<div class="quiz" markdown>
+**6. Quel composant manque pour fabriquer un clignotant soi-même ?**
+
+- [x] Un interrupteur commandé par l'électricité :: C'est le transistor, au module 5.
+- [ ] Une pile plus forte :: Il faut un interrupteur que l'électricité peut commander : le transistor.
+</div>
+
+</div>
+
+<div class="etape" data-titre="Mini-projet : la veilleuse à minuterie" markdown>
 
 !!! decouvre "Le défi"
     Fabrique une veilleuse qui reste allumée **au moins 10 secondes** après un appui
@@ -61,8 +110,43 @@ résistances de 1 kΩ et 2,2 kΩ.
     qu'un petit courant (celui du condensateur) commande un plus gros courant (celui
     de la LED)… avec un transistor. Rendez-vous au module 5 !
 
-## Et la suite ?
+<div class="bulle renard" markdown>
+![Le renard chronomètre](../assets/mascottes/renard-chrono.webp)
 
-Au [module 5](../module-5/index.md), on découvre le **transistor**, un interrupteur
-commandé par l'électricité. Avec lui, on fabriquera une veilleuse qui s'allume toute
-seule quand il fait noir, et un vrai clignotant à deux LED.
+**Le renard** : ma veilleuse tient 40 secondes ! Avec deux condensateurs en parallèle, je parie qu'elle tiendra le double.
+</div>
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : deux réservoirs côte à côte, c'est un réservoir deux fois plus grand. Logique ! On chronomètre ?
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Module 4 réussi !" markdown>
+
+<div class="badge-gagne" markdown>
+![Le renard et la hase](../assets/mascottes/renard-chrono.webp)
+Badge « Gardiens du réservoir »
+</div>
+
+<span class="quiz-score" hidden></span>
+
+<div class="bulle hase" markdown>
+![La hase fière](../assets/mascottes/hase-fiere.webp)
+
+**La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard perplexe](../assets/mascottes/renard-perplexe.webp)
+
+**Le renard** : au module 5, un interrupteur qu'on commande avec l'électricité. Je me demande à quoi ça ressemble…
+</div>
+
+[Module 5 : le transistor →](../module-5/index.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

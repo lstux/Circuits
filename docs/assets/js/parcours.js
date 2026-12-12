@@ -114,6 +114,15 @@
     "detr-vert": (d) => d.sim === "detrompeur" && /retournée/.test(d.message),
     "rgb-jaune": (d) => d.sim === "rgb" && d.r >= 80 && d.g >= 80 && d.b <= 20,
     "rgb-blanc": (d) => d.sim === "rgb" && d.r >= 80 && d.g >= 80 && d.b >= 80,
+
+    /* Module 4 */
+    "res-sans-pile": (d) => d.sim === "reservoir" && /Pas de pile, et pourtant/.test(d.message),
+    "res-sous-seuil": (d) => d.sim === "reservoir" && /sous le seuil/.test(d.message),
+    "res-sans-condo": (d) => d.sim === "reservoir" && /Sans condensateur, la LED s'éteint/.test(d.message),
+    "courbe-decharge": (d) => d.sim === "courbe" && d.mode === "led" && d.v > 3,
+    "rc-egalite": (d) => d.sim === "constante-rc" && d.court && d.ra !== d.rb && Math.abs(d.ra * d.ca - d.rb * d.cb) < 1e-6,
+    "cligno-rapide": (d) => d.sim === "clignotant" && /très souvent/.test(d.message),
+    "cligno-lent": (d) => d.sim === "clignotant" && /patience/.test(d.message),
   };
 
   const NIVEAUX = [

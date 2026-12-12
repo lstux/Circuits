@@ -10,6 +10,34 @@
 doucement, et suivre au multimètre le condensateur qui se **charge** et se
 **décharge**.
 
+<div class="parcours" data-fiche="4.2" data-module="4" markdown>
+
+<div class="etape" data-titre="La veilleuse qui s'endort" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard chronomètre](../assets/mascottes/renard-chrono.webp)
+
+**Le renard** : j'ai appuyé une seconde sur le bouton, et la LED s'est endormie tout doucement. Je parie que le condensateur se vide à vitesse constante, comme un sablier.
+</div>
+
+<div class="bulle hase" markdown>
+![La hase perplexe](../assets/mascottes/hase-perplexe.webp)
+
+**La hase** : moi, j'ai l'impression qu'elle baisse vite au début, puis de plus en plus lentement…
+</div>
+
+<div class="quiz hypothese" markdown>
+**Le condensateur se vide…**
+
+- [ ] À vitesse constante, comme un sablier :: C'est le pari du renard. On mesure !
+- [ ] Vite au début, puis de plus en plus lentement :: C'est l'impression de la hase. On mesure !
+- [ ] Lentement au début, puis d'un coup :: On mesure !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Un condensateur chimique de **1000 µF**, 16 V ou plus
     - [ ] Un **bouton poussoir**
@@ -21,11 +49,9 @@ doucement, et suivre au multimètre le condensateur qui se **charge** et se
     - Vérifie le sens du condensateur : **patte longue vers le +**.
     - La résistance de 100 Ω reste **toujours** entre le bouton et le condensateur.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    On appuie une seconde sur un bouton… et la LED reste allumée, puis s'endort
-    doucement. Comme une veilleuse qui s'éteint quand on s'est endormi.
+<div class="etape" data-titre="La veilleuse et la mesure" markdown>
 
 **Partie 1 : la veilleuse**
 
@@ -45,13 +71,38 @@ doucement, et suivre au multimètre le condensateur qui se **charge** et se
 7. Mets le multimètre sur **20 V** continu, pointes sur les pattes du condensateur.
 8. Branche la pile et lis la tension **toutes les 5 secondes**. Note-la dans un tableau.
 
+</div>
+
+<div class="etape" data-titre="À toi de tracer la courbe" data-defi="courbe-decharge" markdown>
+
+<div class="defi" markdown>
+**Défi** : charge le condensateur (en accéléré si tu veux), puis **décharge-le dans la LED**. Regarde la forme de la courbe.
+</div>
+
 <div class="sim" data-sim="courbe"></div>
 
-## Je comprends
+<div class="reussite" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Le condensateur se remplit **vite au début**, puis de plus en plus lentement.
-    Et il se vide de la même manière.
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : la courbe plonge vite au début, puis s'aplatit. Plus le condensateur est vide, moins il pousse, et plus il se vide lentement.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard embêté](../assets/mascottes/renard-oups.webp)
+
+**Le renard** : pas un sablier, donc. Perdu ! Mais cette courbe, je la trouve belle.
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Vite au début, lent à la fin" data-niveau="2" markdown>
+
+Le condensateur se remplit **vite au début**, puis de plus en plus lentement.
+Et il se vide de la même manière.
 
 Dans la partie 2, tu as dû obtenir à peu près ceci :
 
@@ -78,10 +129,9 @@ Un condensateur peut avoir 20 % de plus ou de moins que ce qui est écrit dessus
 Ce qui compte, c'est la **forme** de la courbe.
 </div>
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    Les équations de la charge et de la décharge.
+<div class="etape" data-titre="L'exponentielle" data-niveau="3" markdown>
 
 **Le courant de charge.** À chaque instant, la résistance voit la différence entre la
 pile et le condensateur : \(I = (U_\text{pile} - U_C) / R\). Plus \(U_C\) monte, plus le
@@ -112,21 +162,44 @@ exponentielle, avec \(\tau \approx 1\ \text{k}\Omega \times 1000\ \mu\text{F} = 
 Ensuite, sous le seuil, il reste un tout petit courant qui fait luire la LED encore
 quelques secondes dans le noir.
 
-## Défi
+</div>
 
-1. Le condensateur est chargé à moitié. Va-t-il mettre autant de temps pour la
-   deuxième moitié que pour la première ?
-2. Pourquoi la LED s'éteint-elle alors que le condensateur n'est pas complètement vide ?
-3. Comment faire durer la veilleuse plus longtemps ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. **Non, plus longtemps** : plus il est plein, plus il se remplit lentement.
-    2. Parce que la LED a besoin d'environ **1,8 V** (son seuil) pour s'allumer. En
-       dessous, le condensateur garde un peu de charge, mais il ne pousse plus assez.
-    3. Prendre un condensateur **plus gros** (plus de µF) ou une résistance **plus
-       grande** pour la LED (elle brillera un peu moins, mais plus longtemps). C'est
-       le sujet de la fiche suivante !
+<div class="quiz" markdown>
+**Le condensateur est chargé à moitié. Mettra-t-il autant de temps pour la deuxième moitié ?**
 
----
+- [ ] Oui, autant :: Plus il est plein, plus il se remplit lentement : la deuxième moitié prend plus de temps.
+- [x] Non, plus longtemps :: Plus il est plein, plus il se remplit lentement.
+- [ ] Non, moins longtemps :: C'est l'inverse : la fin est la plus lente.
+</div>
 
-**Fiche suivante** : [4.3 · La constante de temps RC](constante-rc.md)
+<div class="quiz" markdown>
+**Pourquoi la LED s'éteint-elle alors que le condensateur n'est pas vide ?**
+
+- [x] Il ne pousse plus assez pour passer le seuil de la LED :: Sous environ 1,8 V, la LED rouge ne peut plus s'allumer, même s'il reste un peu de charge.
+- [ ] La LED est fatiguée :: La LED va bien : c'est la tension du condensateur qui est passée sous son seuil.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
+
+**La hase** : je me demande ce qui décide de la vitesse : la taille du condensateur, la résistance, ou les deux ? On fait une course !
+</div>
+
+[Suite : 4.3 · La constante de temps RC →](constante-rc.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>
