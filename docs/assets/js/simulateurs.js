@@ -37,6 +37,14 @@
     } catch (e) { /* pas de son, tant pis */ }
   }
 
+  /*
+   * Prévient la page qu'un simulateur a changé d'état. Les parcours
+   * (parcours.js) écoutent cet évènement pour valider les défis.
+   */
+  function signaler(cadreSim, detail) {
+    cadreSim.dispatchEvent(new CustomEvent("sim:etat", { bubbles: true, detail }));
+  }
+
   function cadre(titre, consigne) {
     return el(`
       <div class="sim-cadre">
@@ -172,6 +180,7 @@
       } else {
         msg.textContent = "Interrupteur ouvert : la boucle est coupée, l'ampoule reste éteinte.";
       }
+      signaler(c, { sim: "circuit", inter: etat.inter, pince: etat.pince, ferme, electrons: etat.electrons });
     }
 
     function basculer(role) {
@@ -304,6 +313,7 @@
       } else {
         msg.textContent = "Avec 4,5 V, la pompe pousse fort : le courant est grand et l'ampoule brille bien.";
       }
+      signaler(c, { sim: "eau", u: etat.u, ouvert: etat.ouvert, tropFort, i });
     }
 
     cmd.querySelectorAll("[data-u]").forEach((b) =>
@@ -407,6 +417,12 @@
     }
 
     function maj(sonore) {
+      majEcran(sonore);
+      const o = OBJETS_MESURE.find((x) => x.id === etat.objet);
+      signaler(c, { sim: "multimetre", mode: etat.mode, objet: etat.objet, type: o.type, inverse: etat.inverse, ecran: ecran.textContent });
+    }
+
+    function majEcran(sonore) {
       const o = OBJETS_MESURE.find((x) => x.id === etat.objet);
       cmd.querySelectorAll("[data-mode]").forEach((b) => b.classList.toggle("actif", b.dataset.mode === etat.mode));
       cmd.querySelectorAll("[data-objet]").forEach((b) => b.classList.toggle("actif", b.dataset.objet === etat.objet));
@@ -546,6 +562,7 @@
         li.textContent = `${m.emoji} ${m.nom}${m.conduit > 0 && m.conduit < 1 ? " (à peine)" : ""}`;
         cmd.querySelector(m.conduit > 0 ? '[data-role="oui"]' : '[data-role="non"]').appendChild(li);
       }
+      signaler(c, { sim: "testeur", objet: m.id, conduit: m.conduit, testes: Array.from(testes) });
     }
 
     cmd.querySelectorAll("[data-id]").forEach((b) =>

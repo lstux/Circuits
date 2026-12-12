@@ -2,6 +2,21 @@
 
 Toutes les fiches du site suivent le même gabarit, pour qu'on s'y retrouve vite.
 
+## Les fiches en parcours
+
+Les fiches du module 1 se font **étape par étape**, avec le renard et la hase. Eux aussi
+débutent : ils font des paris, se trompent, comprennent et réussissent, en même temps
+que toi.
+
+- En haut de la fiche, tu choisis **ton niveau** : 🌱 Je découvre, 💡 Je comprends ou
+  🚀 Plus loin. Les étapes s'adaptent.
+- Certaines étapes ont un **défi** 🎯 à réussir dans le simulateur, ou une question.
+  Le bouton « Continuer » s'active quand c'est réussi.
+- Ta progression est gardée dans ton navigateur : tu peux t'arrêter et reprendre plus
+  tard. Les fiches réussies sont cochées ✓ dans le menu.
+- À la fin du module, un **badge** t'attend.
+- Tu préfères tout lire d'un coup ? Coche « Voir toute la fiche d'un coup ».
+
 ## Le bandeau
 
 En haut de chaque fiche, un bandeau donne les informations pratiques :
