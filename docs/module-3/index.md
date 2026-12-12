@@ -5,6 +5,12 @@ l'envers. Dans ce module, on regarde de plus près cette famille de composants u
 magiques : les **diodes**, qui ne laissent passer le courant que dans un sens, et les
 **LED**, des diodes qui font de la lumière.
 
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : une LED ne s'allume que dans un sens… Pourquoi ? C'est le mystère de ce module. Indice : c'est une **diode** !
+</div>
+
 !!! abstract "À la fin de ce module, tu sauras…"
     - expliquer ce qu'est le **sens passant** et le **sens bloquant** d'une diode ;
     - dire ce qu'est la **tension de seuil**, et pourquoi elle change avec la couleur ;

@@ -5,6 +5,12 @@ apprendre à **la freiner**. C'est le rôle de la **résistance**, le composant 
 courant de toute l'électronique. Et c'est grâce à elle qu'on pourra allumer une LED
 sans l'abîmer.
 
+<div class="bulle renard" markdown>
+![Le renard explique](../assets/mascottes/renard-console.webp)
+
+**Le renard** : la résistance, c'est le composant qu'on va retrouver **partout**, jusque sur l'Arduino et la Pico du module 6. Prends le temps de bien la connaître !
+</div>
+
 !!! abstract "À la fin de ce module, tu sauras…"
     - lire la valeur d'une résistance grâce à ses **anneaux de couleur** ;
     - utiliser la **loi d'Ohm** \(U = R \times I\) pour prévoir un courant ;

@@ -9,9 +9,9 @@ ou une Raspberry Pi Pico fait clignoter une LED.
 | [1 · L'électricité, c'est quoi ?](module-1/index.md) | Circuit fermé, tension, courant, multimètre | Allumer une ampoule avec une pile | ✅ Rédigé |
 | [2 · La résistance et la loi d'Ohm](module-2/index.md) | Résistance, loi d'Ohm, série, parallèle, potentiomètre | Régler la luminosité d'une LED | ✅ Rédigé |
 | [3 · Les diodes et les LED](module-3/index.md) | Sens passant, tension de seuil, calcul de la résistance d'une LED | Détrompeur de polarité, LED RGB | ✅ Rédigé |
-| [4 · Le condensateur](modules/module-4.md) | Charge, décharge, constante de temps RC | LED qui s'éteint doucement | 🚧 À venir |
-| [5 · Le transistor](modules/module-5.md) | Un interrupteur commandé par un petit courant | Veilleuse automatique, clignotant à 2 transistors | 🚧 À venir |
-| [6 · Vers le microcontrôleur](modules/module-6.md) | Niveaux logiques, broches GPIO, limite de courant | Blink sur Arduino et sur Pico | 🚧 À venir |
+| [4 · Le condensateur](module-4/index.md) | Charge, décharge, constante de temps RC | LED qui s'éteint doucement | ✅ Rédigé |
+| [5 · Le transistor](module-5/index.md) | Un interrupteur commandé par un petit courant | Veilleuse automatique, clignotant à 2 transistors | ✅ Rédigé |
+| [6 · Vers le microcontrôleur](module-6/index.md) | Niveaux logiques, broches GPIO, limite de courant | Blink sur Arduino et sur Pico | ✅ Rédigé |
 
 ## Le fil rouge
 

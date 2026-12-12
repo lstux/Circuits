@@ -1,5 +1,10 @@
 # Bilan du module 3
 
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
 Bravo ! Tu connais maintenant les diodes et les LED sur le bout des doigts. Tu as tout
 ce qu'il faut pour comprendre la LED qui clignote sur une Arduino.
 
@@ -61,6 +66,5 @@ bleue faiblit beaucoup), la pile s'épuise. Si rien ne s'allume, la pile est à 
 
 ## Et la suite ?
 
-Le module 4 arrive bientôt : on découvrira le **condensateur**, un petit réservoir
-d'électricité, et notre premier montage qui fait clignoter une LED… sans aucun
-programme !
+Au [module 4](../module-4/index.md), on découvre le **condensateur**, un petit
+réservoir d'électricité, et le principe d'un clignotant… sans aucun programme !

@@ -44,6 +44,13 @@
 
 Explication simple, avec une comparaison de la vie de tous les jours.
 
+<!-- Une bulle de mascotte par fiche (alterner renard et hase) -->
+<div class="bulle hase" markdown>
+![La hase explique](../assets/mascottes/hase-console.webp)
+
+**La hase** : une astuce, une remarque ou un encouragement.
+</div>
+
 ## Pour aller plus loin
 
 !!! loin "Pour aller plus loin · ados et adultes"

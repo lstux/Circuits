@@ -55,7 +55,7 @@ quand tu n'as pas le matériel.
 
     Un petit réservoir d'électricité, et un premier clignotant.
 
-    [:octicons-arrow-right-24: Bientôt](modules/module-4.md)
+    [:octicons-arrow-right-24: C'est parti](module-4/index.md)
 
 -   :material-electric-switch:{ .lg } **5 · Le transistor**
 
@@ -63,7 +63,7 @@ quand tu n'as pas le matériel.
 
     Un interrupteur commandé : la brique de base des ordinateurs.
 
-    [:octicons-arrow-right-24: Bientôt](modules/module-5.md)
+    [:octicons-arrow-right-24: C'est parti](module-5/index.md)
 
 -   :material-chip:{ .lg } **6 · Vers le microcontrôleur**
 
@@ -71,7 +71,7 @@ quand tu n'as pas le matériel.
 
     Blink sur Arduino et sur Pico, enfin expliqué ligne par ligne.
 
-    [:octicons-arrow-right-24: Bientôt](modules/module-6.md)
+    [:octicons-arrow-right-24: C'est parti](module-6/index.md)
 
 </div>
 

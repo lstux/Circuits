@@ -119,17 +119,74 @@
 .md-typeset .admonition.decouvre::after { background-image: url("../mascottes/renard-content.webp"); }
 .md-typeset .admonition.comprends::after { background-image: url("../mascottes/hase-reflechit.webp"); }
 .md-typeset .admonition.loin::after { background-image: url("../mascottes/renard-reflechit.webp"); }
+/* Sur téléphone, les mascottes restent là, en plus petit, en haut à droite. */
 @media screen and (max-width: 30em) {
   .md-typeset .admonition.decouvre,
   .md-typeset .admonition.comprends,
   .md-typeset .admonition.loin { padding-right: .6rem; min-height: 0; }
   .md-typeset .admonition.decouvre > .admonition-title,
   .md-typeset .admonition.comprends > .admonition-title,
-  .md-typeset .admonition.loin > .admonition-title { margin-right: -.6rem; }
+  .md-typeset .admonition.loin > .admonition-title { margin-right: -.6rem; padding-right: 3.6rem; }
   .md-typeset .admonition.decouvre::after,
   .md-typeset .admonition.comprends::after,
-  .md-typeset .admonition.loin::after { display: none; }
+  .md-typeset .admonition.loin::after {
+    top: -.9rem; bottom: auto; right: .2rem;
+    width: 3.4rem; height: 3.4rem;
+    background-position: top right;
+  }
 }
+
+/* ================= Les bulles des mascottes =================
+ * <div class="bulle hase" markdown>
+ * ![La hase](../assets/mascottes/hase-console.webp)
+ * **La hase** : le texte…
+ * </div>
+ */
+.md-typeset .bulle {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+.md-typeset .bulle > p:first-child { flex: 0 0 6.5rem; margin: 0; }
+.md-typeset .bulle > p:first-child img { width: 100%; display: block; }
+.md-typeset .bulle > :not(:first-child) { margin: 0; }
+.md-typeset .bulle > div,
+.md-typeset .bulle > p:not(:first-child) {
+  position: relative;
+  flex: 1;
+  padding: .8rem 1rem;
+  border-radius: 1rem;
+  font-size: .78rem;
+  background: #eaf6ec;
+  color: #1f3a25;
+}
+.md-typeset .bulle.renard > p:not(:first-child),
+.md-typeset .bulle.renard > div { background: #fff0e0; color: #4a2a0c; }
+.md-typeset .bulle > div::before,
+.md-typeset .bulle > p:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: -.6rem;
+  top: 50%;
+  margin-top: -.6rem;
+  border: .6rem solid transparent;
+  border-left: 0;
+  border-right-color: inherit;
+}
+.md-typeset .bulle > p:not(:first-child)::before,
+.md-typeset .bulle > div::before { border-right-color: #eaf6ec; }
+.md-typeset .bulle.renard > p:not(:first-child)::before,
+.md-typeset .bulle.renard > div::before { border-right-color: #fff0e0; }
+.md-typeset .bulle a { color: inherit; text-decoration: underline; }
+.md-typeset .bulle code { background: rgb(255 255 255 / 60%); }
+@media screen and (max-width: 30em) {
+  .md-typeset .bulle > p:first-child { flex-basis: 4.2rem; }
+}
+
+/* Le duo des mascottes, en tête de module ou de bilan */
+.md-typeset .duo-mascottes { display: flex; justify-content: center; gap: .5rem; margin: 1rem 0; }
+.md-typeset .duo-mascottes img { width: 8rem; }
 
 /* Une mascotte posée dans le texte : ![](...){ .mascotte } */
 .md-typeset img.mascotte { width: 7rem; float: right; margin: 0 0 .5rem 1rem; }
@@ -293,3 +350,49 @@
 .sim-curseur.rouge input { accent-color: #e53935; }
 .sim-curseur.vert input { accent-color: #2e9d4a; }
 .sim-curseur.bleu input { accent-color: #1e78c8; }
+
+/* ---- Simulateurs des modules 4 à 6 ---- */
+.sim-condo { fill: #1f5fa8; stroke: #123a66; stroke-width: 2; }
+.sim-condo-niveau { fill: #5dade2; transition: y .1s, height .1s; }
+.sim-scene .sim-moins { fill: #333; font-size: 11px; font-weight: 700; }
+.sim-ecran { fill: #f7fbf7; stroke: #9aa; stroke-width: 1.5; }
+.sim-grille { stroke: #dde5dd; stroke-width: 1; }
+.sim-repere { stroke: #7f8c8d; stroke-width: 1.5; stroke-dasharray: 6 4; }
+.sim-repere.seuil { stroke: #c0392b; }
+.sim-trace { fill: none; stroke: #1e78c8; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.sim-trace.a, .sim-scene .sim-grand.a { stroke: #1e78c8; fill: none; }
+.sim-trace.b { stroke: #e67e22; }
+.sim-scene .sim-grand.a { fill: #1e78c8; }
+.sim-scene .sim-grand.b { fill: #d35400; }
+.sim-point { fill: #1e78c8; }
+.sim-npn { stroke: #333; stroke-width: 3; stroke-linecap: round; }
+.sim-npn-cercle { fill: #fff; stroke: #333; stroke-width: 2; }
+.sim-flux.base { stroke: #8e44ad; stroke-width: 2; }
+.sim-goutte { stroke: #3498db; stroke-linecap: round; stroke-dasharray: 6 6; animation: sim-flux 0.8s linear infinite; }
+.sim-croise { fill: none; stroke: #2c3e50; stroke-width: 3; }
+.sim-scene .sim-bit { fill: #2ecc71; font-size: 54px; font-weight: 800; font-family: var(--md-code-font-family, monospace); }
+.pastille { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .3em; vertical-align: middle; }
+.pastille.a { background: #1e78c8; }
+.pastille.b { background: #e67e22; }
+.sim-blink { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; align-items: start; }
+.sim-blink svg { max-width: 100%; }
+@media screen and (max-width: 40em) { .sim-blink { grid-template-columns: 1fr; } }
+.md-typeset pre.sim-code {
+  margin: 0;
+  padding: .6rem 0;
+  border-radius: .6rem;
+  background: #1e2330;
+  color: #e8e8e8;
+  font-size: .68rem;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.sim-code .ligne { display: block; padding: 0 .8rem 0 0; white-space: pre; transition: background .15s; }
+.sim-code .ligne.actif { background: #f39c12; color: #1e2330; font-weight: 700; }
+.sim-code .num { display: inline-block; width: 2.2em; margin-right: .6em; text-align: right; color: #7f8c99; }
+.sim-code .ligne.actif .num { color: #1e2330; }
+.sim-plaque { stroke: #1f5fa8; stroke-width: 5; }
+@media screen and (max-width: 30em) {
+  .sim-curseur { flex-wrap: wrap; }
+  .sim-curseur input[type="range"] { width: 9rem; }
+}

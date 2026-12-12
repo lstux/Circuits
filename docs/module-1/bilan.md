@@ -1,5 +1,10 @@
 # Bilan du module 1
 
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
 Bravo, tu as fini le premier module ! Vérifie que tu as tout retenu, puis passe au
 mini-projet.
 

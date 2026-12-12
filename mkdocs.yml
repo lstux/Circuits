@@ -1,6 +1,6 @@
 site_name: Circuits
 site_description: Apprendre l'électronique pas à pas, de la pile à la LED qui clignote sur Arduino ou Raspberry Pi Pico.
-site_url: https://lstux.github.io/circuits/
+site_url: https://lstux.github.io/Circuits/
 repo_url: https://github.com/lstux/circuits
 repo_name: lstux/circuits
 edit_uri: edit/main/docs/
@@ -57,6 +57,8 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.fancylists
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.tasklist:
       custom_checkbox: true
   - pymdownx.emoji:
@@ -101,8 +103,26 @@ nav:
       - "3.4 · Le détrompeur": module-3/detrompeur.md
       - "3.5 · La LED RGB": module-3/led-rgb.md
       - "Bilan du module 3": module-3/bilan.md
-  - Modules à venir:
-      - "Module 4 · Le condensateur": modules/module-4.md
-      - "Module 5 · Le transistor": modules/module-5.md
-      - "Module 6 · Vers le microcontrôleur": modules/module-6.md
+  - "Module 4 · Le condensateur":
+      - module-4/index.md
+      - "4.1 · Le condensateur, un réservoir": module-4/condensateur.md
+      - "4.2 · La LED qui s'éteint doucement": module-4/charge-decharge.md
+      - "4.3 · La constante de temps RC": module-4/constante-rc.md
+      - "4.4 · Un clignotant sans cerveau": module-4/clignotant.md
+      - "Bilan du module 4": module-4/bilan.md
+  - "Module 5 · Le transistor":
+      - module-5/index.md
+      - "5.1 · Un interrupteur commandé": module-5/transistor.md
+      - "5.2 · Un petit courant en commande un gros": module-5/gain.md
+      - "5.3 · La veilleuse automatique": module-5/veilleuse.md
+      - "5.4 · Le multivibrateur": module-5/multivibrateur.md
+      - "Bilan du module 5": module-5/bilan.md
+  - "Module 6 · Vers le microcontrôleur":
+      - module-6/index.md
+      - "6.1 · Les niveaux logiques": module-6/niveaux-logiques.md
+      - "6.2 · Une broche, un interrupteur piloté": module-6/gpio.md
+      - "6.3 · La résistance reste indispensable": module-6/resistance-broche.md
+      - "6.4 · Blink sur Arduino": module-6/blink-arduino.md
+      - "6.5 · Blink sur Raspberry Pi Pico": module-6/blink-pico.md
+      - "Bilan du module 6": module-6/bilan.md
   - Glossaire: glossaire.md
