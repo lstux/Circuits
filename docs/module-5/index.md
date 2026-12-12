@@ -6,7 +6,7 @@ commande, et lui laisse passer un courant bien plus grand. Il y en a des milliar
 dans chaque ordinateur, chaque téléphone… et dans l'Arduino et la Pico du module 6.
 
 <div class="bulle hase" markdown>
-![La hase, toute contente](../assets/mascottes/hase-content.webp)
+![La hase dit bonjour](../assets/mascottes/hase-salut.webp)
 
 **La hase** : dans ce module, on fabrique une **veilleuse qui s'allume toute seule
 quand il fait noir**, et un **clignotant à deux LED**, entièrement fait main, sans

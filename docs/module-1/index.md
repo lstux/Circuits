@@ -5,7 +5,7 @@ On en utilise tous les jours, mais on ne la voit jamais. Dans ce premier module,
 **apprendre à la mesurer**.
 
 <div class="bulle hase" markdown>
-![La hase, toute contente](../assets/mascottes/hase-content.webp)
+![La hase dit bonjour](../assets/mascottes/hase-salut.webp)
 
 **La hase** : salut ! Le renard et moi, on débute en électronique, comme toi. On va tout découvrir ensemble : faire les expériences, se tromper parfois, et comprendre pourquoi.
 </div>

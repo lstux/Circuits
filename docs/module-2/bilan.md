@@ -1,8 +1,7 @@
 # Bilan du module 2
 
-<div class="duo-mascottes" markdown>
-![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
-![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+<div class="duo-scene" markdown>
+![Le renard et la hase se tapent dans la main](../assets/mascottes/duo-tope.webp)
 </div>
 
 Bravo ! Tu sais maintenant freiner le courant, le calculer, et protéger une LED.

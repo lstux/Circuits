@@ -4,9 +4,8 @@ Voici la dernière étape du parcours, celle qu'on attendait depuis le début : 
 clignoter une LED avec une **Arduino** ou une **Raspberry Pi Pico**, et comprendre
 **vraiment** ce qui se passe. Tu vas voir : tu sais déjà presque tout !
 
-<div class="duo-mascottes" markdown>
-![Le renard, tout content](../assets/mascottes/renard-content.webp)
-![La hase, toute contente](../assets/mascottes/hase-content.webp)
+<div class="duo-scene" markdown>
+![Le renard et la hase devant la LED qui clignote, branchée à une carte et à un ordinateur](../assets/mascottes/duo-blink.webp)
 </div>
 
 !!! abstract "À la fin de ce module, tu sauras…"

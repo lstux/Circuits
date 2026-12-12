@@ -8,6 +8,10 @@ Les fiches du module 1 se font **étape par étape**, avec le renard et la hase.
 débutent : ils font des paris, se trompent, comprennent et réussissent, en même temps
 que toi.
 
+<div class="duo-scene" markdown>
+![Le renard et la hase cherchent pourquoi leur LED ne s'allume pas](assets/mascottes/duo-rate.webp)
+</div>
+
 - En haut de la fiche, tu choisis **ton niveau** : 🌱 Je découvre, 💡 Je comprends ou
   🚀 Plus loin. Les étapes s'adaptent.
 - Certaines étapes ont un **défi** 🎯 à réussir dans le simulateur, ou une question.

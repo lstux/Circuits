@@ -18,7 +18,7 @@ quand tu n'as pas le matériel.
 [Commencer le module 1](module-1/index.md){ .md-button .md-button--primary }
 [Voir le parcours](plan.md){ .md-button }
 </div>
-![Le renard et la hase marchent ensemble, sac sur le dos](assets/mascottes/duo.webp)
+![Le renard et la hase construisent un circuit ensemble](assets/mascottes/duo-atelier.webp)
 </div>
 
 ## Le parcours
@@ -74,6 +74,13 @@ quand tu n'as pas le matériel.
     [:octicons-arrow-right-24: C'est parti](module-6/index.md)
 
 </div>
+
+<div class="duo-scene" markdown>
+![Le renard et la hase, tout étonnés devant la LED qui clignote](assets/mascottes/duo-blink.webp)
+</div>
+
+**Voilà où on arrive au module 6** : une LED qui clignote, commandée par un programme.
+Et cette fois, on sait exactement ce qui se passe dans chaque fil.
 
 ## Trois niveaux, pour tous les âges
 

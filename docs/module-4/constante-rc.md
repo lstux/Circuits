@@ -55,7 +55,7 @@ Et le plus beau : si on **double** la résistance, le temps **double**. Si on do
 condensateur, le temps double aussi. On peut donc **choisir** le temps qu'on veut.
 
 <div class="bulle hase" markdown>
-![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+![La hase écrit dans son carnet](../assets/mascottes/hase-carnet.webp)
 
 **La hase** : tes essais 1 et 3 ? Avec 10 kΩ, il faut environ 10 secondes ; avec
 4,7 kΩ, environ deux fois moins. L'essai 4 est cent fois plus rapide que le premier :

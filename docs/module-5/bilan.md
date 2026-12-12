@@ -1,8 +1,7 @@
 # Bilan du module 5
 
-<div class="duo-mascottes" markdown>
-![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
-![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+<div class="duo-scene" markdown>
+![Le renard et la hase se tapent dans la main](../assets/mascottes/duo-tope.webp)
 </div>
 
 Bravo ! Tu maîtrises la brique de base de toute l'électronique moderne. Avec un
