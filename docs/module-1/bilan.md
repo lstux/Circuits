@@ -1,14 +1,17 @@
 # Bilan du module 1
 
-<div class="duo-mascottes" markdown>
-![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
-![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+Bravo, tu as fini les fiches du premier module ! Le renard, la hase et toi, vous allez
+vérifier que vous avez tout retenu, puis fabriquer une vraie lampe de poche.
+
+<div class="parcours" data-fiche="1.bilan" data-module="1" data-badge="Apprentis électriciens" markdown>
+
+<div class="etape" data-titre="Ce qu'on a découvert ensemble" markdown>
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : avant le quiz, on fait le point. Je relis mes notes à voix haute, vous me dites si j'oublie quelque chose ?
 </div>
-
-Bravo, tu as fini le premier module ! Vérifie que tu as tout retenu, puis passe au
-mini-projet.
-
-## Ce qu'il faut retenir
 
 - L'électricité ne circule que dans un **circuit fermé** : une boucle complète, de la
   pile à la pile.
@@ -21,31 +24,78 @@ mini-projet.
 - Les **métaux** sont des **conducteurs**. Le plastique, le bois, le verre et le
   caoutchouc sont des **isolants**.
 
-## Le quiz
+<div class="bulle renard" markdown>
+![Le renard, content](../assets/mascottes/renard-content.webp)
 
-1. Pour qu'une ampoule s'allume, il faut que le circuit soit…
-2. Quelle est l'unité de la tension ? Et celle du courant ?
-3. Une pile neuve marquée 1,5 V affiche 1,61 V au multimètre. Est-ce normal ?
-4. Je mesure la tension d'une pile et l'écran affiche un signe moins. Pourquoi ?
-5. Pourquoi ne faut-il jamais relier les deux bornes d'une pile avec un fil seul ?
-6. Cite deux conducteurs et deux isolants.
-7. L'interrupteur est en position « éteint ». Le circuit est-il ouvert ou fermé ?
+**Le renard** : et moi, j'ai appris qu'il valait mieux parier **avant** de tester. Même quand on perd son pari, on apprend un truc !
+</div>
 
-??? question "Réponses"
-    1. **Fermé** (une boucle complète).
-    2. Le **volt** (V) pour la tension, l'**ampère** (A) pour le courant.
-    3. **Oui** : une pile neuve affiche souvent un peu plus que la valeur écrite.
-    4. Les pointes du multimètre sont **inversées**.
-    5. C'est un **court-circuit** : le courant devient très fort, le fil et la pile
-       chauffent.
-    6. Conducteurs : cuivre, fer, aluminium… Isolants : plastique, bois, verre,
-       caoutchouc…
-    7. **Ouvert**. « Éteindre », c'est ouvrir le circuit.
+</div>
 
-## Mini-projet : ta lampe de poche maison
+<div class="etape" data-titre="Le quiz, première manche" markdown>
+
+<div class="quiz" markdown>
+**1. Pour qu'une ampoule s'allume, il faut que le circuit soit…**
+
+- [ ] Ouvert :: Un circuit ouvert, c'est une boucle coupée. Réessaie !
+- [x] Fermé :: Oui : une boucle complète, de la pile à la pile.
+</div>
+
+<div class="quiz" markdown>
+**2. Quelle est l'unité de la tension ?**
+
+- [ ] L'ampère (A) :: L'ampère, c'est pour le courant. Réessaie !
+- [x] Le volt (V) :: Oui. Et l'ampère (A), c'est pour le courant.
+- [ ] Le watt (W) :: Le watt, c'est la puissance. Réessaie !
+</div>
+
+<div class="quiz" markdown>
+**3. Une pile neuve marquée 1,5 V affiche 1,61 V au multimètre. Est-ce normal ?**
+
+- [x] Oui :: Une pile neuve affiche souvent un peu plus que la valeur écrite.
+- [ ] Non, le multimètre se trompe :: Le multimètre a raison : 1,5 V est une valeur moyenne. Réessaie !
+</div>
+
+</div>
+
+<div class="etape" data-titre="Le quiz, deuxième manche" markdown>
+
+<div class="quiz" markdown>
+**4. L'écran du multimètre affiche un signe moins. Pourquoi ?**
+
+- [ ] La pile est vide :: Une pile vide afficherait un petit nombre, sans signe moins. Réessaie !
+- [x] Les pointes sont inversées :: Oui : rouge sur le −. La mesure reste juste.
+</div>
+
+<div class="quiz" markdown>
+**5. Pourquoi ne faut-il jamais relier les deux bornes d'une pile avec un fil seul ?**
+
+- [x] C'est un court-circuit : le fil et la pile chauffent :: Exactement. Il n'y a rien pour freiner le courant.
+- [ ] Parce que l'ampoule grillerait :: Il n'y a même pas d'ampoule dans ce montage ! Réessaie.
+- [ ] Ça ne fait rien, mais ça use la pile :: Ça fait bien pire que l'user : ça chauffe. Réessaie !
+</div>
+
+<div class="quiz" markdown>
+**6. Lequel de ces objets est un isolant ?**
+
+- [ ] Un trombone :: Le trombone est en acier : il conduit. Réessaie !
+- [x] Une règle en plastique :: Oui, le plastique est un isolant.
+- [ ] Une clé :: La clé est en métal : elle conduit. Réessaie !
+</div>
+
+<div class="quiz" markdown>
+**7. L'interrupteur est en position « éteint ». Le circuit est…**
+
+- [x] Ouvert :: Oui. « Éteindre », c'est ouvrir le circuit.
+- [ ] Fermé :: C'est le piège des mots ! Éteindre, c'est lever le pont, donc ouvrir. Réessaie.
+</div>
+
+</div>
+
+<div class="etape" data-titre="Mini-projet : la lampe de poche maison" markdown>
 
 !!! decouvre "Le défi"
-    Avec ce que tu as appris, fabrique une lampe de poche qui s'allume et s'éteint
+    Avec ce que vous avez appris, fabriquez une lampe de poche qui s'allume et s'éteint
     **sans toucher aux pinces crocodiles**.
 
 **Matériel** : la pile plate, l'ampoule et sa douille, 3 fils, et pour l'interrupteur :
@@ -60,12 +110,50 @@ deux punaises (ou attaches parisiennes), un trombone et un morceau de carton.
 5. **Bonus** : fixe le tout dans une boîte (un rouleau de papier toilette, une boîte à
    chaussures…) et décore-la !
 
-??? tip "Ça ne marche pas ?"
+<div class="bulle renard" markdown>
+![Le renard, embêté](../assets/mascottes/renard-oups.webp)
+
+**Le renard** : le mien ne marche pas ! Pourtant tout est bien branché…
+</div>
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : ton trombone est tout coloré… Il ne serait pas recouvert de plastique, par hasard ? On sort le multimètre !
+</div>
+
+??? tip "Ça ne marche pas chez toi non plus ?"
     Vérifie avec le multimètre en position continuité : il doit biper entre les deux
     punaises quand le trombone les touche toutes les deux, et rester muet quand il est
-    écarté. Vérifie aussi que le trombone n'est pas recouvert de plastique.
+    écarté. Vérifie aussi que le trombone n'est pas recouvert de plastique (un
+    isolant !) : prends un trombone en métal nu.
 
-## Et la suite ?
+</div>
 
-Au module 2, on découvre la **résistance** : comment freiner le courant, pourquoi c'est
-indispensable pour une LED, et comment on le calcule avec la célèbre **loi d'Ohm**.
+<div class="etape fin" data-titre="Module 1 réussi !" markdown>
+
+<div class="badge-gagne" markdown>
+![Le renard et la hase](../assets/mascottes/duo.webp)
+Badge « Apprentis électriciens »
+</div>
+
+**Le module 1 est terminé !** Le renard, la hase et toi, vous savez maintenant fermer un
+circuit, mesurer une tension et reconnaître un conducteur.
+
+<div class="bulle hase" markdown>
+![La hase, contente](../assets/mascottes/hase-content.webp)
+
+**La hase** : au module 2, on découvre la **résistance** : ce qui freinait le courant dans la mine de crayon. Il paraît que c'est indispensable pour allumer une LED sans la griller.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard, ravi](../assets/mascottes/renard-eureka.webp)
+
+**Le renard** : une LED ! Enfin un pas de plus vers l'Arduino. On y va ?
+</div>
+
+[Module 2 : la résistance et la loi d'Ohm →](../module-2/index.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

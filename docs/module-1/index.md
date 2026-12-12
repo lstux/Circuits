@@ -7,8 +7,16 @@ On en utilise tous les jours, mais on ne la voit jamais. Dans ce premier module,
 <div class="bulle hase" markdown>
 ![La hase, toute contente](../assets/mascottes/hase-content.webp)
 
-**La hase** : salut ! Le renard et moi, on t'accompagne tout au long du parcours. Dans ce module, on commence par le plus simple : une pile, une ampoule et des fils.
+**La hase** : salut ! Le renard et moi, on débute en électronique, comme toi. On va tout découvrir ensemble : faire les expériences, se tromper parfois, et comprendre pourquoi.
 </div>
+
+<div class="bulle renard" markdown>
+![Le renard, tout content](../assets/mascottes/renard-content.webp)
+
+**Le renard** : on commence par le plus simple : une pile, une ampoule et des fils. Chaque fiche est un petit parcours, avec des défis à réussir. Au bout du module, il y a un badge !
+</div>
+
+<div class="progression-module" data-module="1" data-fiches="1.1 1.2 1.3 1.4 1.bilan" data-badge="Badge « Apprentis électriciens »" data-image="../assets/mascottes/duo.webp"></div>
 
 !!! abstract "À la fin de ce module, tu sauras…"
     - expliquer pourquoi une ampoule ne s'allume que si le circuit est **fermé** ;

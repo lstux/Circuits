@@ -396,3 +396,202 @@
   .sim-curseur { flex-wrap: wrap; }
   .sim-curseur input[type="range"] { width: 9rem; }
 }
+
+/* ================= Parcours interactifs (parcours.js) =================
+ * Sans JavaScript, la fiche reste une page normale : tout est visible.
+ */
+.md-typeset .parcours .etape { margin: 0 0 1.5rem; }
+.md-typeset .parcours:not(.parcours-actif) .reaction,
+.md-typeset .parcours:not(.parcours-actif) .reussite { opacity: .9; }
+
+.md-typeset .parcours-actif .etape {
+  padding: .2rem 1.2rem 1rem;
+  border-radius: 1rem;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 .1rem .9rem rgb(0 0 0 / 8%);
+  animation: etape-arrive .35s ease-out;
+}
+.md-typeset .parcours-actif.tout-voir .etape { animation: none; }
+.md-typeset .parcours-actif.tout-voir .etape.hors-niveau { opacity: .75; }
+@keyframes etape-arrive { from { opacity: 0; transform: translateY(.8rem); } to { opacity: 1; transform: none; } }
+
+.md-typeset .etape-titre {
+  margin: .8rem 0 .4rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  outline: none;
+}
+.md-typeset .etape-pastille {
+  display: inline-block;
+  margin-right: .4rem;
+  padding: .05rem .55rem;
+  border-radius: 1rem;
+  font-size: .62rem;
+  font-weight: 700;
+  vertical-align: middle;
+  color: #fff;
+  background: var(--circuits-decouvre);
+}
+.md-typeset .etape-titre.niveau-2 .etape-pastille { background: var(--circuits-comprends); }
+.md-typeset .etape-titre.niveau-3 .etape-pastille { background: var(--circuits-loin); }
+
+/* La barre du haut : niveau, jauge, points */
+.md-typeset .parcours-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin: 0 0 1rem;
+  padding: .6rem .9rem;
+  border-radius: .9rem;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 .1rem .6rem rgb(0 0 0 / 10%);
+  font-size: .7rem;
+}
+.parcours-niveaux { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.parcours-legende { font-weight: 700; }
+.parcours-niveaux button, .parcours-nav .parcours-retour, .pm-raz {
+  padding: .25rem .65rem;
+  border: 1.5px solid var(--md-default-fg-color--lighter);
+  border-radius: 1rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  cursor: pointer;
+}
+.parcours-niveaux button.actif { background: var(--md-accent-fg-color); border-color: var(--md-accent-fg-color); color: #fff; }
+.parcours-avance { display: flex; align-items: center; gap: .6rem; flex: 1 1 10rem; }
+.parcours-jauge { flex: 1; height: .55rem; border-radius: 1rem; background: var(--md-default-fg-color--lightest); overflow: hidden; }
+.parcours-jauge > span { display: block; height: 100%; width: 0; border-radius: 1rem; background: linear-gradient(90deg, #f9a825, #ef6c00); transition: width .4s; }
+.parcours-compteur { white-space: nowrap; font-weight: 700; }
+.md-typeset ol.parcours-points { display: flex; flex-wrap: wrap; gap: .3rem; flex: 1 1 auto; margin: 0; padding: 0; list-style: none; }
+.md-typeset ol.parcours-points li { margin: 0; }
+.parcours-points button {
+  width: 1.6rem; height: 1.6rem;
+  border: 2px solid var(--md-default-fg-color--lighter);
+  border-radius: 50%;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit; font-size: .62rem; font-weight: 700;
+  cursor: pointer;
+}
+.parcours-points button.fait { background: #2e9d4a; border-color: #2e9d4a; color: #fff; }
+.parcours-points button.ici { border-color: var(--md-accent-fg-color); box-shadow: 0 0 0 3px rgb(255 110 64 / 25%); }
+.parcours-points button:disabled { opacity: .4; cursor: default; }
+.parcours-tout { margin-left: auto; cursor: pointer; }
+.parcours-tout input { vertical-align: middle; }
+
+/* La navigation du bas */
+.md-typeset .parcours-nav { display: flex; align-items: center; gap: .8rem; margin: 1rem 0 2rem; font-size: .75rem; }
+.md-typeset .parcours-nav .parcours-suivant { margin-left: auto; cursor: pointer; }
+.md-typeset .parcours-nav .parcours-suivant:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.6); }
+.md-typeset .parcours-nav .parcours-suivant.pret { animation: suivant-pret 1.2s ease-in-out 2; }
+@keyframes suivant-pret { 50% { transform: scale(1.07); } }
+.parcours-indice { font-style: italic; color: var(--md-default-fg-color--light); }
+.parcours-nav [hidden] { display: none; }
+
+/* Le défi d'une étape */
+.md-typeset .defi {
+  position: relative;
+  margin: 1rem 0;
+  padding: .7rem 1rem .7rem 3rem;
+  border: 2px dashed #ef6c00;
+  border-radius: .8rem;
+  background: rgb(255 167 38 / 10%);
+  font-size: .8rem;
+}
+.md-typeset .defi::before { content: "🎯"; position: absolute; left: .9rem; top: .55rem; font-size: 1.3rem; }
+.md-typeset .defi > :first-child { margin-top: 0; }
+.md-typeset .defi > :last-child { margin-bottom: 0; }
+.md-typeset .defi-reussi .defi { border-style: solid; border-color: #2e9d4a; background: rgb(46 157 74 / 10%); }
+.md-typeset .defi-reussi .defi::before { content: "✅"; }
+
+/* Réactions et réussites : cachées tant que rien ne s'est passé */
+.md-typeset .parcours-actif .reaction,
+.md-typeset .parcours-actif .reussite { display: none; }
+.md-typeset .parcours-actif .reaction.visible,
+.md-typeset .parcours-actif .reussite.visible { display: block; animation: etape-arrive .35s ease-out; }
+
+/* Dans un parcours, le renard parle depuis la droite : ça fait une conversation */
+.md-typeset .parcours .bulle.renard { flex-direction: row-reverse; }
+.md-typeset .parcours .bulle.renard > div::before,
+.md-typeset .parcours .bulle.renard > p:not(:first-child)::before {
+  left: auto; right: -.6rem;
+  border-left: .6rem solid #fff0e0; border-right: 0;
+}
+
+/* Les questions */
+.md-typeset .quiz {
+  margin: 1rem 0;
+  padding: .8rem 1rem;
+  border-radius: .8rem;
+  background: rgb(30 120 200 / 8%);
+  border-left: 4px solid var(--circuits-comprends);
+}
+.md-typeset .quiz > p:first-child { margin-top: 0; }
+.md-typeset .quiz.hypothese { background: rgb(138 63 192 / 8%); border-left-color: var(--circuits-loin); }
+.quiz-choix { display: flex; flex-wrap: wrap; gap: .45rem; }
+.md-typeset .quiz-option {
+  padding: .45rem .9rem;
+  border: 2px solid var(--md-default-fg-color--lighter);
+  border-radius: .7rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit; font-size: .78rem;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.md-typeset .quiz-option:hover:not(:disabled) { border-color: var(--md-accent-fg-color); }
+.md-typeset .quiz-option:disabled { opacity: .45; cursor: default; }
+.md-typeset .quiz-option.bon { border-color: #2e9d4a; background: rgb(46 157 74 / 15%); }
+.md-typeset .quiz-option.choisi { border-color: var(--circuits-loin); background: rgb(138 63 192 / 15%); }
+.md-typeset .quiz-option.faux { border-color: #d32f2f; background: rgb(211 47 47 / 10%); animation: quiz-non .4s; }
+@keyframes quiz-non { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+.md-typeset .quiz-retour { display: none; margin-top: .6rem; font-size: .76rem; }
+.md-typeset .quiz-retour.visible { display: block; }
+.md-typeset .quiz-retour.bon::before { content: "✅ "; }
+.md-typeset .quiz-retour.faux::before { content: "🤔 "; }
+.md-typeset .quiz-retour.hypothese::before { content: "📝 "; }
+
+/* L'étape finale et ses confettis */
+.md-typeset .etape.fin { position: relative; overflow: hidden; text-align: center; }
+.md-typeset .etape.fin .bulle { text-align: left; }
+.confettis { position: absolute; inset: 0; pointer-events: none; }
+.confettis span { position: absolute; top: -2rem; animation: confetti 2.6s ease-in forwards; }
+@keyframes confetti { to { transform: translateY(30rem) rotate(320deg); opacity: 0; } }
+.md-typeset .badge-gagne {
+  display: inline-flex; flex-direction: column; align-items: center; gap: .3rem;
+  margin: .5rem auto 1rem; padding: 1rem 1.6rem;
+  border-radius: 1.2rem;
+  background: radial-gradient(circle at 50% 30%, #fff6d6, #ffd36b);
+  color: #4a3200; font-weight: 800;
+  box-shadow: 0 .2rem 1rem rgb(239 108 0 / 30%);
+}
+.md-typeset .badge-gagne img { width: 7rem; }
+
+/* La progression d'un module */
+.md-typeset .progression-module {
+  display: flex; align-items: center; gap: 1.2rem;
+  margin: 1.2rem 0; padding: 1rem 1.2rem;
+  border-radius: 1rem;
+  background: var(--md-code-bg-color);
+  font-size: .75rem;
+}
+.md-typeset .progression-module:empty { display: none; }
+.pm-badge { position: relative; flex: 0 0 6rem; text-align: center; }
+.pm-badge img { width: 6rem; filter: grayscale(1) opacity(.45); transition: filter .4s; }
+.pm-badge.gagne img { filter: none; }
+.pm-ruban { display: block; font-size: .6rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.pm-texte { flex: 1; display: flex; flex-direction: column; gap: .4rem; }
+.pm-texte strong { font-size: .9rem; }
+.pm-raz { align-self: flex-start; font-size: .65rem; opacity: .7; }
+
+/* Fiches réussies cochées dans le menu et dans les tableaux */
+.md-nav__link.parcours-fait::after,
+.md-typeset a.parcours-fait::after { content: " ✓"; color: #2e9d4a; font-weight: 800; }
+
+@media screen and (max-width: 30em) {
+  .md-typeset .parcours-actif .etape { padding: .1rem .7rem .8rem; }
+  .parcours-tout { margin-left: 0; }
+}
+.md-typeset .badge-gagne > p { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin: 0; }
