@@ -68,6 +68,8 @@ plate**. Regarde l'ampoule à droite (la pompe à gauche, on en parle juste apr�
 <div class="sim" data-sim="eau"></div>
 
 <div class="reaction" data-quand="eau-9v" markdown>
+![Le renard tient l'ampoule grillée qui fume encore, branchée sur la pile de 9 V](../assets/mascottes/gag-ampoule.webp){ .gag-image loading=lazy }
+
 <div class="bulle renard" markdown>
 ![Le renard, embêté](../assets/mascottes/renard-oups.webp)
 

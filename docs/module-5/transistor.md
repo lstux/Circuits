@@ -74,6 +74,8 @@ envoyant un tout petit courant dans la **base** d'un transistor.
 <div class="sim" data-sim="transistor"></div>
 
 <div class="reaction" data-quand="tr-fil" markdown>
+![Le renard souffle sur son transistor brûlant](../assets/mascottes/gag-transistor.webp){ .gag-image loading=lazy }
+
 
 <div class="bulle renard" markdown>
 ![Le renard embêté](../assets/mascottes/renard-oups.webp)

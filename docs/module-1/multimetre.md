@@ -110,6 +110,8 @@
 <div class="sim" data-sim="multimetre"></div>
 
 <div class="reaction" data-quand="mm-ampere-pile" markdown>
+![Le renard tient le multimètre qui fume, la hase lui tend un fusible neuf et son porte-monnaie](../assets/mascottes/gag-fusible.webp){ .gag-image loading=lazy }
+
 <div class="bulle renard" markdown>
 ![Le renard, embêté](../assets/mascottes/renard-oups.webp)
 

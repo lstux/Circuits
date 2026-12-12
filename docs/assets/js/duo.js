@@ -74,8 +74,12 @@
               "hase-content", "hase-bravo", "hase-reflechit", "hase-console", "duo"],
   };
 
+  /* Scènes du duo remplacées par le duo du jeu tant qu'il n'a pas les siennes. */
+  const SCENES = ["duo", "duo-atelier", "duo-rate", "duo-tope", "duo-blink"];
+
   /* Pose absente : on se replie sur la plus proche, dans le même jeu. */
   const FAMILLE = {
+    content: "content", reflechit: "reflechit", bravo: "bravo", console: "console",
     salut: "content", materiel: "content", lunettes: "content", plaque: "content",
     carte: "content", ordi: "content", pile: "content", chrono: "content",
     multimetre: "content", led: "content",
@@ -106,12 +110,14 @@
     if (j === "kids") return pose;
     const dispo = POSES[j] || [];
     if (dispo.includes(pose)) return JEUX[j].dossier + pose;
-    if (pose.indexOf("duo") === 0) return dispo.includes("duo") ? JEUX[j].dossier + "duo" : pose;
+    if (SCENES.includes(pose)) return dispo.includes("duo") ? JEUX[j].dossier + "duo" : pose;
     const m = pose.match(/^(renard|hase)-(.+)$/);
-    if (m) {
-      const proche = m[1] + "-" + (FAMILLE[m[2]] || "content");
+    if (m && FAMILLE[m[2]]) {
+      const proche = m[1] + "-" + FAMILLE[m[2]];
       if (dispo.includes(proche)) return JEUX[j].dossier + proche;
     }
+    /* Les gags illustrés (gag-…, renard-suie, duo-pop…) n'ont pas d'équivalent proche :
+       on garde l'image des petits en attendant celle du jeu (pages de prompts ados et grands). */
     return pose;
   }
 

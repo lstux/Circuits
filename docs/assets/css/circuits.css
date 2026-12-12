@@ -691,3 +691,15 @@ html[data-duo="sk-fr"] .md-typeset .admonition.comprends::after { background-ima
 html[data-duo="sk-fr"] .md-typeset .admonition.loin::after { background-image: url("../mascottes/sk-fr/renard-reflechit.webp"); }
 html[data-duo="sk-fr"] .md-typeset .admonition.materiel::after { background-image: url("../mascottes/sk-fr/hase-content.webp"); }
 html[data-duo="sk-fr"] .md-typeset .admonition.danger::after { background-image: url("../mascottes/sk-fr/hase-reflechit.webp"); }
+
+/* ================= Les gags illustrés (le renard grille un truc dans l'histoire) ================= */
+.md-typeset .gag-image {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  margin: .4rem auto .2rem;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 18%));
+}
+.md-typeset .reaction.visible .gag-image { animation: gag-arrivee .5s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes gag-arrivee { from { transform: scale(.6) rotate(-4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .md-typeset .reaction.visible .gag-image { animation: none; } }

@@ -92,6 +92,8 @@ simulateur : il te montre ce qui arriverait, mais il coupe avant que la LED ne g
 <div class="sim" data-sim="led-resistance"></div>
 
 <div class="reaction" data-quand="led-sans-r" markdown>
+![La LED du renard fait pop sur la pile, la hase se pince le nez et brandit une résistance](../assets/mascottes/gag-led.webp){ .gag-image loading=lazy }
+
 
 <div class="bulle renard" markdown>
 ![Le renard embêté](../assets/mascottes/renard-oups.webp)
