@@ -123,6 +123,17 @@
     "rc-egalite": (d) => d.sim === "constante-rc" && d.court && d.ra !== d.rb && Math.abs(d.ra * d.ca - d.rb * d.cb) < 1e-6,
     "cligno-rapide": (d) => d.sim === "clignotant" && /très souvent/.test(d.message),
     "cligno-lent": (d) => d.sim === "clignotant" && /patience/.test(d.message),
+
+    /* Module 5 */
+    "tr-allume": (d) => d.sim === "transistor" && d.on && d.par === "r",
+    "tr-doigt": (d) => d.sim === "transistor" && d.on && d.par === "doigt",
+    "tr-fil": (d) => d.sim === "transistor" && /Stop/.test(d.message),
+    "gain-entrouvert": (d) => d.sim === "gain" && /entrouvert/.test(d.message),
+    "gain-limite": (d) => d.sim === "gain" && d.beta === 200 && d.rb === 100000 && /saturé/.test(d.message),
+    "veil-nuit": (d) => d.sim === "veilleuse" && /Il fait sombre/.test(d.message),
+    "veil-seuil": (d) => d.sim === "veilleuse" && /au seuil/.test(d.message),
+    "mv-asym": (d) => d.sim === "multivibrateur" && d.c1 !== d.c2,
+    "mv-2x": (d) => d.sim === "multivibrateur" && d.c1 === d.c2 && d.r * d.c1 <= 0.5 * 47000 * 22e-6 * 1.01,
   };
 
   const NIVEAUX = [

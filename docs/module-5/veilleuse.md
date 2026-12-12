@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** fabriquer une veilleuse qui s'allume **toute seule**
 quand il fait noir, et s'éteint quand le jour revient.
 
+<div class="parcours" data-fiche="5.3" data-module="5" markdown>
+
+<div class="etape" data-titre="Une résistance qui voit la lumière" markdown>
+
+<div class="bulle hase" markdown>
+![La hase regarde à la loupe](../assets/mascottes/hase-loupe.webp)
+
+**La hase** : voici une **photorésistance** : une résistance qui change avec la lumière. Je me demande dans quel sens.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard content](../assets/mascottes/renard-content.webp)
+
+**Le renard** : facile : plus il y a de lumière, plus elle résiste. La lumière, c'est de l'énergie, ça doit freiner !
+</div>
+
+<div class="quiz hypothese" markdown>
+**Dans le noir, la résistance de la photorésistance…**
+
+- [ ] Diminue :: C'est le pari du renard. On mesure !
+- [ ] Augmente :: On mesure !
+- [ ] Ne change pas :: On mesure !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Un transistor NPN **BC547**
     - [ ] Une **photorésistance** (LDR)
@@ -21,11 +49,9 @@ quand il fait noir, et s'éteint quand le jour revient.
     - La résistance fixe de **10 kΩ** protège la base, même si le potentiomètre est
       tourné à fond. Ne l'enlève pas.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    Une photorésistance est une résistance qui **change avec la lumière**. Peut-elle
-    commander un transistor ?
+<div class="etape" data-titre="On fait connaissance, puis on monte la veilleuse" markdown>
 
 **D'abord, on fait connaissance avec la photorésistance**
 
@@ -45,13 +71,54 @@ quand il fait noir, et s'éteint quand le jour revient.
    s'éteint.
 7. Tourne le potentiomètre pour régler à partir de quelle obscurité la LED s'allume.
 
+<div class="bulle renard" markdown>
+![Le renard embêté](../assets/mascottes/renard-oups.webp)
+
+**Le renard** : dans le noir, elle monte à presque 1 MΩ ! C'est l'inverse de mon pari : elle résiste plus quand il fait noir.
+</div>
+
+</div>
+
+<div class="etape" data-titre="À toi de faire tomber la nuit" data-defi="veil-nuit" markdown>
+
+<div class="defi" markdown>
+**Défi** : baisse la lumière jusqu'à ce que la veilleuse s'allume **franchement**.
+</div>
+
 <div class="sim" data-sim="veilleuse"></div>
 
-## Je comprends
+<div class="reaction" data-quand="veil-seuil" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    La photorésistance et le potentiomètre se **partagent** la tension de la pile.
-    Celui qui a la plus grande résistance garde la plus grande part.
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : au crépuscule, le transistor est à moitié ouvert : la LED s'allume à peine. Encore un peu plus sombre…
+</div>
+
+</div>
+
+<div class="reussite" markdown>
+
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : il fait noir, la photorésistance monte, la base reçoit du courant, et la LED s'allume toute seule !
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
+
+**Le renard** : une vraie veilleuse automatique ! Et le potentiomètre règle à partir de quand elle s'allume.
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Le partage de la tension" data-niveau="2" markdown>
+
+La photorésistance et le potentiomètre se **partagent** la tension de la pile.
+Celui qui a la plus grande résistance garde la plus grande part.
 
 La photorésistance a une **petite** résistance à la lumière (quelques kΩ), et une
 **très grande** résistance dans le noir (jusqu'à 1 MΩ).
@@ -71,10 +138,9 @@ C'est le **pont diviseur** du module 2, qui commande maintenant un transistor !
 ont souvent un petit capteur de lumière sur le dessus.
 </div>
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    Le calcul du seuil, et comment éviter que la veilleuse clignote au crépuscule.
+<div class="etape" data-titre="Le pont diviseur et le seuil de 0,65 V" data-niveau="3" markdown>
 
 **Le seuil de basculement.** Notons \(R_h = 10\ \text{k}\Omega + R_\text{pot}\) la
 résistance du haut et \(R_\text{LDR}\) celle du bas. Tant que le transistor ne conduit
@@ -100,21 +166,37 @@ microcontrôleur quand il lit une valeur et décide « au-dessus de tant, j'allu
 demande 5 mA, il en faut 0,05 mA dans la base avec \(\beta = 100\)) et sans aucun
 risque pour le transistor.
 
-## Défi
+</div>
 
-1. La photorésistance a-t-elle une plus grande résistance le jour ou la nuit ?
-2. La veilleuse s'allume trop tôt, dès qu'un nuage passe. Que fais-tu ?
-3. Comment inverser le montage pour que la LED s'allume quand il fait **jour** ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. La **nuit** : dans le noir, sa résistance devient très grande.
-    2. On tourne le potentiomètre pour **augmenter** la résistance du haut : il faudra
-       plus d'obscurité pour allumer la LED.
-    3. On **échange** la photorésistance et l'ensemble 10 kΩ + potentiomètre : la LDR
-       en haut (entre le + et la base), les résistances en bas. Attention, il faut
-       alors une résistance de protection en série avec la LDR, car à forte lumière
-       elle descend à quelques centaines d'ohms.
+<div class="quiz" markdown>
+**La veilleuse s'allume trop tôt, dès qu'un nuage passe. Que fais-tu ?**
 
----
+- [x] Je tourne le potentiomètre pour augmenter la résistance du haut :: Il faudra plus d'obscurité pour allumer la LED.
+- [ ] Je change la LED :: La LED n'y est pour rien : c'est le réglage du seuil, avec le potentiomètre.
+- [ ] J'ajoute une pile :: Ça ne règle pas le seuil : c'est le rôle du potentiomètre.
+</div>
 
-**Fiche suivante** : [5.4 · Le multivibrateur](multivibrateur.md)
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle renard" markdown>
+![Le renard chronomètre](../assets/mascottes/renard-chrono.webp)
+
+**Le renard** : et avec deux transistors qui se commandent l'un l'autre ? Je parie qu'on peut faire un clignotant !
+</div>
+
+[Suite : 5.4 · Le multivibrateur →](multivibrateur.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

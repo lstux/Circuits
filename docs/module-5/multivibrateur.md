@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** construire un **clignotant entièrement fait main** : deux
 transistors, deux condensateurs, et deux LED qui s'allument chacune leur tour.
 
+<div class="parcours" data-fiche="5.4" data-module="5" markdown>
+
+<div class="etape" data-titre="Deux transistors qui se parlent" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard chronomètre](../assets/mascottes/renard-chrono.webp)
+
+**Le renard** : au module 4, on avait une LED clignotante toute faite. Cette fois, on fabrique le clignotant nous-mêmes, avec deux transistors et deux condensateurs !
+</div>
+
+<div class="bulle hase" markdown>
+![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
+
+**La hase** : le schéma est symétrique : chaque transistor éteint l'autre à travers un condensateur. On pose les fils un par un, et on coche.
+</div>
+
+<div class="quiz hypothese" markdown>
+**Si on met deux condensateurs de tailles différentes, les deux LED…**
+
+- [ ] Restent allumées le même temps :: On teste !
+- [ ] Ne restent pas allumées le même temps :: On teste !
+- [ ] Ne clignotent plus :: On teste !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Deux transistors NPN **BC547**
     - [ ] Deux condensateurs chimiques de **22 µF**, 16 V ou plus
@@ -23,11 +51,9 @@ transistors, deux condensateurs, et deux LED qui s'allument chacune leur tour.
     - Chaque base reçoit son courant par une résistance de **47 kΩ** : jamais de fil
       direct.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    Le montage est symétrique : deux moitiés identiques qui se « parlent » à travers
-    les condensateurs. Prends ton temps, et coche chaque fil posé.
+<div class="etape" data-titre="On câble, fil par fil" markdown>
 
 Commence par placer les deux transistors face plate vers toi, assez loin l'un de
 l'autre. Pour chacun (on les appelle **T1** à gauche et **T2** à droite) :
@@ -47,13 +73,48 @@ Puis on croise avec les condensateurs :
 Branche la pile : les LED clignotent chacune leur tour, environ une fois par seconde !
 Si rien ne se passe, revérifie les pattes des transistors et le sens des condensateurs.
 
+</div>
+
+<div class="etape" data-titre="À toi de régler le rythme" data-defi="mv-2x" markdown>
+
+<div class="defi" markdown>
+**Défi** : fais clignoter le montage **deux fois plus vite** qu'au départ (47 kΩ et 22 µF), avec deux condensateurs identiques.
+</div>
+
 <div class="sim" data-sim="multivibrateur"></div>
 
-## Je comprends
+<div class="reaction" data-quand="mv-asym" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Les deux transistors jouent à la **balançoire** : quand l'un s'allume, il éteint
-    l'autre pour un moment. Puis c'est l'autre qui reprend la main.
+<div class="bulle renard" markdown>
+![Le renard étonné](../assets/mascottes/renard-etonne.webp)
+
+**Le renard** : avec deux condensateurs différents, une LED reste allumée bien plus longtemps que l'autre ! Chaque condensateur règle le temps d'une LED.
+</div>
+
+</div>
+
+<div class="reussite" markdown>
+
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : R × C divisé par deux, et le rythme double. C'est toujours la constante de temps du module 4 qui commande !
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
+
+**Le renard** : un clignotant sans programme, fabriqué de nos mains. Le module 6 n'a qu'à bien se tenir !
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="La balançoire" data-niveau="2" markdown>
+
+Les deux transistors jouent à la **balançoire** : quand l'un s'allume, il éteint
+l'autre pour un moment. Puis c'est l'autre qui reprend la main.
 
 1. T1 s'ouvre : la LED rouge s'allume. En s'ouvrant, T1 tire d'un coup son
    collecteur vers le −. À travers le condensateur 1, ça **pousse la base de T2 sous
@@ -76,10 +137,9 @@ mais sans programme ! Au module 6, on verra que l'Arduino utilise aussi des
 transistors, simplement commandés par du code.
 </div>
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    La période, et pourquoi on reste sur 4,5 V.
+<div class="etape" data-titre="Le multivibrateur astable" data-niveau="3" markdown>
 
 **La période.** La base de T2 part d'environ \(-U_\text{alim} + 0{,}7\) V et remonte
 vers \(+U_\text{alim}\) à travers \(R_B\). Elle atteint 0,7 V à peu près à mi-chemin,
@@ -107,19 +167,43 @@ sans cesse. Il existe aussi le **monostable** (un seul état stable : une minute
 voir le bilan) et le **bistable** (deux états stables : une **mémoire** d'un bit, la
 brique de base de la mémoire des ordinateurs).
 
-## Défi
+</div>
 
-1. Comment faire clignoter le montage deux fois plus vite ?
-2. Que se passe-t-il si on remplace un seul des deux condensateurs par un 47 µF ?
-3. Pourquoi ce montage s'appelle-t-il un « clignotant sans cerveau » ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. Diviser R × C par deux : par exemple deux condensateurs de **10 µF** (ou deux
-       résistances de 22 kΩ).
-    2. Une des LED reste allumée environ **deux fois plus longtemps** que l'autre.
-    3. Parce qu'il n'y a **aucun programme** : c'est la charge des condensateurs (le
-       temps RC) et les transistors (les interrupteurs commandés) qui créent le rythme.
+<div class="quiz" markdown>
+**Pourquoi ce montage s'appelle-t-il un « clignotant sans cerveau » ?**
 
----
+- [x] Il n'y a aucun programme :: Ce sont les condensateurs (le temps RC) et les transistors qui créent le rythme.
+- [ ] Il clignote au hasard :: Son rythme est très régulier : il est fixé par R × C.
+</div>
 
-**Fiche suivante** : [Bilan du module 5](bilan.md)
+<div class="quiz" markdown>
+**On remplace un seul des deux condensateurs par un 47 µF (l'autre reste à 22 µF). Que se passe-t-il ?**
+
+- [x] Une LED reste allumée environ deux fois plus longtemps :: Chaque condensateur fixe la durée d'une des deux LED.
+- [ ] Le montage s'arrête :: Il continue de clignoter, mais de façon déséquilibrée.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase content](../assets/mascottes/hase-content.webp)
+
+**La hase** : le module 5 est presque fini ! Il reste le bilan, avec une minuterie qui coupe net. Et un badge !
+</div>
+
+[Suite : Bilan du module 5 →](bilan.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

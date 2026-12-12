@@ -13,6 +13,8 @@ quand il fait noir**, et un **clignotant à deux LED**, entièrement fait main, 
 aucun programme !
 </div>
 
+<div class="progression-module" data-module="5" data-fiches="5.1 5.2 5.3 5.4 5.bilan" data-badge="Badge « Chefs d'orchestre du transistor »" data-image="../assets/mascottes/duo-atelier.webp"></div>
+
 !!! abstract "À la fin de ce module, tu sauras…"
     - reconnaître les trois pattes d'un transistor NPN : **base**, **collecteur**,
       **émetteur** ;
