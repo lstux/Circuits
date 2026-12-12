@@ -63,6 +63,8 @@ découvrir qu'une broche ne peut donner **qu'un tout petit courant**.
 <div class="sim" data-sim="limite-broche"></div>
 
 <div class="reaction" data-quand="lim-stop" markdown>
+![Le renard, plein de suie, brandit une coupe et une LED grillée](../assets/mascottes/gag-record.webp){ .gag-image loading=lazy }
+
 
 <div class="bulle renard" markdown>
 ![Le renard embêté](../assets/mascottes/renard-oups.webp)

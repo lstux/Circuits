@@ -213,6 +213,7 @@
 }
 .bas-gag[hidden] { display: none; }
 .bas-gag img { width: 6.5rem; flex: 0 0 6.5rem; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 25%)); }
+.bas-gag.bas-gag-scene img { width: 11rem; flex-basis: 11rem; }
 .bas-gag-bulle {
   position: relative;
   max-width: 30rem;
@@ -321,6 +322,7 @@ html.bas-sans-defilement { overflow: hidden; }
   .bas-outils button { flex: 0 0 auto; width: 4rem; }
   .bas .bas-svg { height: 58vh; }
   .bas-gag img { width: 4.5rem; flex-basis: 4.5rem; }
+  .bas-gag.bas-gag-scene img { width: 7.5rem; flex-basis: 7.5rem; }
   .bas-gag { right: .5rem; }
   .bas-legende { min-width: 100%; }
 }
