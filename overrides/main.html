@@ -9,7 +9,7 @@
   <script>
     try {
       var d = localStorage.getItem("circuits.duo");
-      if (d === "friends" || d === "sk-fr") document.documentElement.dataset.duo = d;
+      if (d === "friends") document.documentElement.dataset.duo = d;  /* jeux complets seulement (duo.js) */
       if (localStorage.getItem("circuits.calme") === "1") document.documentElement.dataset.calme = "1";
     } catch (e) {}
   </script>

@@ -4,8 +4,10 @@
  * Trois jeux, repris des cours Slovingo d'Eric :
  *   kids    : le renard et la hase enfants (Slovingo-sk-fr-kids). C'est le jeu par défaut,
  *             celui des images de docs/assets/mascottes/.
- *   friends : Gab et Andrea, ados (Slovingo-sk-fr-friends). Images dans mascottes/friends/.
- *   sk-fr   : Gab et Andrea, adultes (Slovingo-sk-fr). Images dans mascottes/sk-fr/.
+ *   friends : Gab et Andrea, ados (Slovingo-sk-fr-friends). Images dans mascottes/friends/,
+ *             toutes les poses du duo kids (complet: true).
+ *   sk-fr   : Gab et Andrea, adultes (Slovingo-sk-fr). Images dans mascottes/sk-fr/. Pas encore
+ *             proposé dans le site (complet: false) tant que ses images ne sont pas toutes faites.
  *
  * Le choix est gardé dans le navigateur (localStorage, clé circuits.duo). Un petit script
  * dans overrides/main.html pose <html data-duo="..."> avant l'affichage, pour éviter
@@ -53,6 +55,7 @@
       renard: "Gab",
       hase: "Andrea",
       dossier: "friends/",
+      complet: true,
       texte: "Gab, bavard et ironique, et Andrea, pragmatique, qui trouve que les renards parlent trop.",
     },
     "sk-fr": {
@@ -61,15 +64,14 @@
       renard: "Gab",
       hase: "Andrea",
       dossier: "sk-fr/",
+      complet: false,
       texte: "Gab, qui découvre en même temps que ses neveux, et Andrea, qui croit tout savoir.",
     },
   };
 
-  /* Les poses qui existent dans chaque jeu (kids : toutes celles du dossier principal).
-     À compléter quand de nouvelles images arrivent dans mascottes/friends/ ou mascottes/sk-fr/. */
+  /* Les poses qui existent dans un jeu incomplet (un jeu complet a toutes celles de kids).
+     À compléter quand de nouvelles images arrivent dans mascottes/sk-fr/. */
   const POSES = {
-    friends: ["renard-content", "renard-bravo", "renard-reflechit", "renard-console",
-              "hase-content", "hase-bravo", "hase-reflechit", "hase-console", "duo"],
     "sk-fr": ["renard-content", "renard-bravo", "renard-reflechit", "renard-console",
               "hase-content", "hase-bravo", "hase-reflechit", "hase-console", "duo"],
   };
@@ -88,10 +90,13 @@
     oups: "console", etonne: "console", etonnee: "console",
   };
 
+  /* Seuls les jeux qui ont toutes leurs images sont proposés (kids, et complet: true). */
+  function propose(j) { return j === "kids" || !!(JEUX[j] && JEUX[j].complet); }
+
   function lireJeu() {
     try {
       const j = localStorage.getItem(CLE);
-      if (j && JEUX[j]) return j;
+      if (j && propose(j)) return j;
     } catch (e) { /* stockage indisponible */ }
     return "kids";
   }
@@ -108,6 +113,7 @@
   /** Le nom de pose ("renard-oups", "duo-atelier") → le fichier à afficher pour le jeu. */
   function poseJeu(pose, j) {
     if (j === "kids") return pose;
+    if (JEUX[j].complet) return JEUX[j].dossier + pose;
     const dispo = POSES[j] || [];
     if (dispo.includes(pose)) return JEUX[j].dossier + pose;
     if (SCENES.includes(pose)) return dispo.includes("duo") ? JEUX[j].dossier + "duo" : pose;
@@ -172,7 +178,7 @@
         boite.dataset.pret = "1";
         boite.setAttribute("role", "radiogroup");
         boite.setAttribute("aria-label", "Avec qui tu apprends ?");
-        Object.keys(JEUX).forEach(function (cle) {
+        Object.keys(JEUX).filter(propose).forEach(function (cle) {
           const j = JEUX[cle];
           const b = document.createElement("button");
           b.type = "button";
@@ -214,7 +220,7 @@
   }
 
   function choisir(cle) {
-    if (!JEUX[cle]) return;
+    if (!propose(cle)) return;
     jeu = cle;
     try { localStorage.setItem(CLE, cle); } catch (e) { /* tant pis */ }
     appliquer();

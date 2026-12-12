@@ -684,8 +684,8 @@ html[data-calme] *, html[data-calme] *::before, html[data-calme] *::after {
 html[data-duo="friends"] .md-typeset .admonition.decouvre::after { background-image: url("../mascottes/friends/renard-content.webp"); }
 html[data-duo="friends"] .md-typeset .admonition.comprends::after { background-image: url("../mascottes/friends/hase-reflechit.webp"); }
 html[data-duo="friends"] .md-typeset .admonition.loin::after { background-image: url("../mascottes/friends/renard-reflechit.webp"); }
-html[data-duo="friends"] .md-typeset .admonition.materiel::after { background-image: url("../mascottes/friends/hase-content.webp"); }
-html[data-duo="friends"] .md-typeset .admonition.danger::after { background-image: url("../mascottes/friends/hase-reflechit.webp"); }
+html[data-duo="friends"] .md-typeset .admonition.materiel::after { background-image: url("../mascottes/friends/hase-materiel.webp"); }
+html[data-duo="friends"] .md-typeset .admonition.danger::after { background-image: url("../mascottes/friends/hase-lunettes.webp"); }
 html[data-duo="sk-fr"] .md-typeset .admonition.decouvre::after { background-image: url("../mascottes/sk-fr/renard-content.webp"); }
 html[data-duo="sk-fr"] .md-typeset .admonition.comprends::after { background-image: url("../mascottes/sk-fr/hase-reflechit.webp"); }
 html[data-duo="sk-fr"] .md-typeset .admonition.loin::after { background-image: url("../mascottes/sk-fr/renard-reflechit.webp"); }
