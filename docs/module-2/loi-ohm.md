@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** découvrir la règle la plus célèbre de l'électronique :
 la **loi d'Ohm**, qui relie la tension, le courant et la résistance.
 
+<div class="parcours" data-fiche="2.2" data-module="2" markdown>
+
+<div class="etape" data-titre="Qui freine le plus ?" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard tient une pile](../assets/mascottes/renard-pile.webp)
+
+**Le renard** : on a des résistances de 220 Ω, 470 Ω, 1 kΩ et 10 kΩ. Moi je dis que plus le nombre est grand, plus il passe de courant. Un grand nombre, c'est plus fort !
+</div>
+
+<div class="bulle hase" markdown>
+![La hase perplexe](../assets/mascottes/hase-perplexe.webp)
+
+**La hase** : moi j'aurais dit le contraire : une résistance, ça freine. Plus elle est grande, plus elle freine, non ?
+</div>
+
+<div class="quiz hypothese" markdown>
+**Avec la plus grande résistance (10 kΩ), le courant sera…**
+
+- [ ] Le plus grand :: C'est le pari du renard. On mesure !
+- [ ] Le plus petit :: C'est le pari de la hase. On mesure !
+- [ ] Pareil qu'avec les autres :: On mesure !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] La pile plate 4,5 V
     - [ ] Une plaque d'essai et des fils (ou des fils à pinces crocodiles)
@@ -29,11 +57,15 @@ la **loi d'Ohm**, qui relie la tension, le courant et la résistance.
     Deux pattes dans la même rangée de 5 sont reliées, comme si on les avait attachées
     avec un fil.
 
-## Je découvre
+<div class="bulle hase" markdown>
+![La hase avec le multimètre](../assets/mascottes/hase-multimetre.webp)
 
-!!! decouvre "Je découvre · dès 10 ans"
-    On va faire passer le courant d'une pile dans différentes résistances, et le
-    mesurer. Qu'est-ce qui change ?
+**La hase** : attention, aujourd'hui le multimètre mesure le **courant**. On le branche **dans** la boucle, et jamais directement sur la pile.
+</div>
+
+</div>
+
+<div class="etape" data-titre="On mesure le courant" markdown>
 
 **Préparer le multimètre en ampèremètre** (pile débranchée !)
 
@@ -63,13 +95,24 @@ la **loi d'Ohm**, qui relie la tension, le courant et la résistance.
    plus petit ?
 10. Quand tu as fini : cordon rouge sur **V**, sélecteur sur **V⎓**.
 
-<div class="sim" data-sim="ohm"></div>
+</div>
 
-## Je comprends
+<div class="etape" data-titre="La formule secrète" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Plus la résistance est **grande**, plus le courant est **petit**. Et plus la tension
-    est grande, plus le courant est grand. Tout ça tient dans une petite formule.
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : j'avais raison : plus la résistance est grande, plus le courant est **petit**.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard embêté](../assets/mascottes/renard-oups.webp)
+
+**Le renard** : bon, j'ai perdu mon pari. Mais j'ai remarqué autre chose : avec une pile plus forte, le courant monte. Il doit y avoir un lien entre les trois.
+</div>
+
+Plus la résistance est **grande**, plus le courant est **petit**. Et plus la tension
+est grande, plus le courant est grand. Tout ça tient dans une petite formule.
 
 Reprends l'image de l'eau : la pile est une pompe, la résistance un tuyau étroit.
 
@@ -90,10 +133,35 @@ on obtient des ampères.
 **Vérifions avec tes mesures** : 4,5 V ÷ 1 000 Ω = 0,0045 A = **4,5 mA**. Ton multimètre
 a dû afficher à peu près ça !
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    Les trois formes de la loi, le triangle magique, et la chaleur.
+<div class="etape" data-titre="À toi de régler" data-defi="ohm-10ma" markdown>
+
+<div class="defi" markdown>
+**Défi** : règle la tension et la résistance pour obtenir un courant d'environ **10 mA** (entre 9 et 11 mA).
+</div>
+
+<div class="sim" data-sim="ohm"></div>
+
+<div class="reussite" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
+
+**Le renard** : 10 mA ! Et il y a plusieurs façons d'y arriver : petite tension avec petite résistance, ou grande tension avec grande résistance.
+</div>
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : c'est exactement ce que dit la formule : I = U ÷ R. Si on double U et R en même temps, I ne change pas.
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Puissance et calculs de pro" data-niveau="3" markdown>
 
 La loi d'Ohm s'écrit de trois façons, selon ce qu'on cherche :
 
@@ -136,18 +204,53 @@ pourquoi on s'arrête à 100 Ω dans cette fiche.
     « ohmiques »). Mais pas pour tout : le filament de l'ampoule du module 1 change de
     résistance en chauffant, et la LED, on va le voir, ne suit pas du tout cette loi.
 
-## Défi
+</div>
 
-1. Une pile de 9 V alimente une résistance de 1 kΩ. Quel est le courant ?
-2. On veut 10 mA avec une pile de 4,5 V. Quelle résistance faut-il ?
-3. Si je remplace la pile de 4,5 V par une pile de 9 V, sans changer la résistance,
-   que devient le courant ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. \(I = 9 / 1000 = 0{,}009\ \text{A} =\) **9 mA**.
-    2. \(R = 4{,}5 / 0{,}01 =\) **450 Ω** (en pratique, on prendra 470 Ω).
-    3. La tension double, donc le courant **double**.
+<div class="quiz" markdown>
+**Une pile de 9 V alimente une résistance de 1 kΩ. Quel est le courant ?**
 
----
+- [ ] 9 A :: Il faut d'abord écrire 1 kΩ en ohms : 1 000 Ω. 9 ÷ 1 000 ne fait pas 9.
+- [x] 9 mA :: I = 9 ÷ 1 000 = 0,009 A, soit 9 mA.
+- [ ] 0,9 mA :: Une erreur de virgule : 9 ÷ 1 000 = 0,009 A, soit 9 mA.
+</div>
 
-**Fiche suivante** : [2.3 · Pourquoi une LED a besoin d'une résistance](led-resistance.md)
+<div class="quiz" markdown>
+**On veut 10 mA avec une pile de 4,5 V. Quelle résistance faut-il ?**
+
+- [x] Environ 450 Ω (on prendra 470 Ω) :: R = 4,5 ÷ 0,01 = 450 Ω. Cette valeur n'existe pas, on prend la plus proche : 470 Ω.
+- [ ] 45 Ω :: Attention à l'unité : 10 mA = 0,01 A. 4,5 ÷ 0,01 = 450 Ω.
+- [ ] 4,5 kΩ :: Ça ferait seulement 1 mA. R = 4,5 ÷ 0,01 = 450 Ω.
+</div>
+
+<div class="quiz" markdown>
+**On remplace la pile de 4,5 V par une pile de 9 V, sans changer la résistance. Le courant…**
+
+- [x] Double :: La tension double, donc le courant double.
+- [ ] Est divisé par deux :: C'est l'inverse : plus de poussée, plus de courant.
+- [ ] Ne change pas :: La résistance n'a pas changé, mais la poussée a doublé : le courant double.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle renard" markdown>
+![Le renard ravi](../assets/mascottes/renard-eureka.webp)
+
+**Le renard** : maintenant qu'on sait calculer un courant, on peut enfin allumer une LED. J'en ai une rouge toute neuve !
+</div>
+
+[Suite : 2.3 · Pourquoi une LED a besoin d'une résistance →](led-resistance.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

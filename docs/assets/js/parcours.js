@@ -89,6 +89,17 @@
     "testeur-crayon": (d) => d.sim === "testeur" && d.objet === "crayon",
     "testeur-six": (d) => d.sim === "testeur" && d.testes.length >= 6,
     "testeur-tous": (d) => d.sim === "testeur" && d.testes.length >= 10,
+
+    /* Module 2 */
+    "cc-trouve": (d) => d.sim === "code-couleur" && /Bravo/.test(d.message),
+    "ohm-10ma": (d) => d.sim === "ohm" && d.u > 0 && Math.abs(d.u / d.r - 0.01) <= 0.001,
+    "led-coupe": (d) => d.sim === "led-resistance" && /Stop/.test(d.message),
+    "led-sans-r": (d) => d.sim === "led-resistance" && d.r === 0,
+    "led-protegee-9v": (d) => d.sim === "led-resistance" && d.u === 9 && /protégée/.test(d.message),
+    "sp-500": (d) => d.sim === "serie-parallele" && Math.abs((d.mode === "serie" ? d.r1 + d.r2 : (d.r1 * d.r2) / (d.r1 + d.r2)) - 500) < 1,
+    "sp-320": (d) => d.sim === "serie-parallele" && d.mode === "serie" && d.r1 + d.r2 === 320,
+    "pot-max": (d) => d.sim === "potentiometre" && d.mode === "var" && d.pos >= 95,
+    "pot-1v5": (d) => d.sim === "potentiometre" && d.mode === "div" && Math.abs((4.5 * d.pos) / 100 - 1.5) <= 0.1,
   };
 
   const NIVEAUX = [

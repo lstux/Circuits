@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** découvrir les deux façons de brancher plusieurs
 composants ensemble : **en série** (l'un après l'autre) et **en parallèle** (côte à côte).
 
+<div class="parcours" data-fiche="2.4" data-module="2" markdown>
+
+<div class="etape" data-titre="Deux freins valent mieux qu'un ?" markdown>
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : on a deux résistances de 220 Ω. Si on les met **à la suite**, on freine deux fois plus. Logique.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard perplexe](../assets/mascottes/renard-perplexe.webp)
+
+**Le renard** : et si on les met **côte à côte** ? Deux freins, ça freine forcément plus qu'un seul, non ?
+</div>
+
+<div class="quiz hypothese" markdown>
+**Deux résistances de 220 Ω côte à côte (en parallèle) : la résistance totale est…**
+
+- [ ] Plus grande que 220 Ω :: C'est l'idée du renard. On mesure !
+- [ ] Égale à 220 Ω :: On mesure !
+- [ ] Plus petite que 220 Ω :: Audacieux ! On mesure.
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] 2 résistances de 220 Ω, et une de 1 kΩ
     - [ ] La plaque d'essai
@@ -20,10 +48,9 @@ composants ensemble : **en série** (l'un après l'autre) et **en parallèle** (
       l'ohmmètre envoie lui-même un petit courant.
     - Dans le bonus, chaque LED a **sa propre** résistance.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 9 ans"
-    Que se passe-t-il quand on met deux freins à la suite ? Et côte à côte ?
+<div class="etape" data-titre="On mesure" markdown>
 
 **En série**
 
@@ -40,14 +67,45 @@ composants ensemble : **en série** (l'un après l'autre) et **en parallèle** (
 5. Mesure entre les deux rangées.
 6. Note la valeur. Surprise ?
 
+<div class="bulle renard" markdown>
+![Le renard étonné](../assets/mascottes/renard-etonne.webp)
+
+**Le renard** : 110 Ω en parallèle ! Deux freins côte à côte freinent **moins** qu'un seul. J'ai perdu mon pari.
+</div>
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : c'est comme une caisse de supermarché : quand une deuxième caisse ouvre, la file avance plus vite. Deux chemins, c'est plus facile de passer.
+</div>
+
+</div>
+
+<div class="etape" data-titre="À toi de combiner" data-defi="sp-500" markdown>
+
+<div class="defi" markdown>
+**Défi** : obtiens exactement **500 Ω** avec deux résistances.
+</div>
+
 <div class="sim" data-sim="serie-parallele"></div>
 
-## Je comprends
+<div class="reussite" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    **En série**, le courant traverse les deux résistances l'une après l'autre : les
-    freins s'**additionnent**. **En parallèle**, le courant a deux chemins : c'est
-    **plus facile** de passer.
+<div class="bulle hase" markdown>
+![La hase fière](../assets/mascottes/hase-fiere.webp)
+
+**La hase** : deux 1 kΩ en parallèle : 500 Ω. Deux résistances égales côte à côte, c'est la moitié !
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Les règles du jeu" data-niveau="2" markdown>
+
+**En série**, le courant traverse les deux résistances l'une après l'autre : les
+freins s'**additionnent**. **En parallèle**, le courant a deux chemins : c'est
+**plus facile** de passer.
 
 Imagine une sortie d'école :
 
@@ -69,10 +127,9 @@ parallèle** donnent **110 Ω**, la moitié !
 parallèle sur la pile. Les deux brillent normalement. Si tu en débranches une, l'autre
 continue de briller : chaque branche est indépendante.
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    Les formules, et ce qui se partage : la tension ou le courant ?
+<div class="etape" data-titre="Les formules et le pont diviseur" data-niveau="3" markdown>
 
 **En série**, les résistances s'additionnent :
 
@@ -104,17 +161,45 @@ des résistances.
     celle qui a le seuil le plus bas prend presque tout le courant. Une résistance par
     LED, toujours.
 
-## Défi
+</div>
 
-1. Trois résistances de 1 kΩ en série : combien au total ?
-2. Deux résistances de 1 kΩ en parallèle : combien ?
-3. Tu n'as que des résistances de 220 Ω et tu as besoin de 660 Ω. Comment faire ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. **3 kΩ** (1 + 1 + 1).
-    2. **500 Ω** (deux résistances égales en parallèle, c'est la moitié).
-    3. Trois résistances de 220 Ω **en série** : 220 × 3 = 660 Ω.
+<div class="quiz" markdown>
+**Trois résistances de 1 kΩ en série : combien au total ?**
 
----
+- [x] 3 kΩ :: En série, on additionne : 1 + 1 + 1 = 3 kΩ.
+- [ ] 333 Ω :: Ce serait en parallèle. En série, on additionne : 3 kΩ.
+- [ ] 1 kΩ :: En série, les freins s'additionnent : 3 kΩ.
+</div>
 
-**Fiche suivante** : [2.5 · Le potentiomètre](potentiometre.md)
+<div class="quiz" markdown>
+**Tu n'as que des résistances de 220 Ω et tu as besoin de 660 Ω. Comment faire ?**
+
+- [x] Trois en série :: 220 × 3 = 660 Ω.
+- [ ] Trois en parallèle :: En parallèle, ça ferait environ 73 Ω : beaucoup moins !
+- [ ] C'est impossible :: Trois 220 Ω à la suite font 660 Ω.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle renard" markdown>
+![Le renard content](../assets/mascottes/renard-content.webp)
+
+**Le renard** : et une résistance qu'on pourrait régler avec un bouton, comme le volume de la radio ? Ça existe ?
+</div>
+
+[Suite : 2.5 · Le potentiomètre →](potentiometre.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

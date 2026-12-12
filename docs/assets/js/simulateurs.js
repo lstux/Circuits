@@ -793,6 +793,7 @@
     const svg = c.querySelector("svg");
     const msg = c.querySelector(".sim-message");
     const etat = { u: 4.5, r: 220 };
+    c.etat = etat;
 
     function maj() {
       activer(cmd, "r", etat.r);
@@ -855,6 +856,7 @@
     const msg = c.querySelector(".sim-message");
     const led = svg.querySelector(".sim-led");
     const etat = { u: 4.5, r: 220 };
+    c.etat = etat;
 
     function maj() {
       activer(cmd, "u", etat.u);
@@ -935,6 +937,7 @@
     const svg = c.querySelector("svg");
     const msg = c.querySelector(".sim-message");
     const etat = { mode: "serie", r1: 220, r2: 220 };
+    c.etat = etat;
 
     function peindre(groupe, r) {
       anneauxDe(r).forEach((h, k) => groupe.querySelector(`[data-anneau="${k}"]`).setAttribute("fill", h));
@@ -1017,6 +1020,7 @@
     const msg = c.querySelector(".sim-message");
     const led = svg.querySelector(".sim-led");
     const etat = { mode: "var", pos: 50 };
+    c.etat = etat;
 
     function maj() {
       activer(cmd, "mode", etat.mode);
@@ -1127,6 +1131,7 @@
     const svg = c.querySelector("svg");
     const msg = c.querySelector(".sim-message");
     const etat = { led: "rouge", u: 3 };
+    c.etat = etat;
     function maj() {
       activer(cmd, "led", etat.led);
       activer(cmd, "u", etat.u);
@@ -1176,6 +1181,7 @@
     const svg = c.querySelector("svg");
     const msg = c.querySelector(".sim-message");
     const etat = { u: 5, led: "rouge", i: 0.01 };
+    c.etat = etat;
     const t = (r, s) => { svg.querySelector(`[data-role="${r}"]`).textContent = s; };
     function maj() {
       activer(cmd, "u", etat.u);
@@ -1279,6 +1285,7 @@
     const svg = c.querySelector("svg");
     const msg = c.querySelector(".sim-message");
     const v = { r: 100, g: 0, b: 100 };
+    c.etat = v;
     function nomCouleur() {
       const on = (x) => x > 40;
       const k = `${on(v.r) ? 1 : 0}${on(v.g) ? 1 : 0}${on(v.b) ? 1 : 0}`;
@@ -1429,6 +1436,7 @@
     const msg = c.querySelector(".sim-message");
     const led = svg.querySelector(".sim-led");
     const etat = { pile: false, avec: true, c: 0.001, v: 0, tSans: 0 };
+    c.etat = etat;
     let dernierMsg = "";
 
     function vSansCondo() {
@@ -1527,6 +1535,7 @@
     const msg = c.querySelector(".sim-message");
     const led = svg.querySelector(".sim-led");
     const etat = { mode: null, c: 0.001, vit: 1, v: 0, t: 0, pts: [] };
+    c.etat = etat;
 
     function demarrer(mode) {
       etat.mode = mode; etat.t = 0; etat.pts = [[0, etat.v]];
@@ -1601,6 +1610,7 @@
     const svg = c.querySelector("svg");
     const msg = c.querySelector(".sim-message");
     const e = { ra: 10000, ca: 0.001, rb: 4700, cb: 0.001, t: 0, court: false, pa: [], pb: [], ta: null, tb: null };
+    c.etat = e;
     let R, tmax, acc;
 
     function preparer() {
@@ -1685,6 +1695,7 @@
     const RV = [220000, 100000, 47000, 22000, 10000];
     const CV = [10e-6, 22e-6, 47e-6, 100e-6];
     const e = { r: RV[2], c: CV[1], v: 1.5, vide: false, t: 0, pts: [] };
+    c.etat = e;
     const TAU_VIDE = 0.12;
 
     function regler() {
@@ -1772,6 +1783,7 @@
     const msg = c.querySelector(".sim-message");
     const led = svg.querySelector(".sim-led");
     const e = { on: false, par: "r" };
+    c.etat = e;
     const icMax = (4.5 - 1.8 - 0.1) / 470;
     function maj() {
       activer(cmd, "par", e.par);
@@ -1843,6 +1855,7 @@
     const msg = c.querySelector(".sim-message");
     const led = svg.querySelector(".sim-led");
     const e = { rb: 1e6, beta: 200 };
+    c.etat = e;
     const icMax = (4.5 - 1.8 - 0.1) / 470;
     const L = (i) => Math.min(330, (330 * i) / 0.01);
     svg.querySelector('[data-role="lim"]').setAttribute("x1", 20 + L(icMax));
@@ -1989,6 +2002,7 @@
     const msg = c.querySelector(".sim-message");
     const l1 = svg.querySelector('[data-role="l1"]'), l2 = svg.querySelector('[data-role="l2"]');
     const e = { r: 47000, c1: 22e-6, c2: 22e-6, rouge: true, reste: 0, t: 0, pts: [] };
+    c.etat = e;
     function durees() {
       // la LED rouge (T1) reste allumée tant que C1 bloque T2 : 0,69 × R × C1
       return { rouge: 0.69 * e.r * e.c1, verte: 0.69 * e.r * e.c2 };
@@ -2049,6 +2063,7 @@
     const svg = c.querySelector("svg");
     const msg = c.querySelector(".sim-message");
     const e = { carte: "arduino" };
+    c.etat = e;
     function maj() {
       activer(cmd, "carte", e.carte);
       const k = CARTES[e.carte];
@@ -2126,6 +2141,7 @@
     const svg = c.querySelector("svg");
     const msg = c.querySelector(".sim-message");
     const e = { high: false, montage: "gnd" };
+    c.etat = e;
     function maj() {
       activer(cmd, "montage", e.montage);
       cmd.querySelector('[data-role="bascule"]').textContent = e.high ? "Mettre la broche à LOW" : "Mettre la broche à HIGH";
@@ -2215,6 +2231,7 @@
     const svg = c.querySelector("svg");
     const msg = c.querySelector(".sim-message");
     const e = { carte: "r3", led: "rouge", r: 220 };
+    c.etat = e;
     const ECH = 0.03; // la jauge va de 0 à 30 mA
     const X = (i) => 380 + Math.min(120, (120 * i) / ECH);
     function maj() {
@@ -2341,6 +2358,7 @@
     const led = svg.querySelector(".sim-led");
     const flux = svg.querySelector(".sim-flux");
     const e = { ms: 500, prog: programme(500), pc: -1, high: false, sortie: false, joue: false, reste: 0, t: 0, pts: [] };
+    c.etat = e;
     const PAUSE_LIGNE = 0.15; // pour voir les lignes « instantanées »
 
     function afficherCode() {
@@ -2448,10 +2466,37 @@
     blink: simBlink,
   };
 
+  /*
+   * Les simulateurs des modules 2 à 6 exposent leur état (c.etat). On prévient la
+   * page à chaque action et à chaque changement du message, pour les parcours.
+   */
+  const SIGNAL_MAISON = ["circuit", "eau", "multimetre", "testeur"];
+  function suivre(c, nom) {
+    const msg = c.querySelector(".sim-message");
+    let prevu = false;
+    const envoyer = () => {
+      if (prevu) return;
+      prevu = true;
+      Promise.resolve().then(() => {
+        prevu = false;
+        const etat = c.etat ? JSON.parse(JSON.stringify(c.etat, (k, v) => (Array.isArray(v) && v.length > 20 ? undefined : v))) : {};
+        signaler(c, Object.assign({ sim: nom }, etat, { message: msg ? msg.textContent : "" }));
+      });
+    };
+    ["click", "input", "change"].forEach((t) => c.addEventListener(t, envoyer));
+    if (msg) new MutationObserver(envoyer).observe(msg, { childList: true, characterData: true, subtree: true });
+    envoyer();
+  }
+
   function demarrer() {
     document.querySelectorAll("div.sim[data-sim]").forEach((hote) => {
-      const f = SIMULATEURS[hote.dataset.sim];
-      if (f) f(hote);
+      const nom = hote.dataset.sim;
+      const f = SIMULATEURS[nom];
+      if (!f) return;
+      const suivant = hote.nextSibling, parent = hote.parentNode;
+      f(hote);
+      const c = suivant ? suivant.previousSibling : parent.lastChild;
+      if (c && c.classList && c.classList.contains("sim-cadre") && !SIGNAL_MAISON.includes(nom)) suivre(c, nom);
     });
   }
 

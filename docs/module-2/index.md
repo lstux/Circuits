@@ -11,6 +11,8 @@ sans l'abîmer.
 **Le renard** : la résistance, c'est le composant qu'on va retrouver **partout**, jusque sur l'Arduino et la Pico du module 6. Prends le temps de bien la connaître !
 </div>
 
+<div class="progression-module" data-module="2" data-fiches="2.1 2.2 2.3 2.4 2.5 2.bilan" data-badge="Badge « Dompteurs de courant »" data-image="../assets/mascottes/renard-plaque.webp"></div>
+
 !!! abstract "À la fin de ce module, tu sauras…"
     - lire la valeur d'une résistance grâce à ses **anneaux de couleur** ;
     - utiliser la **loi d'Ohm** \(U = R \times I\) pour prévoir un courant ;
