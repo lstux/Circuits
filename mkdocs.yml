@@ -54,6 +54,7 @@ plugins:
 
 extra_css:
   - assets/css/circuits.css
+  - assets/css/bac-a-sable.css
 
 markdown_extensions:
   - admonition
@@ -83,12 +84,14 @@ extra_javascript:
   - assets/js/reglages.js
   - assets/js/simulateurs.js
   - assets/js/parcours.js
+  - assets/js/bac-a-sable.js
   - assets/js/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 nav:
   - Accueil: index.md
   - Le parcours: plan.md
+  - Le bac à sable: bac-a-sable.md
   - Avant de commencer:
       - La sécurité: securite.md
       - Le matériel: materiel.md

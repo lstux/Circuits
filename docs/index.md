@@ -31,6 +31,7 @@ n'as pas le matériel.
 
 [Commencer le module 1](module-1/index.md){ .md-button .md-button--primary }
 [Voir le parcours](plan.md){ .md-button }
+[Le bac à sable](bac-a-sable.md){ .md-button }
 </div>
 ![Le renard et la hase construisent un circuit ensemble](assets/mascottes/duo-atelier.webp)
 </div>

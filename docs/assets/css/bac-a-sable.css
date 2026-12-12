@@ -1,0 +1,326 @@
+/* ================= Le bac à sable (simulateur libre) ================= */
+
+.bas {
+  --bas-fond: #fffaf0;
+  --bas-point: #d8cdb8;
+  --bas-fil: #4b5563;
+  --bas-texte: #2b2b2b;
+  --bas-bille: #ffab00;
+  margin: 1rem 0 1.5rem;
+  padding: .7rem;
+  border: 2px solid var(--md-accent-fg-color);
+  border-radius: .8rem;
+  background: var(--md-code-bg-color);
+  font-size: .72rem;
+}
+[data-md-color-scheme="slate"] .bas {
+  --bas-fond: #1d2029;
+  --bas-point: #3c4252;
+  --bas-fil: #c3c9d4;
+  --bas-texte: #e8e8e8;
+}
+
+/* Boîte à outils */
+.bas-outils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-bottom: .5rem;
+}
+.bas button {
+  font: inherit;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1.5px solid var(--md-default-fg-color--lighter);
+  border-radius: 1rem;
+  padding: .3rem .7rem;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+  touch-action: manipulation;
+}
+.bas button:hover { border-color: var(--md-accent-fg-color); }
+.bas button.actif {
+  background: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: #fff;
+}
+.bas-outils button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .1rem;
+  width: 4.6rem;
+  padding: .25rem .2rem .3rem;
+  border-radius: .6rem;
+  font-size: .58rem;
+  line-height: 1.1;
+}
+.bas-outils button svg { width: 2.6rem; height: 1.7rem; overflow: visible; }
+.bas-outils button.actif svg .bas-patte { stroke: #fff; }
+
+/* Plan de travail */
+.bas-zone {
+  position: relative;
+  border-radius: .6rem;
+  overflow: hidden;
+  background: var(--bas-fond);
+  box-shadow: inset 0 0 0 1px var(--md-default-fg-color--lightest);
+}
+.bas .bas-svg {
+  display: block;
+  width: 100%;
+  height: min(62vh, 540px);
+  min-height: 300px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: var(--md-text-font-family, sans-serif);
+  cursor: grab;
+  outline: none;
+}
+.bas-zone:not([data-outil="main"]) .bas-svg { cursor: crosshair; }
+.bas-point { fill: var(--bas-point); }
+
+.bas-patte { fill: none; stroke: var(--bas-fil); stroke-width: 4; stroke-linecap: round; }
+.bas-hit { fill: none; stroke: transparent; stroke-width: 26; stroke-linecap: round; cursor: pointer; }
+.bas-zone:not([data-outil="main"]) .bas-hit { cursor: crosshair; }
+.bas-el.choisi .bas-hit { stroke: var(--md-accent-fg-color); stroke-opacity: .22; }
+.bas-billes {
+  fill: none;
+  stroke: var(--bas-bille);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0 16;
+  opacity: 0;
+  pointer-events: none;
+}
+.bas-borne { fill: var(--bas-fond); stroke: var(--bas-fil); stroke-width: 2.5; }
+.bas-levier { stroke: var(--bas-fil); stroke-width: 4; stroke-linecap: round; }
+.bas-corps { pointer-events: none; }
+.bas-inter .bas-corps, .bas-bouton .bas-corps { pointer-events: auto; cursor: pointer; }
+.bas-halo { filter: blur(7px); pointer-events: none; }
+.bas-val { fill: var(--bas-texte); font-size: 13px; font-weight: 700; pointer-events: none; paint-order: stroke; stroke: var(--bas-fond); stroke-width: 4px; }
+.bas-lecture { font-size: 15px; fill: #8e44ad; }
+.bas-amperemetre .bas-lecture { fill: #138a72; }
+.bas-lettre { font-size: 17px; font-weight: 800; fill: #444; pointer-events: none; }
+.bas-signe { font-size: 15px; font-weight: 800; fill: #c0392b; pointer-events: none; }
+
+.bas-libre { fill: var(--bas-fond); stroke: #e74c3c; stroke-width: 2.5; }
+.bas-relie { fill: var(--bas-fil); }
+.bas-jonction { fill: var(--bas-fil); }
+.bas-poignee { fill: var(--md-accent-fg-color); fill-opacity: .35; stroke: var(--md-accent-fg-color); stroke-width: 2; cursor: move; }
+.bas-depart { fill: none; stroke: var(--md-accent-fg-color); stroke-width: 3; stroke-dasharray: 4 4; }
+.bas-el.fantome { opacity: .45; pointer-events: none; }
+
+/* Surcharge : ça clignote en rouge */
+.bas-el.surcharge .bas-corps { animation: bas-alerte .35s ease-in-out infinite alternate; }
+@keyframes bas-alerte {
+  from { filter: drop-shadow(0 0 0 #ff2a00); }
+  to { filter: drop-shadow(0 0 6px #ff2a00) drop-shadow(0 0 3px #ff2a00); }
+}
+/* Grillé : noirci */
+.bas-el.grille .bas-corps { filter: grayscale(1) brightness(.35); }
+.bas-el.grille .bas-val { fill: #c0392b; }
+
+/* Fumée et onomatopée */
+.bas-fumee circle {
+  fill: #777;
+  opacity: 0;
+  animation: bas-fumee 1.4s ease-out 3 both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes bas-fumee {
+  0% { opacity: .75; transform: translateY(0) scale(.6); }
+  100% { opacity: 0; transform: translateY(-55px) scale(2.2); }
+}
+.bas-bruit {
+  font-size: 20px;
+  font-weight: 900;
+  fill: #ff5a1f;
+  stroke: #fff;
+  stroke-width: 4px;
+  paint-order: stroke;
+  animation: bas-bruit 2.2s ease-out both;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes bas-bruit {
+  0% { transform: scale(.2) rotate(-12deg); opacity: 0; }
+  15% { transform: scale(1.25) rotate(-6deg); opacity: 1; }
+  30% { transform: scale(1) rotate(-6deg); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px) rotate(-6deg); }
+}
+
+/* Petits panneaux posés sur le plan de travail */
+.bas-aide {
+  position: absolute;
+  top: .4rem;
+  left: .5rem;
+  right: 6.5rem;
+  font-size: .62rem;
+  color: var(--md-default-fg-color--light);
+  pointer-events: none;
+}
+.bas-temps {
+  position: absolute;
+  top: .4rem;
+  right: .6rem;
+  font: 700 .7rem var(--md-code-font-family, monospace);
+  color: var(--md-default-fg-color--light);
+  pointer-events: none;
+}
+.bas-zoom {
+  position: absolute;
+  right: .5rem;
+  bottom: .5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+}
+.bas-zoom button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: .95rem;
+  line-height: 1;
+}
+.bas-infobulle {
+  position: absolute;
+  max-width: 17rem;
+  padding: .35rem .55rem;
+  border-radius: .4rem;
+  background: rgb(30 30 30 / 90%);
+  color: #fff;
+  font-size: .64rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Le gag du renard ou de la hase */
+.bas-gag {
+  position: absolute;
+  left: .5rem;
+  right: 3rem;
+  bottom: .5rem;
+  display: flex;
+  align-items: flex-end;
+  gap: .4rem;
+  z-index: 3;
+  animation: bas-arrivee .45s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+.bas-gag[hidden] { display: none; }
+.bas-gag img { width: 6.5rem; flex: 0 0 6.5rem; filter: drop-shadow(0 3px 4px rgb(0 0 0 / 25%)); }
+.bas-gag-bulle {
+  position: relative;
+  max-width: 30rem;
+  padding: .55rem .75rem;
+  border-radius: .8rem;
+  background: #fff0e0;
+  color: #4a2a0c;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 20%);
+  margin-bottom: 1.2rem;
+}
+.bas-gag-bulle::before {
+  content: "";
+  position: absolute;
+  left: -.6rem;
+  bottom: 1rem;
+  border: .4rem solid transparent;
+  border-right: .5rem solid #fff0e0;
+}
+.md-typeset .bas-gag-texte { margin: .2rem 0 .4rem; font-size: .66rem; line-height: 1.4; }
+.bas-gag-actions { display: flex; gap: .4rem; flex-wrap: wrap; }
+.bas-gag-actions button { background: #fff; color: #4a2a0c; }
+@keyframes bas-arrivee {
+  from { transform: translateY(120%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+
+/* Commandes et panneau de réglages */
+.bas-commandes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .6rem;
+  align-items: center;
+  margin-top: .55rem;
+}
+.bas-commandes label { display: flex; gap: .3rem; align-items: center; font-weight: 700; }
+.bas select {
+  font: inherit;
+  font-weight: 400;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1.5px solid var(--md-default-fg-color--lighter);
+  border-radius: .4rem;
+  padding: .2rem .3rem;
+  max-width: 13rem;
+}
+.bas-play { font-weight: 800; padding: .35rem 1rem !important; font-size: .8rem; }
+
+.bas-panneau {
+  margin-top: .6rem;
+  padding: .55rem .7rem;
+  border-radius: .6rem;
+  background: var(--md-default-bg-color);
+  min-height: 3rem;
+}
+.bas-panneau-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; margin-bottom: .3rem; }
+.bas-panneau-tete strong { font-size: .8rem; }
+.bas-panneau-icone svg { width: 2.4rem; height: 1.6rem; display: block; overflow: visible; }
+.bas-astuce { color: var(--md-default-fg-color--light); font-size: .66rem; }
+.md-typeset .bas-panneau p { margin: .2rem 0; }
+.bas-reglage { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: .3rem 0; }
+.bas-legende { font-weight: 700; min-width: 6.5rem; }
+.bas-reglage button { padding: .2rem .55rem; }
+.bas-reglage input[type="range"] { flex: 1 1 12rem; max-width: 20rem; accent-color: var(--md-accent-fg-color); }
+.bas-autre input {
+  font: inherit;
+  width: 5.5rem;
+  padding: .15rem .3rem;
+  border: 1.5px solid var(--md-default-fg-color--lighter);
+  border-radius: .4rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.md-typeset .bas-mesure {
+  margin: .4rem 0;
+  padding: .3rem .5rem;
+  border-left: 4px solid var(--md-accent-fg-color);
+  background: var(--md-code-bg-color);
+  border-radius: .3rem;
+  font-weight: 700;
+}
+.bas-actions { margin-top: .4rem; }
+.bas-appui { font-weight: 700; user-select: none; -webkit-user-select: none; touch-action: none; }
+.md-typeset .bas-message { min-height: 1.4em; margin: .5rem 0 0; font-size: .7rem; word-break: break-all; }
+.md-typeset .bas-message:empty { display: none; }
+
+/* Plein écran (marche aussi sur iPhone, sans l'API Fullscreen) */
+.bas.bas-plein {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  margin: 0;
+  border-radius: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+  background: var(--md-default-bg-color);
+}
+.bas.bas-plein .bas-zone { flex: 1 1 auto; min-height: 50vh; display: flex; }
+.bas.bas-plein .bas-svg { height: auto; flex: 1 1 auto; }
+html.bas-sans-defilement { overflow: hidden; }
+
+@media (max-width: 600px) {
+  .bas { padding: .45rem; margin-left: -.4rem; margin-right: -.4rem; }
+  .bas-outils { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .2rem; -webkit-overflow-scrolling: touch; }
+  .bas-outils button { flex: 0 0 auto; width: 4rem; }
+  .bas .bas-svg { height: 58vh; }
+  .bas-gag img { width: 4.5rem; flex-basis: 4.5rem; }
+  .bas-gag { right: .5rem; }
+  .bas-legende { min-width: 100%; }
+}
