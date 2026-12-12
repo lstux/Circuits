@@ -6,6 +6,15 @@
 **Anode**
 :   La patte **+** d'une diode ou d'une LED (la patte longue d'une LED neuve).
 
+**Base, collecteur, émetteur**
+:   Les trois pattes d'un transistor. Un petit courant dans la **base** laisse passer un grand courant du **collecteur** vers l'**émetteur**.
+
+**Bit**
+:   Un chiffre binaire : 0 ou 1. Huit bits font un **octet**.
+
+**Capacité**
+:   La « taille du réservoir » d'un condensateur. Se mesure en farads (F), en pratique en microfarads (µF).
+
 **Cathode**
 :   La patte **−** d'une diode (du côté de l'anneau) ou d'une LED (patte courte, côté plat).
 
@@ -13,8 +22,14 @@
 :   Fermé : la boucle est complète, le courant passe. Ouvert : la boucle est coupée,
     plus rien ne circule.
 
+**Condensateur**
+:   Composant qui stocke un peu d'électricité, comme un petit réservoir. Les condensateurs **chimiques** ont un sens (patte longue = +).
+
 **Conducteur**
 :   Matière qui laisse passer le courant (les métaux, par exemple).
+
+**Constante de temps (τ)**
+:   \(\tau = R \times C\), en secondes : le temps pour qu'un condensateur se charge à 63 %. Il est presque plein après 5 τ.
 
 **Continuité**
 :   Position du multimètre qui bipe quand le courant peut passer entre ses deux pointes.
@@ -34,6 +49,18 @@
 :   Minuscule particule chargée négativement. Dans les métaux, des électrons libres se
     déplacent et forment le courant.
 
+**Farad (F)**
+:   L'unité de la capacité. 1 µF (microfarad) = un millionième de farad.
+
+**Gain (β)**
+:   Le nombre par lequel un transistor multiplie le courant de base (100 à 800 pour un BC547).
+
+**GPIO**
+:   *General Purpose Input/Output* : une broche de microcontrôleur que le programme peut commander (sortie) ou lire (entrée).
+
+**HIGH, LOW**
+:   Les deux niveaux logiques d'une broche : HIGH (1) = la tension d'alimentation (5 V ou 3,3 V), LOW (0) = 0 V.
+
 **Isolant**
 :   Matière qui ne laisse pas passer le courant (plastique, bois sec, verre…).
 
@@ -43,14 +70,29 @@
 **Loi d'Ohm**
 :   \(U = R \times I\) : la tension aux bornes d'une résistance est égale à sa valeur multipliée par le courant qui la traverse.
 
+**Microcontrôleur**
+:   Un petit ordinateur complet dans une seule puce, avec des broches pour commander des LED, des moteurs, lire des capteurs… L'Arduino Uno et la Raspberry Pi Pico en ont un.
+
+**MicroPython**
+:   Une version du langage Python faite pour les microcontrôleurs, comme la Raspberry Pi Pico.
+
 **Multimètre**
 :   Appareil qui mesure la tension, le courant, la résistance, la continuité…
+
+**Multivibrateur**
+:   Montage à deux transistors et deux condensateurs qui bascule sans cesse : un clignotant sans programme.
+
+**Niveau logique**
+:   Une tension qui représente un 0 ou un 1 pour un circuit numérique.
 
 **Ohm (Ω)**
 :   L'unité de la résistance. 1 kΩ = 1 000 Ω, 1 MΩ = 1 000 000 Ω.
 
 **Parallèle**
 :   Composants branchés côte à côte, entre les deux mêmes points. Ils ont la même tension.
+
+**Photorésistance (LDR)**
+:   Résistance qui diminue quand elle reçoit de la lumière : quelques kΩ en plein jour, jusqu'à 1 MΩ dans le noir.
 
 **Plaque d'essai (breadboard)**
 :   Plaquette percée de trous reliés par rangées, pour monter des circuits sans soudure.
@@ -69,6 +111,9 @@
 :   La difficulté qu'a le courant à traverser une matière. Se mesure en ohms (Ω).
     Voir le module 2.
 
+**Saturation**
+:   État d'un transistor ouvert en grand, qui se comporte comme un interrupteur fermé.
+
 **Série**
 :   Composants branchés l'un après l'autre. Ils sont traversés par le même courant.
 
@@ -77,6 +122,9 @@
 
 **Tension de seuil**
 :   Tension minimale pour qu'une diode ou une LED laisse passer le courant : environ 0,7 V pour une diode, 2 V pour une LED rouge, 3 V pour une bleue.
+
+**Transistor**
+:   Composant à trois pattes qui sert d'interrupteur commandé (ou d'amplificateur) : un petit courant en commande un gros.
 
 **Volt (V)**
 :   L'unité de la tension.

@@ -4,6 +4,12 @@ On en utilise tous les jours, mais on ne la voit jamais. Dans ce premier module,
 **la faire travailler** (allumer une ampoule), **comprendre comment elle circule** et
 **apprendre à la mesurer**.
 
+<div class="bulle hase" markdown>
+![La hase, toute contente](../assets/mascottes/hase-content.webp)
+
+**La hase** : salut ! Le renard et moi, on t'accompagne tout au long du parcours. Dans ce module, on commence par le plus simple : une pile, une ampoule et des fils.
+</div>
+
 !!! abstract "À la fin de ce module, tu sauras…"
     - expliquer pourquoi une ampoule ne s'allume que si le circuit est **fermé** ;
     - dire ce que sont la **tension** (en volts) et le **courant** (en ampères) ;

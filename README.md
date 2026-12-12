@@ -8,7 +8,7 @@ interactifs pour ceux qui n'ont pas le matériel sous la main.
 ## Contenu
 
 - 6 modules : électricité, résistance, diodes et LED, condensateur, transistor,
-  microcontrôleur. Les modules 1 à 3 sont rédigés.
+  microcontrôleur. Les six modules sont rédigés, avec 26 simulateurs.
 - Chaque fiche se lit à trois niveaux : **Je découvre**, **Je comprends**,
   **Pour aller plus loin**, avec un encadré sécurité et la liste du matériel.
 - Règle d'or : on ne grille jamais un composant volontairement. Ce qui serait
@@ -28,6 +28,15 @@ mkdocs build --strict # vérification avant de pousser
 - Les simulateurs sont dans `docs/assets/js/simulateurs.js` (JavaScript sans
   dépendance). Dans une page : `<div class="sim" data-sim="circuit"></div>`.
 - Le style (niveaux, mascottes, simulateurs) est dans `docs/assets/css/circuits.css`.
+- Pour faire parler une mascotte dans une page (classe `hase` ou `renard`) :
+
+  ```markdown
+  <div class="bulle hase" markdown>
+  ![La hase explique](../assets/mascottes/hase-console.webp)
+
+  **La hase** : le texte de la bulle.
+  </div>
+  ```
 
 ## Publication
 

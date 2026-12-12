@@ -34,11 +34,14 @@ indicatifs : on trouve tout dans les magasins de bricolage, d'électronique ou e
 | Diode 1N4007 | 3 | |
 | LED RGB à cathode commune | 3 | 4 pattes |
 | Boîtier pour 2 piles AA | 3 | Pour avoir 3 V |
-| Condensateurs chimiques (100 µF, 470 µF, 1000 µF) | 4 | Ils ont un sens ! |
+| Condensateurs chimiques 16 V ou plus (22 µF ×2, 100 µF, 470 µF, 1000 µF ×2) | 4 | Ils ont un sens ! |
 | Bouton poussoir | 4 | |
-| Transistors NPN BC547 ou 2N2222 | 5 | |
-| Photorésistance (LDR) | 5 | |
-| Arduino Uno (ou compatible) et/ou Raspberry Pi Pico | 6 | Avec son câble USB |
+| LED clignotante 5 mm | 4 | Elle contient une petite puce |
+| Transistors NPN BC547 (×2) | 5 | Ou BC548, 2N2222, 2N3904 (attention à l'ordre des pattes) |
+| Photorésistance (LDR) et potentiomètre 100 kΩ | 5 | |
+| Résistances 47 kΩ (×2), 100 kΩ, 1 MΩ | 5 | En plus de l'assortiment |
+| Arduino Uno (ou compatible) et/ou Raspberry Pi Pico | 6 | Avec son câble USB (données). Pico avec broches soudées |
+| Fils de liaison mâle-mâle | 6 | Pour relier la carte à la plaque d'essai |
 
 !!! tip "Un kit de démarrage ?"
     Les « kits de démarrage Arduino » contiennent presque tout ce qui est listé
