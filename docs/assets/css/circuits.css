@@ -1,0 +1,295 @@
+/* Les trois niveaux de lecture d'une fiche, sous forme d'encadrés. */
+:root {
+  --circuits-decouvre: #2e9d4a;
+  --circuits-comprends: #1e78c8;
+  --circuits-loin: #8a3fc0;
+  --circuits-materiel: #b07a00;
+}
+
+.md-typeset .admonition.decouvre,
+.md-typeset details.decouvre { border-color: var(--circuits-decouvre); }
+.md-typeset .decouvre > .admonition-title,
+.md-typeset .decouvre > summary { background-color: rgb(46 157 74 / 12%); }
+.md-typeset .decouvre > .admonition-title::before,
+.md-typeset .decouvre > summary::before {
+  background-color: var(--circuits-decouvre);
+  -webkit-mask-image: var(--md-admonition-icon--decouvre);
+          mask-image: var(--md-admonition-icon--decouvre);
+}
+
+.md-typeset .admonition.comprends,
+.md-typeset details.comprends { border-color: var(--circuits-comprends); }
+.md-typeset .comprends > .admonition-title,
+.md-typeset .comprends > summary { background-color: rgb(30 120 200 / 12%); }
+.md-typeset .comprends > .admonition-title::before,
+.md-typeset .comprends > summary::before {
+  background-color: var(--circuits-comprends);
+  -webkit-mask-image: var(--md-admonition-icon--comprends);
+          mask-image: var(--md-admonition-icon--comprends);
+}
+
+.md-typeset .admonition.loin,
+.md-typeset details.loin { border-color: var(--circuits-loin); }
+.md-typeset .loin > .admonition-title,
+.md-typeset .loin > summary { background-color: rgb(138 63 192 / 12%); }
+.md-typeset .loin > .admonition-title::before,
+.md-typeset .loin > summary::before {
+  background-color: var(--circuits-loin);
+  -webkit-mask-image: var(--md-admonition-icon--loin);
+          mask-image: var(--md-admonition-icon--loin);
+}
+
+.md-typeset .admonition.materiel,
+.md-typeset details.materiel { border-color: var(--circuits-materiel); }
+.md-typeset .materiel > .admonition-title,
+.md-typeset .materiel > summary { background-color: rgb(176 122 0 / 12%); }
+.md-typeset .materiel > .admonition-title::before,
+.md-typeset .materiel > summary::before {
+  background-color: var(--circuits-materiel);
+  -webkit-mask-image: var(--md-admonition-icon--materiel);
+          mask-image: var(--md-admonition-icon--materiel);
+}
+
+:root {
+  /* Icônes Material Design (loupe, ampoule, fusée, boîte à outils) */
+  --md-admonition-icon--decouvre: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>');
+  --md-admonition-icon--comprends: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7M9 21v-1h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1m3-17a5 5 0 0 0-5 5c0 2.05 1.23 3.81 3 4.58V16h4v-2.42c1.77-.77 3-2.53 3-4.58a5 5 0 0 0-5-5Z"/></svg>');
+  --md-admonition-icon--loin: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.13 22.19 11.5 18.36c1.57-.58 3.04-1.36 4.4-2.27l-2.77 6.1M5.64 12.5l-3.83-1.63 6.1-2.77C7 9.46 6.22 10.93 5.64 12.5M21.61 2.39S16.66.269 11 5.93c-2.19 2.19-3.5 4.6-4.35 6.71-.28.75-.09 1.57.46 2.13l2.13 2.12c.55.56 1.37.74 2.12.46A19.1 19.1 0 0 0 18.07 13c5.66-5.65 3.54-10.61 3.54-10.61m-7.07 7.07c-.78-.78-.78-2.05 0-2.83s2.05-.78 2.83 0c.77.78.78 2.05 0 2.83-.78.78-2.05.78-2.83 0m-5.66 7.07-1.41-1.41 1.41 1.41M6.24 22l3.64-3.64c-.34-.09-.67-.24-.97-.45L4.83 22h1.41M2 22h1.41l4.77-4.76-1.42-1.41L2 20.59V22m0-2.83 4.09-4.08c-.21-.3-.36-.62-.45-.97L2 17.76v1.41Z"/></svg>');
+  --md-admonition-icon--materiel: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16h-2v-1H8v1H6v-1H2v5h20v-5h-4v1m2-8h-3V6c0-1.1-.9-2-2-2H9c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v4h4v-2h2v2h8v-2h2v2h4v-4c0-1.1-.9-2-2-2m-5 0H9V6h6v2Z"/></svg>');
+}
+
+/* Petit bandeau d'en-tête de fiche (âge, durée, difficulté). */
+.md-typeset .fiche-infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding: .6rem .9rem;
+  border-radius: .3rem;
+  background: var(--md-code-bg-color);
+  font-size: .75rem;
+}
+
+/* Schémas : centrés, jamais plus larges que la page. */
+.md-typeset figure img { max-width: 100%; }
+
+/* Les schémas ont un fond clair, pour rester lisibles en mode sombre. */
+.md-typeset img.schema {
+  background: #fff;
+  border-radius: .4rem;
+  padding: .5rem;
+}
+
+/* ================= Habillage général ================= */
+:root {
+  --circuits-creme: #fff8ec;
+  --md-text-font: "Nunito";
+}
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #fffdf8;
+}
+.md-typeset h1 { font-weight: 800; letter-spacing: -.01em; }
+.md-typeset h2 { font-weight: 800; }
+.md-typeset .admonition, .md-typeset details { border-radius: .6rem; }
+.md-typeset table:not([class]) { border-radius: .5rem; overflow: hidden; }
+
+/* ================= Les mascottes dans les encadrés ================= */
+.md-typeset .admonition.decouvre,
+.md-typeset .admonition.comprends,
+.md-typeset .admonition.loin {
+  position: relative;
+  min-height: 8.5rem;
+  padding-right: 6.5rem;
+}
+.md-typeset .admonition.decouvre > .admonition-title,
+.md-typeset .admonition.comprends > .admonition-title,
+.md-typeset .admonition.loin > .admonition-title { margin-right: -6.5rem; }
+.md-typeset .admonition.decouvre::after,
+.md-typeset .admonition.comprends::after,
+.md-typeset .admonition.loin::after {
+  content: "";
+  position: absolute;
+  right: .4rem;
+  bottom: .2rem;
+  width: 5.6rem;
+  height: 5.6rem;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom right;
+}
+.md-typeset .admonition.decouvre::after { background-image: url("../mascottes/renard-content.webp"); }
+.md-typeset .admonition.comprends::after { background-image: url("../mascottes/hase-reflechit.webp"); }
+.md-typeset .admonition.loin::after { background-image: url("../mascottes/renard-reflechit.webp"); }
+@media screen and (max-width: 30em) {
+  .md-typeset .admonition.decouvre,
+  .md-typeset .admonition.comprends,
+  .md-typeset .admonition.loin { padding-right: .6rem; min-height: 0; }
+  .md-typeset .admonition.decouvre > .admonition-title,
+  .md-typeset .admonition.comprends > .admonition-title,
+  .md-typeset .admonition.loin > .admonition-title { margin-right: -.6rem; }
+  .md-typeset .admonition.decouvre::after,
+  .md-typeset .admonition.comprends::after,
+  .md-typeset .admonition.loin::after { display: none; }
+}
+
+/* Une mascotte posée dans le texte : ![](...){ .mascotte } */
+.md-typeset img.mascotte { width: 7rem; float: right; margin: 0 0 .5rem 1rem; }
+.md-typeset img.mascotte.gauche { float: left; margin: 0 1rem .5rem 0; }
+
+/* ================= Page d'accueil ================= */
+.circuits-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem 1.8rem;
+  margin: 0 0 1.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #ffe7b3 0%, #ffd0a8 55%, #f9b8a0 100%);
+  color: #3a2a12;
+}
+.circuits-hero > p { flex: 0 0 15rem; max-width: 40%; margin: 0; }
+.circuits-hero > p img { width: 100%; }
+.md-typeset .circuits-hero h1 { color: #3a2a12; margin: 0 0 .4rem; font-size: 2.2rem; }
+.circuits-hero p { font-size: .95rem; margin: .4rem 0; }
+.md-typeset .circuits-hero .md-button { color: #3a2a12; border-color: #3a2a12; margin-top: .6rem; }
+.md-typeset .circuits-hero .md-button--primary { background: #3a2a12; color: #fff; }
+@media screen and (max-width: 40em) {
+  .circuits-hero { flex-direction: column-reverse; text-align: center; }
+  .circuits-hero > p { flex-basis: auto; max-width: 60%; }
+}
+
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card { border-radius: .8rem; }
+.md-typeset .grid.cards .a-venir { opacity: .7; }
+
+/* ================= Simulateurs ================= */
+.sim-cadre {
+  margin: 1.5rem 0;
+  padding: .8rem 1rem 1rem;
+  border: 2px solid var(--md-accent-fg-color);
+  border-radius: .8rem;
+  background: var(--md-code-bg-color);
+}
+.sim-entete { display: flex; align-items: center; gap: .6rem; font-size: .85rem; }
+.sim-badge {
+  padding: .1rem .55rem;
+  border-radius: 1rem;
+  background: var(--md-accent-fg-color);
+  color: #fff;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.md-typeset .sim-consigne { margin: .4rem 0 .6rem; font-size: .75rem; }
+.sim-scene svg {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: .6rem;
+  font-family: var(--md-text-font-family, sans-serif);
+}
+.sim-commandes { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; margin-top: .7rem; font-size: .72rem; }
+.sim-choix { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; width: 100%; }
+.sim-legende { font-weight: 700; margin-right: .2rem; }
+.sim-commandes button {
+  padding: .3rem .7rem;
+  border: 1.5px solid var(--md-default-fg-color--lighter);
+  border-radius: 1rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font: inherit;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.sim-commandes button:hover { border-color: var(--md-accent-fg-color); }
+.sim-commandes button.actif {
+  background: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: #fff;
+}
+.sim-commandes label { cursor: pointer; }
+.md-typeset .sim-message {
+  min-height: 2.6em;
+  margin: .7rem 0 0;
+  padding: .5rem .7rem;
+  border-left: 4px solid var(--md-accent-fg-color);
+  background: var(--md-default-bg-color);
+  border-radius: .3rem;
+  font-size: .75rem;
+}
+.sim-tableau { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; width: 100%; }
+.sim-tableau > div { padding: .4rem .6rem; background: var(--md-default-bg-color); border-radius: .4rem; }
+.md-typeset .sim-tableau ul { margin: .3rem 0 0; padding-left: 1rem; }
+.md-typeset .sim-tableau li { margin: 0; }
+
+/* Dessins des simulateurs (fond blanc, couleurs fixes) */
+.sim-scene text { fill: #222; font-size: 14px; }
+.sim-scene .sim-titre { font-weight: 700; font-size: 16px; }
+.sim-scene .sim-etiquette { font-size: 13px; fill: #555; }
+.sim-scene .sim-signe { font-weight: 700; font-size: 18px; }
+.sim-scene .sim-pile-label { font-size: 13px; }
+.sim-scene .sim-blanc { fill: #fff; font-size: 12px; }
+.sim-pile { fill: #f1c40f; stroke: #333; stroke-width: 2; }
+.sim-pile.usee { fill: #d9c27a; }
+.sim-fil { fill: none; stroke: #c0392b; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.sim-fil.retour { stroke: #2c3e50; }
+.sim-flux {
+  fill: none;
+  stroke: #f39c12;
+  stroke-width: 3;
+  stroke-dasharray: 3 14;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+.sim-flux.electrons { stroke: #2980b9; }
+.sim-flux.eau { stroke: #fff; stroke-width: 4; }
+@keyframes sim-flux { to { stroke-dashoffset: -34; } }
+@media (prefers-reduced-motion: reduce) { .sim-flux { animation: none !important; } }
+.sim-borne { fill: #555; }
+.sim-levier { stroke: #333; stroke-width: 5; stroke-linecap: round; transition: all .2s; }
+.sim-pince path { fill: #7f8c8d; stroke: #333; stroke-width: 1.5; }
+.sim-pince { transition: transform .2s; }
+.sim-cliquable { cursor: pointer; }
+.sim-cliquable:focus { outline: none; }
+.sim-cliquable:focus-visible rect { stroke: var(--md-accent-fg-color); stroke-width: 2; stroke-dasharray: 4 3; }
+.sim-ampoule .sim-verre { fill: #ecf0f1; stroke: #333; stroke-width: 2; transition: fill .3s; }
+.sim-ampoule .sim-halo { fill: #ffe066; opacity: 0; transition: opacity .3s; filter: blur(6px); }
+.sim-ampoule .sim-filament { fill: none; stroke: #7f8c8d; stroke-width: 2; }
+.sim-ampoule .sim-culot { fill: #95a5a6; stroke: #333; stroke-width: 2; }
+.sim-tuyau { fill: none; stroke: #3498db; stroke-width: 14; }
+.sim-pompe { fill: #7f8c8d; stroke: #333; stroke-width: 2; }
+.sim-moulin-fond { fill: #ecf0f1; stroke: #333; stroke-width: 2; }
+.sim-pales line { stroke: #8e5a2b; stroke-width: 6; stroke-linecap: round; }
+.sim-mm-corps { fill: #f39c12; stroke: #333; stroke-width: 2; }
+.sim-mm-ecran { fill: #d5e8d4; stroke: #333; stroke-width: 2; }
+.sim-scene .sim-mm-chiffres { font-family: monospace; font-size: 34px; fill: #222; }
+.sim-scene .sim-mm-chiffres.alerte { fill: #c0392b; font-weight: 700; }
+.sim-scene .sim-mm-unite { font-size: 12px; fill: #333; }
+.sim-mm-bouton { fill: #2c3e50; stroke: #333; stroke-width: 2; }
+.sim-mm-aiguille { stroke: #fff; stroke-width: 6; stroke-linecap: round; transition: transform .25s; }
+.sim-scene .sim-mm-pos { font-size: 14px; font-weight: 700; fill: #222; }
+.sim-scene .sim-mm-pos.petit { font-size: 11px; font-weight: 400; }
+.sim-cordon { fill: none; stroke-width: 5; stroke-linecap: round; }
+.sim-cordon.noir { stroke: #222; }
+.sim-cordon.rouge { stroke: #c0392b; }
+.sim-scene .sim-objet { font-size: 40px; }
+.sim-patte { stroke: #8a8a8a; stroke-width: 3; stroke-linecap: round; }
+.sim-res-corps { fill: #e8d3a8; stroke: #8a6d3b; stroke-width: 1.5; }
+.sim-led-halo { opacity: 0; transition: opacity .3s; filter: blur(8px); }
+.sim-led-dome { stroke: rgb(0 0 0 / 35%); stroke-width: 1.5; transition: opacity .3s, filter .3s; }
+.sim-led-bord { stroke: rgb(0 0 0 / 35%); stroke-width: 1; }
+.sim-scene .sim-grand { font-size: 18px; font-weight: 700; }
+.sim-scene .sim-calc { font-size: 17px; font-family: var(--md-code-font-family, monospace); }
+.sim-scene .sim-calc.fort { font-weight: 700; fill: #b5470b; }
+.sim-scene .sim-mm-petit { font-family: monospace; font-size: 20px; fill: #222; }
+.sim-commandes select { font: inherit; padding: .15rem .3rem; border-radius: .3rem; }
+.sim-curseur { display: inline-flex; align-items: center; gap: .5rem; }
+.sim-curseur input[type="range"] { width: 12rem; accent-color: var(--md-accent-fg-color); }
+.sim-curseur.rouge input { accent-color: #e53935; }
+.sim-curseur.vert input { accent-color: #2e9d4a; }
+.sim-curseur.bleu input { accent-color: #1e78c8; }

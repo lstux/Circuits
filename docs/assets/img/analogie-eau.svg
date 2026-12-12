@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" font-family="sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">L'analogie de l'eau</title>
+  <desc id="d">À gauche, une pompe pousse l'eau dans une boucle de tuyaux qui fait tourner un moulin. À droite, une pile pousse le courant dans une boucle de fils qui allume une ampoule.</desc>
+  <style>
+    .tuyau { fill: none; stroke: #3498db; stroke-width: 14; stroke-linejoin: round; }
+    .fil { fill: none; stroke: #c0392b; stroke-width: 5; stroke-linejoin: round; }
+    .fleche { fill: #222; }
+    .titre { font-weight: bold; font-size: 17px; }
+  </style>
+  <g transform="translate(10,10)">
+    <text x="150" y="18" text-anchor="middle" class="titre" fill="#222">Avec de l'eau</text>
+    <rect class="tuyau" x="40" y="50" width="220" height="170" rx="10"/>
+    <!-- pompe -->
+    <circle cx="40" cy="135" r="30" fill="#7f8c8d" stroke="#333" stroke-width="2"/>
+    <text x="40" y="140" text-anchor="middle" fill="#fff" font-size="13">pompe</text>
+    <!-- moulin -->
+    <circle cx="260" cy="135" r="30" fill="#ecf0f1" stroke="#333" stroke-width="2"/>
+    <g stroke="#333" stroke-width="3"><line x1="240" y1="115" x2="280" y2="155"/><line x1="280" y1="115" x2="240" y2="155"/></g>
+    <text x="260" y="190" text-anchor="middle" font-size="13" fill="#222">moulin</text>
+    <polygon class="fleche" points="150,40 165,50 150,60"/>
+    <polygon class="fleche" points="150,210 135,220 150,230"/>
+    <text x="150" y="255" text-anchor="middle" font-size="13" fill="#222">l'eau fait le tour et revient à la pompe</text>
+  </g>
+  <g transform="translate(330,10)">
+    <text x="150" y="18" text-anchor="middle" class="titre" fill="#222">Avec l'électricité</text>
+    <rect class="fil" x="40" y="50" width="220" height="170" rx="10"/>
+    <!-- pile -->
+    <rect x="15" y="100" width="50" height="70" rx="5" fill="#f1c40f" stroke="#333" stroke-width="2"/>
+    <text x="40" y="140" text-anchor="middle" font-size="13">pile</text>
+    <!-- ampoule -->
+    <circle cx="260" cy="135" r="28" fill="#fff3a0" stroke="#333" stroke-width="2"/>
+    <text x="260" y="190" text-anchor="middle" font-size="13" fill="#222">ampoule</text>
+    <polygon class="fleche" points="150,40 165,50 150,60"/>
+    <polygon class="fleche" points="150,210 135,220 150,230"/>
+    <text x="150" y="255" text-anchor="middle" font-size="13" fill="#222">le courant fait le tour et revient à la pile</text>
+  </g>
+</svg>

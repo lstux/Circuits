@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" font-family="sans-serif" font-size="15" role="img" aria-labelledby="t d">
+  <title id="t">Schéma électrique : pile, interrupteur et lampe</title>
+  <desc id="d">Une pile à gauche, un interrupteur en haut et une lampe à droite, reliés par des traits qui forment un rectangle.</desc>
+  <g stroke="#222" stroke-width="3" fill="none" stroke-linecap="round">
+    <!-- fils -->
+    <polyline points="80,95 80,40 160,40"/>
+    <polyline points="240,40 340,40 340,95"/>
+    <polyline points="340,145 340,200 80,200 80,135"/>
+    <!-- pile : grand trait = +, petit trait = − -->
+    <line x1="55" y1="95" x2="105" y2="95"/>
+    <line x1="68" y1="110" x2="92" y2="110" stroke-width="6"/>
+    <line x1="80" y1="110" x2="80" y2="135"/>
+    <!-- interrupteur ouvert -->
+    <circle cx="165" cy="40" r="4" fill="#222"/>
+    <circle cx="235" cy="40" r="4" fill="#222"/>
+    <line x1="165" y1="40" x2="228" y2="15"/>
+    <!-- lampe : cercle avec une croix -->
+    <circle cx="340" cy="120" r="25"/>
+    <line x1="322" y1="102" x2="358" y2="138"/>
+    <line x1="358" y1="102" x2="322" y2="138"/>
+  </g>
+  <g fill="#222">
+    <text x="40" y="90" font-weight="bold">+</text>
+    <text x="40" y="125" font-weight="bold">−</text>
+    <text x="10" y="170">pile</text>
+    <text x="150" y="75">interrupteur</text>
+    <text x="372" y="125">lampe</text>
+  </g>
+</svg>
