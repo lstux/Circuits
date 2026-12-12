@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Circuits · poses des mascottes</title>
+<title>__TITRE__</title>
 <meta name="claude:search" content="Atelier de prompts pour générer avec ChatGPT de nouvelles poses du renard et de la hase, mascottes d'un site pour apprendre l'électronique. Chaque carte donne l'image de référence à joindre, le prompt à copier, les points à vérifier et une case à cocher. Style livret d'atelier coloré, bleu, orange et vert menthe.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
@@ -57,8 +57,8 @@ ol.how{margin:.3em 0;padding-left:1.3em}ol.how li{margin:.25em 0}
 </style></head><body>
 <header class="hero"><div class="in">
 <div>
-<h1>Nouvelles poses du renard et de la hase</h1>
-<p>Huit images à faire avec ChatGPT, dans une seule conversation, dans l'ordre A → H : quatre planches de six bustes (deux pour la hase, deux pour le renard) et quatre scènes du duo. Le renard et la hase apprennent ensemble, comme le lecteur : ils essaient, se trompent, comprennent et réussissent. Coche chaque image faite : la page s'en souvient, et je la relis pour savoir où tu en es.</p>
+<h1>__H1__</h1>
+<p>__INTRO__</p>
 <div class="steps"><span>1 · Joindre la référence</span><span>2 · Copier le prompt</span><span>3 · Vérifier</span><span>4 · Me l'envoyer</span></div>
 </div>
 <img id="duo" alt="Le renard et la hase marchent ensemble">
@@ -106,7 +106,7 @@ async function copy(text, btn, label) {
   catch (e) { const pre = btn.nextElementSibling; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Texte sélectionné : copie-le'; }
 }
 async function saveRef(btn) {
-  try { const blob = await (await fetch(REF)).blob(); await downloads.save({ filename: 'ref-circuits.jpg', data: blob }); btn.textContent = 'Enregistrée ✓'; }
+  try { const blob = await (await fetch(REF)).blob(); await downloads.save({ filename: DATA.refName || 'ref-circuits.jpg', data: blob }); btn.textContent = 'Enregistrée ✓'; }
   catch (e) { if (!(e && e.code === 'declined')) setMsg('Enregistrement impossible ici : fais un appui long sur l\'image (ou clic droit) puis « Enregistrer l\'image ».'); }
 }
 
@@ -122,11 +122,11 @@ function render() {
       el('img', { src: REF, alt: 'Planche de référence : 1 = planche des héros, 2 = les bustes actuels du site' }),
       el('div', {},
         el('ol', { class: 'how' },
-          el('li', {}, 'Enregistre l\'image de référence : « Ouvrir la référence (lien direct) » l\'ouvre dans ton navigateur, d\'où tu peux l\'enregistrer ou la partager vers ChatGPT. Partie 1 : la planche des héros de Slovingo kids. Partie 2 : les huit bustes déjà sur le site.'),
+          el('li', {}, 'Enregistre l\'image de référence : « Ouvrir la référence (lien direct) » l\'ouvre dans ton navigateur, d\'où tu peux l\'enregistrer ou la partager vers ChatGPT. ' + (DATA.refDesc || '')),
           el('li', {}, 'Ouvre une nouvelle conversation ChatGPT et colle son adresse ici. Garde la même conversation pour toutes les images : le style reste cohérent.'),
           el('li', {}, 'Pour chaque carte : joins la référence quand c\'est demandé, colle le prompt, vérifie l\'image, coche « faite ».'),
           el('li', {}, 'Envoie-moi les images dans notre fil Claude. Je découpe les planches, recadre les scènes, détoure, réduis en WebP 480 px et je les place dans les fiches.')),
-        el('a', { class: 'btn', href: 'https://raw.githubusercontent.com/lstux/Circuits/main/outils/mascottes/ref-circuits.jpg', target: '_blank', rel: 'noopener' }, 'Ouvrir la référence (lien direct)'), dl,
+        el('a', { class: 'btn', href: DATA.refUrl || 'https://raw.githubusercontent.com/lstux/Circuits/main/outils/mascottes/ref-circuits.jpg', target: '_blank', rel: 'noopener' }, 'Ouvrir la référence (lien direct)'), dl,
         el('label', { class: 'l', for: 'chat' }, 'Conversation ChatGPT'), chat,
         S.chat && /^https:\/\//.test(S.chat) ? el('a', { class: 'btn alt', href: S.chat, target: '_blank', rel: 'noopener' }, 'Ouvrir ChatGPT') : '',
         el('a', { class: 'btn alt', href: DATA.claudeUrl, target: '_blank', rel: 'noopener' }, 'Notre fil Claude'),
@@ -151,7 +151,7 @@ function render() {
     b.append(el('div', { class: 'step' }, c.files.length > 1 ? 'Ce que ça donnera sur le site (6 fichiers)' : 'Ce que ça donnera sur le site'),
       el('ul', { class: 'uses' }, c.uses.map((u) => el('li', {}, el('code', {}, u[0] + '.webp'), el('span', {}, u[1])))));
     b.append(el('div', { class: 'step' }, '1 · Image à joindre'),
-      el('div', { class: 'mute' }, c.attach ? 'Joins ref-circuits.jpg (la planche ci-dessus).' : 'Rien à joindre : même conversation, ChatGPT a déjà la référence.'));
+      el('div', { class: 'mute' }, c.attach ? 'Joins ' + (DATA.refName || 'ref-circuits.jpg') + ' (la planche ci-dessus).' : 'Rien à joindre : même conversation, ChatGPT a déjà la référence.'));
     b.append(el('div', { class: 'step' }, '2 · Prompt'));
     const cb = el('button', {}, 'Copier le prompt'); cb.addEventListener('click', () => copy(c.prompt, cb, 'Copier le prompt'));
     b.append(cb, el('pre', {}, c.prompt));
