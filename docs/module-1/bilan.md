@@ -11,6 +11,13 @@ vérifier que vous avez tout retenu, puis fabriquer une vraie lampe de poche.
 ![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
 
 **La hase** : avant le quiz, on fait le point. Je relis mes notes à voix haute, vous me dites si j'oublie quelque chose ?
+{ .v-kids }
+
+**La hase** : avant le quiz, on fait le point. Je relis mes notes, Gab m'interrompt toutes les dix secondes, comme d'habitude. Toi, dis-moi si j'oublie quelque chose.
+{ .v-friends }
+
+**La hase** : avant le quiz, on fait le point. Je relis mes notes, les enfants me disent si j'oublie quelque chose. Gab aussi, s'il suit.
+{ .v-sk-fr }
 </div>
 
 - L'électricité ne circule que dans un **circuit fermé** : une boucle complète, de la
@@ -28,6 +35,13 @@ vérifier que vous avez tout retenu, puis fabriquer une vraie lampe de poche.
 ![Le renard, content](../assets/mascottes/renard-content.webp)
 
 **Le renard** : et moi, j'ai appris qu'il valait mieux parier **avant** de tester. Même quand on perd son pari, on apprend un truc !
+{ .v-kids }
+
+**Le renard** : et moi, j'ai appris qu'il valait mieux parier **avant** de tester. Je perds souvent, mais je perds avec style. Et on apprend un truc à chaque fois !
+{ .v-friends }
+
+**Le renard** : et moi, j'ai appris qu'il valait mieux parier **avant** de tester. Les enfants gagnent plus souvent que moi. Mais même quand on perd son pari, on apprend un truc !
+{ .v-sk-fr }
 </div>
 
 </div>
@@ -146,12 +160,26 @@ circuit, mesurer une tension et reconnaître un conducteur.
 ![La hase, contente](../assets/mascottes/hase-content.webp)
 
 **La hase** : au module 2, on découvre la **résistance** : ce qui freinait le courant dans la mine de crayon. Il paraît que c'est indispensable pour allumer une LED sans la griller.
+{ .v-kids }
+
+**La hase** : au module 2, on découvre la **résistance** : ce qui freinait le courant dans la mine de crayon. Indispensable pour allumer une LED sans la griller. Je dis ça pour quelqu'un.
+{ .v-friends }
+
+**La hase** : au module 2, on découvre la **résistance** : ce qui freinait le courant dans la mine de crayon. Il paraît que c'est indispensable pour allumer une LED sans la griller. Je l'ai toujours su, bien sûr.
+{ .v-sk-fr }
 </div>
 
 <div class="bulle renard" markdown>
 ![Le renard, ravi](../assets/mascottes/renard-eureka.webp)
 
 **Le renard** : une LED ! Enfin un pas de plus vers l'Arduino. On y va ?
+{ .v-kids }
+
+**Le renard** : une LED ! Enfin un pas de plus vers l'Arduino. J'en parle depuis le début, je sais. On y va ?
+{ .v-friends }
+
+**Le renard** : une LED ! Hugo et Lola en réclament depuis le premier jour. On y va ?
+{ .v-sk-fr }
 </div>
 
 [Module 2 : la résistance et la loi d'Ohm →](../module-2/index.md){ .md-button .md-button--primary }

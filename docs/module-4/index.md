@@ -11,6 +11,13 @@ remplit et se vide.
 **Le renard** : à la fin de ce module, on aura une LED qui s'éteint **toute seule,
 doucement**, comme une veilleuse. Et on comprendra comment fabriquer un clignotant
 sans aucun programme !
+{ .v-kids }
+
+**Le renard** : à la fin de ce module, on aura une LED qui s'éteint **toute seule, doucement**, comme une veilleuse. Et un clignotant sans aucun programme. Sans programme ! Andrea, avoue que c'est un peu magique.
+{ .v-friends }
+
+**Le renard** : à la fin de ce module, on aura une LED qui s'éteint **toute seule, doucement**, comme la veilleuse de Lola. Et un clignotant sans aucun programme. J'ai déjà promis aux enfants que ça marcherait du premier coup…
+{ .v-sk-fr }
 </div>
 
 <div class="progression-module" data-module="4" data-fiches="4.1 4.2 4.3 4.4 4.bilan" data-badge="Badge « Gardiens du réservoir »" data-image="../assets/mascottes/renard-chrono.webp"></div>

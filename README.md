@@ -38,6 +38,22 @@ mkdocs build --strict # vérification avant de pousser
   </div>
   ```
 
+- Le lecteur choisit son duo (kids, friends ou sk-fr, repris des cours Slovingo) à
+  l'accueil ou dans `docs/reglages.md` : `docs/assets/js/duo.js` change alors les images,
+  renomme « Le renard » / « La hase » en Gab / Andrea, et peut afficher une réplique par
+  jeu. Sans réplique pour le jeu choisi, c'est celle de kids qui s'affiche :
+
+  ```markdown
+  **Le renard** : la réplique des petits.
+  { .v-kids }
+
+  **Le renard** : la réplique des ados (Gab, bavard et ironique).
+  { .v-friends }
+
+  **Le renard** : la réplique des grands (Gab, l'oncle de Hugo et Lola).
+  { .v-sk-fr }
+  ```
+
 ### Les fiches en parcours
 
 Une fiche peut devenir un parcours étape par étape (`docs/assets/js/parcours.js`). Le
@@ -88,6 +104,12 @@ Dans `docs/assets/mascottes/`, au format WebP. Bustes : `renard-…` et `hase-�
 poses de labo (hase : lunettes, materiel, loupe, multimetre, led, carnet ; renard :
 plaque, carte, ordi, multimetre, chrono, pile) et scènes `duo-…`. Pour changer une
 image, il suffit de remplacer le fichier sous le même nom.
+
+Les duos ados et grands ont leurs images dans `mascottes/friends/` et `mascottes/sk-fr/`
+(pour l'instant les quatre humeurs des cours Slovingo et le duo). Une pose qui manque
+est remplacée par la plus proche du même jeu ; quand une nouvelle image arrive, on
+l'ajoute à la liste `POSES` de `duo.js`. Les prompts ChatGPT de chaque jeu se génèrent
+avec `outils/mascottes/make_page.py` (voir l'aide en tête du fichier).
 
 ## L'appli installable (PWA)
 

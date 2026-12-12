@@ -86,6 +86,13 @@
 ![Le renard embêté](../assets/mascottes/renard-oups.webp)
 
 **Le renard** : *Pop !* J'ai envoyé 5 V sur ma Pico… dans l'histoire, elle a fait un petit nuage de fumée et elle ne s'allume plus. Heureusement que ce n'était pas la tienne ! Elle ne supporte que 3,3 V.
+{ .v-kids }
+
+**Le renard** : *Pop !* J'ai envoyé 5 V sur ma Pico… dans l'histoire, petit nuage de fumée, plus rien. Je veux bien attendre la fin du monde avec toi, Andrea, mais pas sans ma Pico. Elle ne supporte que 3,3 V !
+{ .v-friends }
+
+**Le renard** : *Pop !* J'ai envoyé 5 V sur la Pico… dans l'histoire, petit nuage de fumée, plus rien. Heureusement, c'était la mienne et pas celle des enfants. Elle ne supporte que 3,3 V !
+{ .v-sk-fr }
 </div>
 
 </div>

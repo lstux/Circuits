@@ -81,6 +81,13 @@ envoyant un tout petit courant dans la **base** d'un transistor.
 ![Le renard embêté](../assets/mascottes/renard-oups.webp)
 
 **Le renard** : j'ai voulu essayer avec un fil direct… *Pschhh !* Dans l'histoire, mon transistor est devenu tout chaud et ne répond plus. Sans résistance, la base laisse passer bien trop de courant. Le simulateur a coupé ; moi, je vais chercher un autre BC547…
+{ .v-kids }
+
+**Le renard** : j'ai voulu essayer avec un fil direct… *Pschhh !* Dans l'histoire, mon transistor est tout chaud et ne répond plus. Sans résistance, la base laisse passer bien trop de courant. Andrea : « Et maintenant, qu'est-ce qu'on fait ? » Moi : je vais chercher un autre BC547.
+{ .v-friends }
+
+**Le renard** : j'ai voulu essayer avec un fil direct… *Pschhh !* Dans l'histoire, mon transistor est tout chaud et ne répond plus. Sans résistance, la base laisse passer bien trop de courant. Hugo a noté « ne pas faire comme tonton » dans son carnet. Je vais chercher un autre BC547…
+{ .v-sk-fr }
 </div>
 
 </div>

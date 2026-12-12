@@ -16,6 +16,13 @@ clignotants.
 ![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
 
 **La hase** : on relit nos notes sur le condensateur avant le quiz ?
+{ .v-kids }
+
+**La hase** : on relit nos notes sur le condensateur avant le quiz. C'est court, Gab, promis.
+{ .v-friends }
+
+**La hase** : on relit nos notes sur le condensateur avant le quiz ? Hugo a fait des dessins dans les marges, ça compte aussi.
+{ .v-sk-fr }
 </div>
 
 - Un **condensateur** est un réservoir d'électricité. Sa **capacité** se mesure en
@@ -33,6 +40,13 @@ clignotants.
 ![Le renard fier](../assets/mascottes/renard-fier.webp)
 
 **Le renard** : moi je retiens qu'il ne faut pas parier contre les courbes. Elles ont toujours raison !
+{ .v-kids }
+
+**Le renard** : moi je retiens qu'il ne faut pas parier contre les courbes. Elles ont toujours raison. Comme Andrea, mais en plus poli.
+{ .v-friends }
+
+**Le renard** : moi je retiens qu'il ne faut pas parier contre les courbes. Elles ont toujours raison, comme les enfants quand ils me corrigent.
+{ .v-sk-fr }
 </div>
 
 </div>
@@ -137,12 +151,26 @@ Badge « Gardiens du réservoir »
 ![La hase fière](../assets/mascottes/hase-fiere.webp)
 
 **La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure.
+{ .v-kids }
+
+**La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure. Plus que ce que Gab sait faire avec son téléphone.
+{ .v-friends }
+
+**La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure. Utile pour la veilleuse de Lola !
+{ .v-sk-fr }
 </div>
 
 <div class="bulle renard" markdown>
 ![Le renard perplexe](../assets/mascottes/renard-perplexe.webp)
 
 **Le renard** : au module 5, un interrupteur qu'on commande avec l'électricité. Je me demande à quoi ça ressemble…
+{ .v-kids }
+
+**Le renard** : au module 5, un interrupteur qu'on commande avec l'électricité. Un interrupteur qui obéit, enfin quelqu'un qui m'écoute.
+{ .v-friends }
+
+**Le renard** : au module 5, un interrupteur qu'on commande avec l'électricité. Andrea dit qu'elle connaît. Je vérifierai.
+{ .v-sk-fr }
 </div>
 
 [Module 5 : le transistor →](../module-5/index.md){ .md-button .md-button--primary }

@@ -74,6 +74,13 @@ plate**. Regarde l'ampoule à droite (la pompe à gauche, on en parle juste apr�
 ![Le renard, embêté](../assets/mascottes/renard-oups.webp)
 
 **Le renard** : *Pfff… tic !* J'ai voulu essayer la pile de 9 V pour voir si ça brillait encore plus. Dans l'histoire, mon ampoule a fait un grand flash, puis plus rien : filament fondu, ampoule fichue. Le simulateur, lui, a coupé à temps. Toi, en vrai, tu gardes les piles qui vont avec l'ampoule !
+{ .v-kids }
+
+**Le renard** : *Pfff… tic !* J'ai voulu essayer la pile de 9 V, juste pour voir. Grand flash, puis plus rien : filament fondu. Bon… évidemment que ça allait arriver. Le simulateur, lui, a coupé à temps. Toi, en vrai, tu gardes les piles qui vont avec l'ampoule !
+{ .v-friends }
+
+**Le renard** : *Pfff… tic !* J'ai voulu montrer aux enfants que la pile de 9 V brillait plus fort. Grand flash, puis plus rien : filament fondu. Hugo a applaudi, il croyait que c'était fait exprès. Le simulateur, lui, a coupé à temps. Toi, en vrai, tu gardes les piles qui vont avec l'ampoule !
+{ .v-sk-fr }
 </div>
 </div>
 

@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """Page « Poses des mascottes » (artifact) : prompts ChatGPT pour les nouvelles poses du renard et de la hase de Circuits.
-python3 make_page.py ref-circuits.jpg duo.webp > index.html
+python3 make_page.py ref-circuits.jpg duo.webp > index.html                 # le duo kids (celui d'origine)
+python3 make_page.py ref-friends.jpg friends-duo.webp friends > index.html  # Gab et Andrea ados (Slovingo-sk-fr-friends)
+python3 make_page.py ref-sk-fr.jpg sk-fr-duo.webp sk-fr > index.html        # Gab et Andrea adultes (Slovingo-sk-fr)
+
+Les trois jeux ont les mêmes cartes (A à S) : seuls changent la description des personnages, leur caractère
+(repris des documents Concept des cours Slovingo), quelques poses et le public visé.
+Les planches de référence ref-friends.jpg et ref-sk-fr.jpg sont faites par refs_jeux.py.
 """
 import base64, json, sys
 
@@ -312,13 +318,123 @@ FIXES = [
     ["Si le fond n'est ni transparent ni blanc", "Same image, but on a flat uniform pure white background, with no shadow, no floor and no gradient."],
 ]
 
+# ======================= Les autres jeux de personnages =======================
+JEU = sys.argv[3] if len(sys.argv) > 3 else 'kids'
+
+JEUX = {
+    'friends': {
+        'fox': ("THE FOX: Gab, a 15-year-old red fox teenage boy, taller and slimmer than a child, a teenager's face with a slightly longer muzzle, "
+                "bright orange fur, black ear tips, white muzzle and chest, lively brown eyes, a royal-blue hoodie with white drawstrings, the yellow "
+                "straps of his backpack on his shoulders."),
+        'hare': ("THE HARE: Andrea, a 16-year-old hare teenage girl, a real hare and not a rabbit: speckled grey-brown fur, a thin light blaze from the "
+                 "forehead to the muzzle, a slightly angular face, a calm and slightly ironic look with half-lidded eyes, very long upright ears with "
+                 "pink insides and black tips (BOTH ears always complete and fully visible, never cut by the edge of a cell), a mint-green T-shirt "
+                 "and the yellow strap of her cross-body bag across her chest."),
+        'perso_renard': ("HIS PERSONALITY (show it in his expressions): talkative, ironic but tender, never cynical. His humour is a raised eyebrow "
+                         "and a lopsided grin; when something goes wrong, his face says \"well... of course that was going to happen\". "
+                         "He keeps a lot of childlike enthusiasm."),
+        'perso_hase': ("HER PERSONALITY (show it in her expressions): organised and pragmatic, with a dry, sarcastic humour and an affectionate "
+                       "exasperation towards the fox, who talks too much. She rarely laughs out loud: rather a knowing smirk, one eyebrow up, "
+                       "as if saying \"yes, it's absurd. So, what do we do now?\"."),
+        'public': 'for teenagers aged 12 to 16',
+        'poses': {
+            "waving hello with her right paw raised high, a big warm smile, ears up, ready for an adventure":
+                "a small casual wave of her right paw at shoulder height, a calm half-smile, one eyebrow slightly raised, ready to go",
+            "proud of herself: chin up, eyes half closed with satisfaction, both fists on her hips (only the elbows show at the bottom), a big confident smile":
+                "proud of herself in her own way: arms crossed, chin up, a satisfied little smirk, as if saying \"told you so\"",
+            "waving hello with his right paw raised high, a big cheerful grin":
+                "waving hello with his right paw raised high, a big chatty grin, mouth open as if already telling a long story",
+            "proud of himself: chest out, chin up, a big satisfied smile, a thumbs-up with each paw":
+                "proud of himself: a cocky lopsided grin, one eyebrow up, finger guns pointing towards the right",
+        },
+        'titre': 'Poses de Gab et Andrea (ados)',
+        'h1': 'Nouvelles poses de Gab et Andrea, version ados',
+        'intro': ("Les mêmes images que pour le duo des petits, mais avec Gab et Andrea de Slovingo friends : 15 et 16 ans, lui bavard et ironique "
+                  "mais tendre, elle pragmatique et pince-sans-rire. Une seule conversation ChatGPT, dans l'ordre A → S. Coche chaque image faite : "
+                  "la page s'en souvient, et je la relis pour savoir où tu en es."),
+        'refdesc': "Partie 1 : la planche des héros de Slovingo friends. Partie 2 : les huit bustes de Gab et Andrea déjà dans le cours.",
+    },
+    'sk-fr': {
+        'fox': ("THE FOX: Gab, an adult red fox man in his thirties, tall, bright orange fur, black ear tips, cream-white muzzle and chest, blue eyes, "
+                "a royal-blue zip-up hoodie open over a white T-shirt, the yellow straps of his backpack on his shoulders."),
+        'hare': ("THE HARE: Andrea, an adult hare woman in her thirties, a real hare and not a rabbit: speckled brown fur, a clearly visible light blaze "
+                 "from the forehead to the muzzle, warm brown eyes, very long upright ears with pink insides and dark brown tips (BOTH ears always "
+                 "complete and fully visible, never cut by the edge of a cell), a green T-shirt and the yellow strap of her cross-body bag across "
+                 "her chest, a confident look."),
+        'perso_renard': ("HIS PERSONALITY (show it in his expressions): the fun uncle who learns at the same time as his young nephews. Enthusiastic, "
+                         "a bit clumsy, never embarrassed for long: he laughs at his own mistakes and tries again."),
+        'perso_hase': ("HER PERSONALITY (show it in her expressions): she knows a lot and likes to look as if she knows everything, with a confident, "
+                       "slightly know-it-all smile; when she has forgotten something, she pretends she hasn't. Warm and funny."),
+        'public': 'for families, adults and children together',
+        'poses': {
+            "proud of herself: chin up, eyes half closed with satisfaction, both fists on her hips (only the elbows show at the bottom), a big confident smile":
+                "proud of herself: chin up, one index finger raised like a teacher who knew it all along, a big confident smile",
+            "\"oops\": an embarrassed little grin showing her teeth, one paw on the back of her head, cheeks a little pink, a small failure that makes her laugh":
+                "\"oops\": she has clearly forgotten something but pretends she hasn't: a stiff innocent smile, eyes looking to the side, one paw tucking a strand of fur",
+        },
+        'titre': 'Poses de Gab et Andrea (grands)',
+        'h1': 'Nouvelles poses de Gab et Andrea, version grands',
+        'intro': ("Les mêmes images que pour le duo des petits, mais avec Gab et Andrea adultes de Slovingo sk-fr : lui, l'oncle qui découvre en même "
+                  "temps que ses neveux, elle, qui croit tout savoir. Une seule conversation ChatGPT, dans l'ordre A → S. Coche chaque image faite : "
+                  "la page s'en souvient, et je la relis pour savoir où tu en es."),
+        'refdesc': "Partie 1 : la planche des personnages de Slovingo sk-fr (Gab et Andrea). Partie 2 : leurs huit bustes déjà dans le cours.",
+    },
+}
+
+KIDS = {
+    'titre': 'Circuits · poses des mascottes',
+    'h1': 'Nouvelles poses du renard et de la hase',
+    'intro': ("Huit images à faire avec ChatGPT, dans une seule conversation, dans l'ordre A → H : quatre planches de six bustes (deux pour la hase, "
+              "deux pour le renard) et quatre scènes du duo. Le renard et la hase apprennent ensemble, comme le lecteur : ils essaient, se "
+              "trompent, comprennent et réussissent. Coche chaque image faite : la page s'en souvient, et je la relis pour savoir où tu en es."),
+    'refdesc': "Partie 1 : la planche des héros de Slovingo kids. Partie 2 : les huit bustes déjà sur le site.",
+}
+
+
+def adapter(c, j):
+    """Une carte du duo kids → la même carte pour le jeu j."""
+    c = dict(c)
+    t = c['prompt']
+    hare_img = HARE.replace('never cut by the edge of a cell', 'never cut by the edge of the image')
+    t = t.replace(hare_img, j['hare'].replace('never cut by the edge of a cell', 'never cut by the edge of the image'))
+    t = t.replace(HARE, j['hare']).replace(FOX, j['fox'])
+    for vieux, neuf in j['poses'].items():
+        t = t.replace(vieux, neuf)
+    t = t.replace('for children aged 8 and up', j['public'])
+    perso = {'renard': [j['perso_renard']], 'hase': [j['perso_hase']]}.get(c['who'], [j['perso_renard'], j['perso_hase']])
+    t = t.replace(BG, '\n\n'.join(perso + [BG]), 1)
+    c['prompt'] = t
+    c['check'] = c['check'] + " Le caractère se voit sur le visage (voir le paragraphe PERSONALITY du prompt)."
+    if c['id'] == 'A':
+        c['sectionNote'] = c.get('sectionNote', '')
+    return c
+
+
+if JEU == 'kids':
+    TXT = KIDS
+    state = {'chat': '', 'done': {k: True for k in 'ABCDEFGH'}, 'notes': {}, 'open': 'I'}
+    fil = 'cmsg_01MBkC2rdPxTkXLsggrQuEq2Rnv88U8rFbsgEqFxcpYCbw'
+else:
+    J = JEUX[JEU]
+    TXT = J
+    CARDS = [adapter(c, J) for c in CARDS]
+    for c in CARDS:
+        c['uses'] = [[('%s/%s' % (JEU, u[0])), u[1]] for u in c['uses']]
+    state = {'chat': '', 'done': {}, 'notes': {}, 'open': 'A'}
+    fil = 'cmsg_01MBkC2rdPxTkXLsggrQuEq2MzcBzPbUVALUTpaHvGh2ZH'
+
+REF_NOM = sys.argv[1].split('/')[-1]
 data = {
-    'claudeUrl': 'https://claude.ai/code/project/chan_01MBkC2rdPxTkXLsggrQuEq2?thread=cmsg_01MBkC2rdPxTkXLsggrQuEq2Rnv88U8rFbsgEqFxcpYCbw',
+    'claudeUrl': 'https://claude.ai/code/project/chan_01MBkC2rdPxTkXLsggrQuEq2?thread=' + fil,
+    'refName': REF_NOM,
+    'refUrl': 'https://raw.githubusercontent.com/lstux/Circuits/main/outils/mascottes/' + REF_NOM,
+    'refDesc': TXT['refdesc'],
     'cards': CARDS, 'fixes': FIXES,
-    'state': {'chat': '', 'done': {k: True for k in 'ABCDEFGH'}, 'notes': {}, 'open': 'I'},
+    'state': state,
 }
 
 T = open(sys.argv[0].replace('make_page.py', 'template.html'), encoding='utf-8').read()
+T = T.replace('__TITRE__', TXT['titre']).replace('__H1__', TXT['h1']).replace('__INTRO__', TXT['intro'])
 out = (T.replace('__REF__', REF).replace('__DUO__', DUO)
        .replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('<', '\\u003c')))
 sys.stdout.write(out)

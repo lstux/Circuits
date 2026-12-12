@@ -11,6 +11,13 @@ dans chaque ordinateur, chaque téléphone… et dans l'Arduino et la Pico du mo
 **La hase** : dans ce module, on fabrique une **veilleuse qui s'allume toute seule
 quand il fait noir**, et un **clignotant à deux LED**, entièrement fait main, sans
 aucun programme !
+{ .v-kids }
+
+**La hase** : dans ce module, on fabrique une **veilleuse qui s'allume toute seule quand il fait noir**, et un **clignotant à deux LED**, sans aucun programme. Et non, Gab, ce n'est toujours pas de la magie.
+{ .v-friends }
+
+**La hase** : dans ce module, on fabrique une **veilleuse qui s'allume toute seule quand il fait noir**, et un **clignotant à deux LED**, sans aucun programme. J'en avais une comme ça quand j'étais petite. Enfin, je crois que c'était la même.
+{ .v-sk-fr }
 </div>
 
 <div class="progression-module" data-module="5" data-fiches="5.1 5.2 5.3 5.4 5.bilan" data-badge="Badge « Chefs d'orchestre du transistor »" data-image="../assets/mascottes/duo-atelier.webp"></div>

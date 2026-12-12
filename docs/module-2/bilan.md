@@ -14,6 +14,13 @@ Bravo ! Tu sais maintenant freiner le courant, le calculer, et protéger une LED
 ![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
 
 **La hase** : on fait le point avant le quiz. Je relis mon carnet, dites-moi si j'oublie quelque chose.
+{ .v-kids }
+
+**La hase** : on fait le point avant le quiz. Je relis mon carnet. Gab, tu peux te taire deux minutes ? Merci.
+{ .v-friends }
+
+**La hase** : on fait le point avant le quiz. Je relis mon carnet, les enfants vérifient que je n'invente rien.
+{ .v-sk-fr }
 </div>
 
 - Une **résistance** freine le courant. Sa valeur est en **ohms** (Ω), lue grâce aux
@@ -30,6 +37,13 @@ Bravo ! Tu sais maintenant freiner le courant, le calculer, et protéger une LED
 ![Le renard fier](../assets/mascottes/renard-fier.webp)
 
 **Le renard** : et moi, je retiens surtout qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… je ne m'en remets pas !
+{ .v-kids }
+
+**Le renard** : et moi, je retiens qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… Andrea dit que c'est vrai pour à peu près toutes mes intuitions.
+{ .v-friends }
+
+**Le renard** : et moi, je retiens qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… Lola l'avait deviné avant moi. Je ne m'en remets pas !
+{ .v-sk-fr }
 </div>
 
 </div>
@@ -139,12 +153,26 @@ Badge « Dompteurs de courant »
 ![La hase fière](../assets/mascottes/hase-fiere.webp)
 
 **La hase** : on sait freiner le courant, le calculer et protéger une LED. On devient de vrais électroniciens !
+{ .v-kids }
+
+**La hase** : on sait freiner le courant, le calculer et protéger une LED. Pas mal, pour une hase et un renard qui parle trop.
+{ .v-friends }
+
+**La hase** : on sait freiner le courant, le calculer et protéger une LED. La famille entière devient électronicienne !
+{ .v-sk-fr }
 </div>
 
 <div class="bulle renard" markdown>
 ![Le renard perplexe](../assets/mascottes/renard-perplexe.webp)
 
 **Le renard** : au module 3, on regarde la LED de plus près. Je veux comprendre pourquoi ma verte s'allumait en retard !
+{ .v-kids }
+
+**Le renard** : au module 3, on regarde la LED de plus près. Je veux comprendre pourquoi ma verte s'allumait en retard. Elle me snobait, j'en suis sûr.
+{ .v-friends }
+
+**Le renard** : au module 3, on regarde la LED de plus près. Hugo veut savoir pourquoi la verte s'allumait en retard. Moi aussi, mais je fais semblant de savoir.
+{ .v-sk-fr }
 </div>
 
 [Module 3 : les diodes et les LED →](../module-3/index.md){ .md-button .md-button--primary }

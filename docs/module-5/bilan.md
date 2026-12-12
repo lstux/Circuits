@@ -16,6 +16,13 @@ microcontrôleur de piloter le monde réel.
 ![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
 
 **La hase** : on relit nos notes sur le transistor avant le quiz ?
+{ .v-kids }
+
+**La hase** : on relit nos notes sur le transistor avant le quiz. Gab a promis de ne pas commenter chaque ligne. On verra.
+{ .v-friends }
+
+**La hase** : on relit nos notes sur le transistor avant le quiz ? Je les ai mises au propre pour les enfants.
+{ .v-sk-fr }
 </div>
 
 - Un transistor NPN a trois pattes : **base**, **collecteur**, **émetteur**. L'ordre
@@ -34,6 +41,13 @@ microcontrôleur de piloter le monde réel.
 ![Le renard fier](../assets/mascottes/renard-fier.webp)
 
 **Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Même mon doigt peut allumer une LED !
+{ .v-kids }
+
+**Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Un peu comme une petite remarque d'Andrea qui me fait changer d'avis.
+{ .v-friends }
+
+**Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Même le doigt de Lola peut allumer une LED !
+{ .v-sk-fr }
 </div>
 
 </div>
@@ -143,12 +157,26 @@ Badge « Chefs d'orchestre du transistor »
 ![La hase fière](../assets/mascottes/hase-fiere.webp)
 
 **La hase** : le transistor, c'est l'interrupteur commandé. Avec lui, on a fabriqué une veilleuse automatique et un clignotant.
+{ .v-kids }
+
+**La hase** : le transistor, c'est l'interrupteur commandé. Avec lui, on a fabriqué une veilleuse automatique et un clignotant. Sans rien griller cette fois. Ou presque.
+{ .v-friends }
+
+**La hase** : le transistor, c'est l'interrupteur commandé. Avec lui, on a fabriqué une veilleuse automatique et un clignotant. Les enfants en ont mis un dans leur cabane.
+{ .v-sk-fr }
 </div>
 
 <div class="bulle renard" markdown>
 ![Le renard tient la carte](../assets/mascottes/renard-carte.webp)
 
 **Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Et je parie qu'il y a des transistors dedans !
+{ .v-kids }
+
+**Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Je parie qu'il y a des transistors dedans. Andrea, ne dis rien, laisse-moi gagner un pari.
+{ .v-friends }
+
+**Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Hugo parie qu'il y a des transistors dedans. Moi aussi, pour une fois on est d'accord.
+{ .v-sk-fr }
 </div>
 
 [Module 6 : vers le microcontrôleur →](../module-6/index.md){ .md-button .md-button--primary }

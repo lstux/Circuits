@@ -99,6 +99,13 @@ simulateur : il te montre ce qui arriverait, mais il coupe avant que la LED ne g
 ![Le renard embêté](../assets/mascottes/renard-oups.webp)
 
 **Le renard** : *Pop !* Plus de 200 mA… Dans l'histoire, ma LED a fait un petit flash, un filet de fumée, et elle sent le caramel brûlé. Le simulateur a coupé, mais la mienne est fichue. Bon, la hase avait raison : garde du corps obligatoire !
+{ .v-kids }
+
+**Le renard** : *Pop !* Plus de 200 mA… Dans l'histoire, ma LED a fait un petit flash, un filet de fumée, et une odeur de caramel brûlé. Le simulateur a coupé, mais la mienne est fichue. Andrea n'a rien dit. Elle a juste tendu une résistance. C'est pire.
+{ .v-friends }
+
+**Le renard** : *Pop !* Plus de 200 mA… Dans l'histoire, ma LED a fait un petit flash et une odeur de caramel brûlé. Les enfants ont demandé si on pouvait recommencer. Le simulateur a coupé, mais la mienne est fichue : garde du corps obligatoire !
+{ .v-sk-fr }
 </div>
 
 </div>
