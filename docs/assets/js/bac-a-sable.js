@@ -303,7 +303,7 @@
     switch (e.t) {
       case "led":
         return hasard([
-          { img: "renard-oups", bruit: "PSCHITT !", titre: "Le renard a grillé sa LED",
+          { img: "renard-suie", bruit: "PSCHITT !", titre: "Le renard a grillé sa LED",
             texte: `Pfffiout ! Ma LED a fait « pschitt » et ça sent le cramé. Elle a reçu ${I}, alors qu'elle est faite pour 20 mA (30 mA grand maximum). Il lui manquait une résistance pour freiner le courant !` },
           { img: "hase-etonnee", bruit: "PSCHITT !", titre: "Adieu, petite LED",
             texte: `Euh… renard ? Ta LED vient de rendre l'âme. ${I} dedans, c'est beaucoup trop. Une LED, ça se protège toujours avec une résistance : on la calcule avec la loi d'Ohm (module 3).` },
@@ -313,13 +313,13 @@
           texte: `${I} dans une petite diode faite pour 0,3 A au maximum : elle a chauffé et s'est coupée. Un sens unique, oui, mais pas une autoroute !` };
       case "resistance":
         return hasard([
-          { img: "renard-oups", bruit: "FSHHH…", titre: "Ça sent le grillé !",
+          { img: "renard-suie", bruit: "FSHHH…", titre: "Ça sent le grillé !",
             texte: `Ça fume ! Ma résistance devait chauffer de ${P}, mais elle est faite pour ${unite(p.pmax, "W")} seulement. Elle a cuit comme un grille-pain. Une résistance plus grande (plus d'ohms) ou plus costaud (plus de watts) aurait tenu.` },
-          { img: "hase-oups", bruit: "FSHHH…", titre: "Résistance carbonisée",
+          { img: "hase-fumee", bruit: "FSHHH…", titre: "Résistance carbonisée",
             texte: `Kof kof… Ta résistance a dû transformer ${P} en chaleur, et elle supporte ${unite(p.pmax, "W")}. La puissance, c'est la tension fois le courant : P = U × I = ${V} × ${I}.` },
         ]);
       case "pot":
-        return { img: "hase-oups", bruit: "FSHHH…", titre: "Le potentiomètre a fumé",
+        return { img: "hase-fumee", bruit: "FSHHH…", titre: "Le potentiomètre a fumé",
           texte: `Le curseur était presque au bout : la piste ne freinait plus assez et elle a chauffé de ${P} (un petit potentiomètre supporte environ 0,25 W). Une résistance fixe en série l'aurait protégé.` };
       case "ampoule":
         return hasard([
@@ -330,13 +330,13 @@
         ]);
       case "condo":
         if (e.raison === "envers") {
-          return { img: "renard-etonne", bruit: "POP !", titre: "Condensateur à l'envers !",
+          return { img: "duo-pop", bruit: "POP !", titre: "Condensateur à l'envers !",
             texte: `POP ! Ce condensateur chimique était branché à l'envers. Ceux-là ont un sens : le + (la patte longue) vers le + de la pile. Les vrais peuvent gonfler ou éclater : c'est pour ça qu'on met des lunettes !` };
         }
         return { img: "hase-etonnee", bruit: "POP !", titre: "Trop de tension pour lui",
           texte: `POP ! Ce condensateur est écrit ${unite(p.vmax, "V")} et il a reçu ${V}. Au-delà de sa tension maximale, l'isolant à l'intérieur cède. On prend toujours un condensateur prévu pour plus que la pile.` };
       case "pile":
-        return { img: "renard-oups", bruit: "AÏE !", titre: "Court-circuit !",
+        return { img: "renard-doigts", bruit: "AÏE !", titre: "Court-circuit !",
           texte: `Aïe aïe, ça brûle les doigts ! Rien ne freinait le courant entre le + et le − de la pile : c'est un court-circuit. ${I} sont sortis d'un coup, la pile a chauffé et la voilà à plat. Il faut toujours quelque chose qui freine dans la boucle.` };
       default:
         return { img: "renard-perplexe", bruit: "OUPS", titre: "Oups", texte: "Quelque chose a grillé." };
@@ -976,7 +976,9 @@
       const { gag } = gagCourant;
       const img = gagBoite.querySelector("img");
       img.src = MASCOTTES + gag.img + ".webp";
-      img.alt = gag.img.startsWith("renard") ? "Le renard" : "La hase";
+      img.alt = gag.img.startsWith("renard") ? "Le renard" : gag.img.startsWith("duo") ? "Le renard et la hase" : "La hase";
+      gagBoite.classList.toggle("bas-gag-scene", gag.img.startsWith("duo"));
+      gagBoite.querySelector('[data-gag="reparer"]').hidden = !gagCourant.e;
       gagBoite.querySelector(".bas-gag-titre").textContent = gag.titre;
       gagBoite.querySelector(".bas-gag-texte").textContent = gag.texte;
       gagBoite.hidden = false;
@@ -1591,10 +1593,20 @@
           } else dire("Rien à annuler.");
           break;
         case "reparer-tout":
-          elements.forEach(reparer);
-          apresModif(false);
-          afficherPanneau();
-          dire("Tout est réparé. Le renard a ressorti son tournevis !");
+          {
+            const casses = elements.filter((e) => e.grille).length;
+            elements.forEach(reparer);
+            apresModif(false);
+            afficherPanneau();
+            dire("Tout est réparé. La hase a ressorti son tournevis !");
+            if (casses) {
+              filesGags.length = 0;
+              filesGags.push({ e: null, gag: { img: "hase-tournevis", titre: "Tout est réparé !",
+                texte: casses > 1 ? `Et hop, ${casses} composants comme neufs ! Dans le simulateur, un tour de tournevis suffit. En vrai, un composant grillé part à la poubelle : on vérifie avant de brancher.`
+                                  : "Et hop, comme neuf ! Dans le simulateur, un tour de tournevis suffit. En vrai, un composant grillé part à la poubelle : on vérifie avant de brancher." } });
+              gagSuivant();
+            }
+          }
           break;
         case "effacer":
           if (!elements.length) break;

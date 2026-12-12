@@ -79,6 +79,8 @@
 </div>
 
 <div class="reaction" data-quand="niv-stop" markdown>
+![La Pico du renard fume, la hase est catastrophée](../assets/mascottes/gag-pico.webp){ .gag-image loading=lazy }
+
 
 <div class="bulle renard" markdown>
 ![Le renard embêté](../assets/mascottes/renard-oups.webp)
