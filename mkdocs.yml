@@ -8,6 +8,7 @@ copyright: Contenu sous licence CC BY-SA 4.0
 
 theme:
   name: material
+  custom_dir: overrides
   language: fr
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -37,6 +38,9 @@ theme:
     - navigation.top
     - content.action.edit
     - search.highlight
+
+hooks:
+  - hooks/pwa.py
 
 plugins:
   - search:

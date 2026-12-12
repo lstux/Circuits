@@ -93,6 +93,39 @@ pour l'instant des copies des poses existantes : il suffit de remplacer le fichi
 | `renard-oups.webp`, `hase-oups.webp` | raté, embêté·e | `*-console` |
 | `renard-eureka.webp`, `hase-eureka.webp` | eurêka | `*-bravo` |
 
+## L'appli installable (PWA)
+
+Le site s'installe comme une appli (Android, iPhone, ordinateur) et marche hors ligne
+une fois visité en ligne, comme Slovingo :
+
+- `docs/manifest.webmanifest` : nom, couleurs, icônes. Les icônes (le renard et la hase
+  sur fond ambre) sont dans `docs/assets/icones/`, générées par
+  `python3 outils/gen_icones.py` à partir des poses `*-content.webp` (à relancer si les
+  mascottes changent, il faut Pillow).
+- `overrides/main.html` ajoute le manifeste et enregistre le service worker sur chaque page.
+- `hooks/pwa.py` écrit `site/sw.js` à la fin de chaque build, à partir de
+  `hooks/sw.template.js`. Sa version est une empreinte de **tout** le site : la moindre
+  modification publie un nouveau service worker, qui remet tout en cache et efface
+  l'ancien. Les pages, scripts et styles sont pris sur le réseau d'abord (le cache ne sert
+  que hors ligne), donc personne ne reste coincé sur une vieille version.
+
+## Publier sur ton propre serveur
+
+`outils/publier.py` est repris du `publish.py` de Slovingo (même `deploy.json`, mêmes
+options) : il construit le site puis le copie avec rsync.
+
+```bash
+cp deploy.example.json deploy.json   # à remplir : host, user, remote_root, url_path
+python3 outils/publier.py             # essai à blanc : montre ce qui serait envoyé
+python3 outils/publier.py --execute   # pour de vrai (ajouter --pull, --delete au besoin)
+```
+
+La destination est `remote_root` + `url_path` (par exemple
+`/var/www/monsite/htdocs` + `/circuits/`). Le site n'a que des liens relatifs : n'importe
+quel chemin convient. Avec `"host": "localhost"` ou `"lan"`, le script sert le site depuis
+le disque au lieu de l'envoyer (pratique pour tester sur un téléphone du même Wi-Fi). Le
+mode hors ligne demande du **https** (ou `localhost`). `deploy.json` n'est pas versionné.
+
 ## Publication
 
 Le workflow `.github/workflows/deploy.yml` construit le site à chaque PR et le publie

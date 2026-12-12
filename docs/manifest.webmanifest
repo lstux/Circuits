@@ -1,0 +1,19 @@
+{
+  "name": "Circuits · apprendre l'électronique",
+  "short_name": "Circuits",
+  "description": "Apprendre l'électronique pas à pas avec le renard et la hase, de la pile à la LED qui clignote sur Arduino ou Raspberry Pi Pico.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffc107",
+  "theme_color": "#ffc107",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": ["education", "kids"],
+  "icons": [
+    {"src": "assets/icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icones/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
