@@ -78,7 +78,7 @@ envoyant un tout petit courant dans la **base** d'un transistor.
 <div class="bulle renard" markdown>
 ![Le renard embêté](../assets/mascottes/renard-oups.webp)
 
-**Le renard** : j'ai voulu essayer avec un fil direct… le simulateur a coupé ! Sans résistance, la base laisserait passer trop de courant et le transistor grillerait.
+**Le renard** : j'ai voulu essayer avec un fil direct… *Pschhh !* Dans l'histoire, mon transistor est devenu tout chaud et ne répond plus. Sans résistance, la base laisse passer bien trop de courant. Le simulateur a coupé ; moi, je vais chercher un autre BC547…
 </div>
 
 </div>

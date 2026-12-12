@@ -4,7 +4,7 @@ Toutes les fiches du site suivent le même gabarit, pour qu'on s'y retrouve vite
 
 ## Les fiches en parcours
 
-Les fiches du module 1 se font **étape par étape**, avec le renard et la hase. Eux aussi
+Toutes les fiches se font **étape par étape**, avec le renard et la hase. Eux aussi
 débutent : ils font des paris, se trompent, comprennent et réussissent, en même temps
 que toi.
 

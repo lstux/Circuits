@@ -38,7 +38,7 @@ mkdocs build --strict # vérification avant de pousser
   </div>
   ```
 
-### Les fiches en parcours (module 1 pour l'instant)
+### Les fiches en parcours
 
 Une fiche peut devenir un parcours étape par étape (`docs/assets/js/parcours.js`). Le
 mode d'emploi complet est en tête de ce fichier ; en résumé :
@@ -83,15 +83,11 @@ mode d'emploi complet est en tête de ce fichier ; en résumé :
 
 ### Les poses des mascottes
 
-Dans `docs/assets/mascottes/`. Les poses `*-etonne(e)`, `*-oups` et `*-eureka` sont
-pour l'instant des copies des poses existantes : il suffit de remplacer le fichier
-(même nom, WebP) pour que la nouvelle image apparaisse partout.
-
-| Fichier | Pose | Copie provisoire de |
-|---|---|---|
-| `renard-etonne.webp`, `hase-etonnee.webp` | étonné·e | `*-reflechit` |
-| `renard-oups.webp`, `hase-oups.webp` | raté, embêté·e | `*-console` |
-| `renard-eureka.webp`, `hase-eureka.webp` | eurêka | `*-bravo` |
+Dans `docs/assets/mascottes/`, au format WebP. Bustes : `renard-…` et `hase-…`
+(content, reflechit, perplexe, etonne(e), oups, eureka, fier(e), bravo, salut, console),
+poses de labo (hase : lunettes, materiel, loupe, multimetre, led, carnet ; renard :
+plaque, carte, ordi, multimetre, chrono, pile) et scènes `duo-…`. Pour changer une
+image, il suffit de remplacer le fichier sous le même nom.
 
 ## L'appli installable (PWA)
 

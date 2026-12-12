@@ -8,7 +8,26 @@
 qui se passe vraiment quand une Arduino ou une Pico fait clignoter une LED. Ce n'est
 plus de la magie : c'est de l'électronique, et tu la comprends.
 
-## Le fil rouge : Blink, module par module
+<div class="parcours" data-fiche="6.bilan" data-module="6" data-badge="Programmeurs de Blink" markdown>
+
+<div class="etape" data-titre="Ce qu'on a découvert ensemble" markdown>
+
+<div class="bulle hase" markdown>
+![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
+
+**La hase** : on a fait tout le chemin, de la pile à la carte programmée. Je relis tout le parcours ?
+</div>
+
+- **0** et **1**, c'est **0 V** et **5 V** (Arduino Uno) ou **3,3 V** (Pico).
+- Une broche **GPIO** en sortie est un **interrupteur piloté** par le programme :
+  deux transistors la relient au + (HIGH) ou au − (LOW).
+- Une broche ne fournit que **quelques milliampères** : la LED a **toujours** sa
+  résistance (220 Ω sur Arduino Uno R3, 330 Ω sur Pico). Pour plus de courant, un
+  transistor.
+- Le programme **Blink** : une broche en sortie, puis, sans fin, HIGH, attendre,
+  LOW, attendre.
+
+### Le fil rouge : Blink, module par module
 
 Voici le circuit Blink, et ce que chaque module t'a appris à son sujet :
 
@@ -21,39 +40,65 @@ Voici le circuit Blink, et ce que chaque module t'a appris à son sujet :
 | Derrière la broche, des **transistors** servent d'**interrupteurs commandés** | [Module 5](../module-5/index.md) | Le multivibrateur, un Blink sans programme |
 | **HIGH** et **LOW**, c'est 5 V (ou 3,3 V) et 0 V ; le programme décide quand basculer | [Module 6](index.md) | `digitalWrite`, `led.value()` |
 
-## Ce qu'il faut retenir du module 6
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
 
-- **0** et **1**, c'est **0 V** et **5 V** (Arduino Uno) ou **3,3 V** (Pico).
-- Une broche **GPIO** en sortie est un **interrupteur piloté** par le programme :
-  deux transistors la relient au + (HIGH) ou au − (LOW).
-- Une broche ne fournit que **quelques milliampères** : la LED a **toujours** sa
-  résistance (220 Ω sur Arduino Uno R3, 330 Ω sur Pico). Pour plus de courant, un
-  transistor.
-- Le programme **Blink** : une broche en sortie, puis, sans fin, HIGH, attendre,
-  LOW, attendre.
+**Le renard** : six modules, des dizaines de paris, et j'en ai perdu au moins la moitié. Mais chaque pari perdu m'a appris quelque chose !
+</div>
 
-## Le quiz
+</div>
 
-1. Quelle est la tension d'un 1 sur une Pico ?
-2. Que fait `pinMode(13, OUTPUT);` dans le circuit ?
-3. Pourquoi faut-il une résistance avec la LED sur une broche ?
-4. Calcule la résistance pour une LED rouge sur une Pico à 4 mA (seuil 1,8 V).
-5. Quelle est la différence entre `delay(500)` et `time.sleep(0.5)` ?
-6. Quel montage du module 5 fait la même chose que Blink, sans programme ?
+<div class="etape" data-titre="Le quiz, première manche" markdown>
 
-??? question "Réponses"
-    1. **3,3 V**.
-    2. Elle transforme la broche 13 en **sortie** : ses transistors vont pouvoir la
-       relier au + ou au −.
-    3. Pour limiter le courant : sans elle, la LED **et** la broche risqueraient de
-       griller.
-    4. \((3{,}3 - 1{,}8) / 0{,}004 = 375\ \Omega\) : on prend **390 Ω** (ou 330 Ω, qui
-       donne 4,5 mA, encore très raisonnable).
-    5. Aucune dans le résultat : les deux attendent une demi-seconde. `delay` compte
-       en millisecondes (Arduino), `time.sleep` en secondes (Python).
-    6. Le **multivibrateur** à deux transistors.
+<div class="quiz" markdown>
+**1. Quelle est la tension d'un 1 sur une Pico ?**
 
-## Mini-projet : le feu tricolore
+- [x] 3,3 V :: Presque la tension d'alimentation de la Pico.
+- [ ] 5 V :: Ça, c'est l'Arduino Uno. La Pico, c'est 3,3 V (et 5 V l'abîmerait).
+</div>
+
+<div class="quiz" markdown>
+**2. Que fait pinMode(13, OUTPUT); dans le circuit ?**
+
+- [x] Elle transforme la broche 13 en sortie :: Ses transistors vont pouvoir la relier au + ou au −.
+- [ ] Elle allume la LED :: Elle prépare seulement la broche. C'est digitalWrite qui allume.
+</div>
+
+<div class="quiz" markdown>
+**3. Pourquoi faut-il une résistance avec la LED sur une broche ?**
+
+- [x] Pour limiter le courant :: Sans elle, la LED et la broche risqueraient de griller.
+- [ ] Pour que la LED brille plus fort :: Elle freine : son rôle est de protéger la LED et la broche.
+</div>
+
+</div>
+
+<div class="etape" data-titre="Le quiz, deuxième manche" markdown>
+
+<div class="quiz" markdown>
+**4. Quelle résistance pour une LED rouge sur une Pico à 4 mA (seuil 1,8 V) ?**
+
+- [x] 390 Ω :: (3,3 − 1,8) ÷ 0,004 = 375 Ω : on prend 390 Ω (330 Ω irait aussi, 4,5 mA).
+- [ ] 820 Ω :: On a oublié la part de la LED : (3,3 − 1,8) ÷ 0,004 = 375 Ω, donc 390 Ω.
+</div>
+
+<div class="quiz" markdown>
+**5. Quelle est la différence entre delay(500) et time.sleep(0.5) ?**
+
+- [x] Aucune dans le résultat :: Les deux attendent une demi-seconde : delay compte en millisecondes, time.sleep en secondes.
+- [ ] time.sleep est mille fois plus long :: 0,5 seconde = 500 millisecondes : c'est la même attente.
+</div>
+
+<div class="quiz" markdown>
+**6. Quel montage du module 5 fait la même chose que Blink, sans programme ?**
+
+- [x] Le multivibrateur :: Deux transistors et deux condensateurs : un Blink sans cerveau.
+- [ ] La veilleuse :: La veilleuse s'allume avec le noir. Le clignotant sans programme, c'est le multivibrateur.
+</div>
+
+</div>
+
+<div class="etape" data-titre="Mini-projet : le feu tricolore" markdown>
 
 !!! decouvre "Le défi"
     Fabrique un feu tricolore : vert 4 secondes, orange 1 seconde, rouge 4 secondes,
@@ -108,7 +153,28 @@ toutes à GND.
     - Fais un **chenillard** avec 5 LED qui s'allument l'une après l'autre.
     - Refais le multivibrateur du module 5 en programme : deux LED en alternance.
 
-## Et maintenant ?
+<div class="bulle renard" markdown>
+![Le renard devant l'ordinateur](../assets/mascottes/renard-ordi.webp)
+
+**Le renard** : mon feu passe au vert, à l'orange, au rouge… et j'ai mis l'orange trop court, les voitures n'auraient pas le temps de freiner !
+</div>
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : il suffit de changer un nombre dans le programme. C'est ça qui est génial : on corrige sans rien débrancher.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Module 6 réussi !" markdown>
+
+<div class="badge-gagne" markdown>
+![Le renard et la hase](../assets/mascottes/duo-blink.webp)
+Badge « Programmeurs de Blink »
+</div>
+
+<span class="quiz-score" hidden></span>
 
 Le parcours est terminé, mais l'aventure ne fait que commencer ! Avec ce que tu sais,
 tu peux lire des capteurs (lumière, température, distance), commander des moteurs
@@ -116,9 +182,20 @@ avec un transistor, régler la luminosité d'une LED avec le PWM… Chaque nouve
 utilisera les mêmes briques : tension, courant, résistance, LED, condensateur,
 transistor.
 
-<div class="bulle renard" markdown>
-![Le renard, tout content](../assets/mascottes/renard-content.webp)
+<div class="bulle hase" markdown>
+![La hase fière](../assets/mascottes/hase-fiere.webp)
 
-**Le renard** : et n'oublie pas la règle d'or : on ne grille rien exprès ! Un calcul
-ou une simulation avant de brancher, et tes composants vivront longtemps.
+**La hase** : de la pile et l'ampoule jusqu'au Blink : on a tout compris, ensemble.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard ravi](../assets/mascottes/renard-eureka.webp)
+
+**Le renard** : et la règle d'or reste vraie : en vrai, on ne grille rien exprès ! Un calcul ou une simulation avant de brancher. Les catastrophes, on les laisse à l'histoire.
+</div>
+
+[Retour à l'accueil →](../index.md){ .md-button .md-button--primary }
+
+</div>
+
 </div>

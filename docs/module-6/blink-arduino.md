@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** faire clignoter une LED avec une Arduino, et relier
 **chaque ligne du programme** à ce qui se passe dans le circuit.
 
+<div class="parcours" data-fiche="6.4" data-module="6" markdown>
+
+<div class="etape" data-titre="Le premier programme" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard devant l'ordinateur](../assets/mascottes/renard-ordi.webp)
+
+**Le renard** : ça y est, on écrit notre premier programme ! Faire clignoter une LED : c'est le « bonjour » de tous les électroniciens du monde.
+</div>
+
+<div class="bulle hase" markdown>
+![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
+
+**La hase** : un programme, c'est une liste d'ordres que la carte suit dans l'ordre, très vite. Je me demande combien de lignes il faut.
+</div>
+
+<div class="quiz hypothese" markdown>
+**Combien de lignes faut-il pour faire clignoter une LED ?**
+
+- [ ] Une seule :: On regarde !
+- [ ] Une petite dizaine :: On regarde !
+- [ ] Des centaines :: On regarde !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Une **Arduino Uno** (ou compatible) et son câble USB
     - [ ] Un ordinateur avec **Arduino IDE** (gratuit, sur arduino.cc)
@@ -19,11 +47,9 @@
     - On câble **carte débranchée**, on vérifie, puis on branche l'USB.
     - La LED a sa résistance : 220 Ω, c'est environ 14 mA, sous les 20 mA conseillés.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    Un programme, c'est une liste d'ordres que la carte suit **dans l'ordre**, très
-    vite et sans jamais se lasser.
+<div class="etape" data-titre="Le circuit et le programme" markdown>
 
 **Le circuit** (carte débranchée)
 
@@ -56,13 +82,38 @@
 7. Clique sur la flèche **Téléverser** (→). Après quelques secondes… ta LED clignote !
    La petite LED « L » de la carte clignote aussi : elle est reliée à la broche 13.
 
+</div>
+
+<div class="etape" data-titre="À toi d'être la carte" data-defi="blink-pas-a-pas" markdown>
+
+<div class="defi" markdown>
+**Défi** : avance **ligne par ligne** avec « ⏭ Ligne suivante », jusqu'à ce que la LED s'allume.
+</div>
+
 <div class="sim" data-sim="blink" data-carte="arduino"></div>
 
-## Je comprends
+<div class="reussite" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Chaque ligne du programme correspond à quelque chose que tu as appris dans un
-    module.
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : `digitalWrite(13, HIGH)` : la broche passe à 5 V, le courant traverse la résistance et la LED. Tout ce qu'on a appris tient dans cette ligne !
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
+
+**Le renard** : et `loop` recommence pour toujours. La carte ne se lasse jamais, elle !
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Chaque ligne, un module" data-niveau="2" markdown>
+
+Chaque ligne du programme correspond à quelque chose que tu as appris dans un
+module.
 
 | Ligne | Ce qu'elle fait | Ce qui se passe dans le circuit | Module |
 |---|---|---|---|
@@ -86,10 +137,9 @@ Et pour un clignotement de phare, essaie 100 ms allumée et 900 ms éteinte. À 
 jouer !
 </div>
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    Ce que fait vraiment `digitalWrite`, et pourquoi `delay` n'est pas idéal.
+<div class="etape" data-titre="Compiler, téléverser, millis()" data-niveau="3" markdown>
 
 **Sous le capot.** `digitalWrite(13, HIGH)` finit par écrire un **1** dans un bit
 d'un registre de la puce ATmega328P : le bit 5 du registre `PORTB` (la broche 13 de
@@ -129,20 +179,43 @@ C'est l'exemple *02.Digital → BlinkWithoutDelay* d'Arduino IDE.
 intercale-le entre la patte courte de la LED et GND (programme avec `delay(5000)`
 pour avoir le temps de lire). Tu dois trouver environ 13 à 14 mA.
 
-## Défi
+</div>
 
-1. Que se passe-t-il si on écrit `pinMode(13, OUTPUT);` dans `loop` au lieu de `setup` ?
-2. Comment faire clignoter la LED deux fois plus vite ?
-3. Tu branches la LED sur la broche 8. Que changes-tu dans le programme ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. Ça marche quand même, mais c'est inutile : on redit la même chose à chaque tour.
-       `setup` est fait pour les réglages qu'on fait **une fois**.
-    2. On met `delay(250)` aux deux endroits.
-    3. On remplace **13** par **8** aux trois endroits. Encore mieux : on écrit
-       `const int LED = 8;` en haut, et on utilise `LED` partout. Il n'y a plus qu'un
-       seul nombre à changer.
+<div class="quiz" markdown>
+**Comment faire clignoter la LED deux fois plus vite ?**
 
----
+- [x] delay(250) aux deux endroits :: Deux fois moins d'attente, deux fois plus vite.
+- [ ] delay(1000) aux deux endroits :: C'est l'inverse : la LED clignoterait deux fois plus lentement.
+</div>
 
-**Fiche suivante** : [6.5 · Blink sur Raspberry Pi Pico](blink-pico.md)
+<div class="quiz" markdown>
+**Tu branches la LED sur la broche 8. Que changes-tu ?**
+
+- [x] Je remplace 13 par 8 partout :: Encore mieux : `const int LED = 8;` en haut, et `LED` partout. Un seul nombre à changer.
+- [ ] Rien, la carte trouve toute seule :: La carte fait exactement ce qu'on lui dit : il faut remplacer 13 par 8.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase prépare le matériel](../assets/mascottes/hase-materiel.webp)
+
+**La hase** : la même chose avec la Pico, en Python ? Il paraît que ça ressemble presque à de l'anglais.
+</div>
+
+[Suite : 6.5 · Blink sur Raspberry Pi Pico →](blink-pico.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

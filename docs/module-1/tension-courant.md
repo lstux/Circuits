@@ -71,7 +71,7 @@ plate**. Regarde l'ampoule à droite (la pompe à gauche, on en parle juste apr�
 <div class="bulle renard" markdown>
 ![Le renard, embêté](../assets/mascottes/renard-oups.webp)
 
-**Le renard** : oups. J'ai voulu essayer la pile de 9 V pour voir si ça brillait encore plus… et le simulateur a tout coupé. En vrai, le filament aurait fondu. Bon, on garde les piles qui vont avec l'ampoule !
+**Le renard** : *Pfff… tic !* J'ai voulu essayer la pile de 9 V pour voir si ça brillait encore plus. Dans l'histoire, mon ampoule a fait un grand flash, puis plus rien : filament fondu, ampoule fichue. Le simulateur, lui, a coupé à temps. Toi, en vrai, tu gardes les piles qui vont avec l'ampoule !
 </div>
 </div>
 

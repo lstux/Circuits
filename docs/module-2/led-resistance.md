@@ -96,7 +96,7 @@ simulateur : il te montre ce qui arriverait, mais il coupe avant que la LED ne g
 <div class="bulle renard" markdown>
 ![Le renard embêté](../assets/mascottes/renard-oups.webp)
 
-**Le renard** : plus de 200 mA ! Le simulateur a coupé. En vrai, la LED aurait grillé en un éclair. Bon, la hase avait raison.
+**Le renard** : *Pop !* Plus de 200 mA… Dans l'histoire, ma LED a fait un petit flash, un filet de fumée, et elle sent le caramel brûlé. Le simulateur a coupé, mais la mienne est fichue. Bon, la hase avait raison : garde du corps obligatoire !
 </div>
 
 </div>

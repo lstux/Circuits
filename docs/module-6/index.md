@@ -8,6 +8,8 @@ clignoter une LED avec une **Arduino** ou une **Raspberry Pi Pico**, et comprend
 ![Le renard et la hase devant la LED qui clignote, branchée à une carte et à un ordinateur](../assets/mascottes/duo-blink.webp)
 </div>
 
+<div class="progression-module" data-module="6" data-fiches="6.1 6.2 6.3 6.4 6.5 6.bilan" data-badge="Badge « Programmeurs de Blink »" data-image="../assets/mascottes/duo-blink.webp"></div>
+
 !!! abstract "À la fin de ce module, tu sauras…"
     - ce que sont les **niveaux logiques** 0 et 1, en volts ;
     - pourquoi une broche **GPIO** est un **interrupteur piloté** par le programme ;

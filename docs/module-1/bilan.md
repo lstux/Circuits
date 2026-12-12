@@ -45,7 +45,7 @@ vérifier que vous avez tout retenu, puis fabriquer une vraie lampe de poche.
 **2. Quelle est l'unité de la tension ?**
 
 - [ ] L'ampère (A) :: L'ampère, c'est pour le courant.
-- [x] Le volt (V) :: Oui. Et l'ampère (A), c'est pour le courant.
+- [x] Le volt (V) :: Le volt mesure la tension, et l'ampère (A) le courant.
 - [ ] Le watt (W) :: Le watt, c'est la puissance.
 </div>
 

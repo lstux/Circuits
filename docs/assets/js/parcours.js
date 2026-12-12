@@ -134,6 +134,17 @@
     "veil-seuil": (d) => d.sim === "veilleuse" && /au seuil/.test(d.message),
     "mv-asym": (d) => d.sim === "multivibrateur" && d.c1 !== d.c2,
     "mv-2x": (d) => d.sim === "multivibrateur" && d.c1 === d.c2 && d.r * d.c1 <= 0.5 * 47000 * 22e-6 * 1.01,
+
+    /* Module 6 */
+    "niv-pico-1": (d) => d.sim === "niveaux" && d.carte === "pico" && /lit un 1/.test(d.message),
+    "niv-floue": (d) => d.sim === "niveaux" && /zone floue/.test(d.message),
+    "niv-stop": (d) => d.sim === "niveaux" && /Stop/.test(d.message),
+    "gpio-high": (d) => d.sim === "gpio" && d.montage === "gnd" && d.high,
+    "gpio-vcc-low": (d) => d.sim === "gpio" && d.montage === "vcc" && !d.high,
+    "lim-stop": (d) => d.sim === "limite-broche" && /Stop/.test(d.message),
+    "lim-pico-parfait": (d) => d.sim === "limite-broche" && d.carte === "pico" && /parfait/.test(d.message),
+    "blink-pas-a-pas": (d) => d.sim === "blink" && !d.joue && d.high,
+    "blink-250": (d) => d.sim === "blink" && d.ms === 250 && d.joue,
   };
 
   const NIVEAUX = [

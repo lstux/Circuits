@@ -113,7 +113,7 @@
 <div class="bulle renard" markdown>
 ![Le renard, embêté](../assets/mascottes/renard-oups.webp)
 
-**Le renard** : j'ai mis la molette sur **A**, et le simulateur a affiché STOP ! C'était exactement la position interdite de l'encadré rouge. Heureusement que ce n'était pas le vrai multimètre.
+**Le renard** : j'ai mis la molette sur **A** avec les pointes sur la pile… *Clac !* Dans l'histoire, le fusible de mon multimètre a grillé, et la hase a dû aller en racheter un avec son argent de poche. Le simulateur, lui, affiche STOP. C'était exactement la position interdite de l'encadré rouge !
 </div>
 </div>
 
