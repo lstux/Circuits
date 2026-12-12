@@ -107,9 +107,9 @@ grande, plus la pile **pousse fort** l'électricité dans le circuit.
 <div class="quiz" markdown>
 **Quelle pile pousse le plus fort ?**
 
-- [ ] La pile AA, 1,5 V :: C'est la plus petite tension : elle pousse le moins fort. Réessaie !
+- [ ] La pile AA, 1,5 V :: C'est la plus petite tension : elle pousse le moins fort.
 - [x] La pile plate, 4,5 V :: Oui : 4,5 V, c'est trois fois plus que 1,5 V. Elle pousse trois fois plus fort.
-- [ ] Elles poussent toutes pareil :: Le simulateur a montré le contraire : l'ampoule ne brillait pas pareil. Réessaie !
+- [ ] Elles poussent toutes pareil :: Le simulateur a montré le contraire : l'ampoule ne brillait pas pareil.
 </div>
 
 </div>
@@ -243,17 +243,17 @@ et la puissance s'effondre : elle ne brille presque plus.
 <div class="quiz" markdown>
 **Range de la plus faible à la plus forte : pile carrée, pile AA, port USB, pile plate.**
 
-- [ ] Pile AA, port USB, pile plate, pile carrée :: Presque ! Le port USB fait 5 V, et la pile plate 4,5 V. Réessaie.
+- [ ] Pile AA, port USB, pile plate, pile carrée :: Presque ! Le port USB fait 5 V, et la pile plate 4,5 V.
 - [x] Pile AA, pile plate, port USB, pile carrée :: Bravo : 1,5 V, 4,5 V, 5 V, 9 V.
-- [ ] Pile carrée, pile plate, port USB, pile AA :: C'est l'ordre inverse : de la plus forte à la plus faible ! Réessaie.
+- [ ] Pile carrée, pile plate, port USB, pile AA :: C'est l'ordre inverse : de la plus forte à la plus faible !
 </div>
 
 <div class="quiz" markdown>
 **Une pile posée dans un tiroir a-t-elle une tension ?**
 
 - [x] Oui, mais aucun courant ne circule :: Exactement : environ 1,5 V pour une AA, mais le circuit n'est pas fermé, donc pas de courant.
-- [ ] Non, elle n'a rien :: Pourtant, si tu la mesurais, tu trouverais environ 1,5 V. Réessaie !
-- [ ] Oui, et un petit courant circule :: Il faudrait un circuit fermé pour ça. Réessaie !
+- [ ] Non, elle n'a rien :: Pourtant, si tu la mesurais, tu trouverais environ 1,5 V.
+- [ ] Oui, et un petit courant circule :: Il faudrait un circuit fermé pour ça.
 </div>
 
 </div>

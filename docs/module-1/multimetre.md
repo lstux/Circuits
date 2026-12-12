@@ -28,7 +28,7 @@
 <div class="quiz" markdown>
 **Tourner la molette au hasard, c'est une bonne idée ?**
 
-- [ ] Oui, on ne risque rien :: Pas tout à fait : certaines positions sont dangereuses pour l'appareil quand les pointes touchent une pile. Réessaie !
+- [ ] Oui, on ne risque rien :: Pas tout à fait : certaines positions sont dangereuses pour l'appareil quand les pointes touchent une pile.
 - [x] Non, on lit d'abord ce que veut dire chaque position :: Bien vu. Le renard range sa patte, et vous lisez la suite ensemble.
 </div>
 
@@ -299,9 +299,9 @@ puissance : \(P = U \times I\). Par exemple \(4{,}2\ \text{V} \times 0{,}25\ \te
 <div class="quiz" markdown>
 **Que s'est-il passé ?**
 
-- [ ] La pile est cassée :: Non : une pile cassée afficherait presque 0. Réessaie !
+- [ ] La pile est cassée :: Non : une pile cassée afficherait presque 0.
 - [x] Les pointes sont inversées, la pile est bonne :: Oui : rouge sur le −. La pile fait 1,48 V, un peu fatiguée mais utilisable.
-- [ ] Le multimètre est en panne :: Il marche très bien : il signale juste quelque chose. Réessaie !
+- [ ] Le multimètre est en panne :: Il marche très bien : il signale juste quelque chose.
 </div>
 
 **Et une enquête pour les détectives** : ta lampe de poche ne marche plus, mais les piles

@@ -188,7 +188,7 @@ on revient toujours au point de départ).
 <div class="quiz" markdown>
 **Aide le renard : « allumer la lumière », c'est…**
 
-- [ ] Ouvrir le circuit :: Ce serait logique avec un robinet… mais un circuit ouvert, c'est une boucle coupée : le courant ne passe pas. Réessaie !
+- [ ] Ouvrir le circuit :: Ce serait logique avec un robinet… mais un circuit ouvert, c'est une boucle coupée : le courant ne passe pas.
 - [x] Fermer le circuit :: Exactement. Un interrupteur est un **pont** : allumer, c'est baisser le pont et fermer la boucle. Les mots sont un peu trompeurs, mais c'est comme ça !
 </div>
 
@@ -270,7 +270,7 @@ module 2 comment calculer ce courant, sans jamais avoir à le faire en vrai.
 <div class="quiz" markdown>
 **Qui a raison ?** (Indice : l'ampoule a deux contacts, le culot sur le côté et le petit plot dessous.)
 
-- [ ] Le renard, c'est impossible :: Pas si vite ! Que se passe-t-il si on pose l'ampoule directement **sur** une borne de la pile ?
+- [ ] Le renard, c'est impossible :: Pas si vite : l'ampoule peut toucher la pile directement.
 - [x] La hase, c'est possible :: Oui ! On pose le plot de l'ampoule directement sur une borne de la pile, et le fil relie le culot à l'autre borne. Le « fil manquant », c'est le contact direct. Ce qui compte, c'est la **boucle**, pas le nombre de fils.
 </div>
 

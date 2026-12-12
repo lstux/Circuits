@@ -30,11 +30,13 @@
  *   <div class="quiz" markdown>
  *   **La question ?**
  *
- *   - [ ] Mauvaise réponse :: ce qu'on répond si on la choisit
- *   - [x] Bonne réponse :: ce qu'on répond si on la choisit
+ *   - [ ] Mauvaise réponse :: pourquoi ce n'est pas ça
+ *   - [x] Bonne réponse :: pourquoi c'est ça
  *   </div>
  *
- * Avec class="quiz hypothese", toutes les réponses sont acceptées : c'est une
+ * On ne répond qu'une fois : bonne ou mauvaise réponse, l'explication s'affiche
+ * (avec la bonne réponse si on s'est trompé) et on peut continuer.
+ * Avec class="quiz hypothese", il n'y a pas de bonne réponse : c'est une
  * prédiction, on vérifie ensuite par l'expérience.
  *
  * Sans JavaScript, la fiche reste lisible d'un bout à l'autre.
@@ -132,14 +134,24 @@
 
   /* ---------- Les questions à choix ---------- */
 
-  function preparerQuiz(q, quandReussi) {
+  /*
+   * Une seule réponse par question : bonne ou mauvaise, on explique pourquoi
+   * et on enchaîne. On montre aussi la bonne réponse et son explication.
+   */
+  /* « Oui : c'est ça » → « C'est ça » (on écrit déjà « Bonne réponse ! ») */
+  function sansOui(t) {
+    const r = t.replace(/^(oui|exactement|bravo|bien vu|bien joué)\s*(!|:|\.|,)?\s*/i, "");
+    return r.charAt(0).toUpperCase() + r.slice(1);
+  }
+
+  function preparerQuiz(q, quandRepondu) {
     const ul = q.querySelector("ul");
     if (!ul) return;
     const hypothese = q.classList.contains("hypothese");
     const liste = el("div", "quiz-choix");
     const retour = el("div", "quiz-retour");
     retour.setAttribute("aria-live", "polite");
-    let fini = false;
+    const options = [];
 
     Array.from(ul.children).forEach((li) => {
       const case_ = li.querySelector("input[type=checkbox]");
@@ -149,31 +161,33 @@
       const [texte, explication] = li.innerHTML.split("::");
       const b = el("button", "quiz-option", texte.trim());
       b.type = "button";
-      b.addEventListener("click", () => {
-        if (fini && !hypothese) return;
-        liste.querySelectorAll(".quiz-option").forEach((o) => o.classList.remove("choisi", "faux"));
-        retour.innerHTML = explication ? explication.trim() : "";
-        retour.className = "quiz-retour visible";
-        if (hypothese) {
-          b.classList.add("choisi");
-          retour.classList.add("hypothese");
-          fini = true;
-          quandReussi();
-        } else if (bonne) {
-          b.classList.add("bon");
-          retour.classList.add("bon");
-          liste.querySelectorAll(".quiz-option").forEach((o) => { if (o !== b) o.disabled = true; });
-          fini = true;
-          quandReussi();
-        } else {
-          b.classList.add("faux");
-          retour.classList.add("faux");
-          // l'animation « non » se rejoue à chaque essai
-          void b.offsetWidth;
-        }
-      });
+      options.push({ b, bonne, texte: texte.trim(), explication: (explication || "").trim() });
       liste.appendChild(b);
     });
+
+    options.forEach((o) => o.b.addEventListener("click", () => {
+      if (q.classList.contains("repondu")) return;
+      q.classList.add("repondu");
+      options.forEach((x) => { x.b.disabled = true; });
+      if (hypothese) {
+        o.b.classList.add("choisi");
+        retour.className = "quiz-retour visible hypothese";
+        retour.innerHTML = o.explication;
+      } else if (o.bonne) {
+        o.b.classList.add("bon");
+        retour.className = "quiz-retour visible bon";
+        retour.innerHTML = `<strong>Bonne réponse !</strong> ${sansOui(o.explication)}`;
+      } else {
+        o.b.classList.add("faux");
+        const juste = options.find((x) => x.bonne);
+        if (juste) juste.b.classList.add("bon", "attendu");
+        retour.className = "quiz-retour visible faux";
+        retour.innerHTML = `<strong>Raté !</strong> ${o.explication}` +
+          (juste ? `<span class="quiz-juste">La bonne réponse : <strong>${juste.texte}</strong>. ${sansOui(juste.explication)}</span>` : "");
+      }
+      quandRepondu(o.bonne || hypothese);
+    }));
+
     ul.replaceWith(liste);
     q.appendChild(retour);
     q.classList.add("pret");
@@ -240,6 +254,9 @@
     const bSuivant = nav.querySelector(".parcours-suivant");
     const indice = nav.querySelector(".parcours-indice");
 
+    /* Les bonnes réponses de cette visite, affichées à la fin dans .quiz-score */
+    const score = { total: 0, repondu: 0, bon: 0 };
+
     /* Chaque étape : son défi, ses questions, ses réactions */
     etapes.forEach((etape, k) => {
       etape.dataset.index = k;
@@ -249,7 +266,11 @@
       const quiz = Array.from(etape.querySelectorAll(".quiz"));
       quiz.forEach((q, j) => {
         besoins.add(`quiz${j}`);
-        preparerQuiz(q, () => valider(etape, `quiz${j}`));
+        if (!q.classList.contains("hypothese")) score.total++;
+        preparerQuiz(q, (juste) => {
+          if (!q.classList.contains("hypothese")) { score.repondu++; if (juste) score.bon++; }
+          valider(etape, `quiz${j}`);
+        });
       });
       etape.besoins = besoins;
       etape.faits = new Set();
@@ -398,6 +419,11 @@
       }
       sauver();
       marquerLiens();
+      const cible = etapeFin.querySelector(".quiz-score");
+      if (cible) {
+        cible.hidden = !score.repondu;
+        cible.textContent = `Tu as trouvé ${score.bon} bonne${score.bon > 1 ? "s" : ""} réponse${score.bon > 1 ? "s" : ""} sur ${score.repondu} question${score.repondu > 1 ? "s" : ""}.`;
+      }
       if (premiereFois) confettis(etapeFin);
     }
 
