@@ -9,6 +9,33 @@
 **Dans cette fiche, tu vas** ouvrir (en imagination !) une broche d'Arduino ou de
 Pico, et découvrir qu'elle cache deux interrupteurs… des transistors.
 
+<div class="parcours" data-fiche="6.2" data-module="6" markdown>
+
+<div class="etape" data-titre="Des broches à tout faire" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard tient la carte](../assets/mascottes/renard-carte.webp)
+
+**Le renard** : sur le bord de la carte, il y a des dizaines de broches. Celles marquées GPIO, le programme peut les commander. Comment une broche peut-elle allumer une LED ?
+</div>
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : si un 1, c'est 5 V… alors une broche à 1, c'est comme le + d'une pile. Et une broche à 0, comme le − ?
+</div>
+
+<div class="quiz hypothese" markdown>
+**Une LED est branchée entre le + et une broche. Pour l'allumer, la broche doit être…**
+
+- [ ] À HIGH (1) :: On teste !
+- [ ] À LOW (0) :: On teste !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Aucun matériel nécessaire : tout se passe dans le simulateur
     - [ ] Pour le bonus : la carte, une LED rouge, une résistance de 220 Ω (Arduino)
@@ -18,12 +45,9 @@ Pico, et découvrir qu'elle cache deux interrupteurs… des transistors.
     - Carte débranchée de l'USB pendant qu'on câble.
     - La LED garde sa résistance.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    Sur le bord d'une Arduino ou d'une Pico, il y a des dizaines de petites
-    **broches**. Certaines s'appellent **GPIO** : ce sont celles que le programme
-    peut commander.
+<div class="etape" data-titre="Une broche, deux positions" data-defi="gpio-vcc-low" markdown>
 
 GPIO veut dire *General Purpose Input/Output* : « entrée/sortie à tout faire ».
 Une broche GPIO en **sortie**, c'est comme un **interrupteur à deux positions** que le
@@ -35,19 +59,54 @@ programme bascule :
 Joue avec le simulateur : bascule la broche, et regarde ce qui se passe à l'intérieur
 et dans la LED. Essaie les deux façons de brancher la LED.
 
+<div class="defi" markdown>
+**Défi** : allume la LED avec le montage « entre broche et GND », puis trouve comment l'allumer avec la broche à **LOW**.
+</div>
+
 <div class="sim" data-sim="gpio"></div>
+
+<div class="reaction" data-quand="gpio-high" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard content](../assets/mascottes/renard-content.webp)
+
+**Le renard** : broche à HIGH, LED allumée : la broche pousse comme le + d'une pile. Facile !
+</div>
+
+</div>
+
+<div class="reussite" markdown>
+
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : avec la LED entre le + et la broche, c'est LOW qui l'allume ! La broche relie au −, et le courant passe du + à travers la LED.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard étonné](../assets/mascottes/renard-etonne.webp)
+
+**Le renard** : donc HIGH ne veut pas toujours dire « allumé ». Tout dépend de comment on branche !
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Bonus avec la carte" markdown>
 
 **Bonus avec la carte** : relie la broche **13** (Arduino) ou **GP15** (Pico) à la
 résistance, puis à la LED (patte longue côté résistance), et la patte courte à
 **GND**. Pour l'instant la LED reste éteinte : la broche attend son programme. On
 l'écrira à la fiche 6.4 !
 
-## Je comprends
+</div>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Une broche de sortie, c'est **la pile du module 1** avec **un interrupteur**
-    commandé par le programme. Et cet interrupteur, ce sont des **transistors**,
-    comme au module 5.
+<div class="etape" data-titre="La pile et l'interrupteur du programme" data-niveau="2" markdown>
+
+Une broche de sortie, c'est **la pile du module 1** avec **un interrupteur**
+commandé par le programme. Et cet interrupteur, ce sont des **transistors**,
+comme au module 5.
 
 Dans la puce, derrière chaque broche, il y a deux petits transistors :
 
@@ -74,10 +133,9 @@ Une Pico en contient des **millions**, presque tous pour faire des calculs. Mais
 principe, tu le connais : un interrupteur commandé.
 </div>
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    L'étage de sortie CMOS « push-pull », et les autres modes d'une broche.
+<div class="etape" data-titre="Push-pull et transistors CMOS" data-niveau="3" markdown>
 
 **Push-pull.** Les deux transistors de sortie sont des **MOSFET** (des transistors
 commandés par une tension plutôt que par un courant) : un **canal P** en haut, un
@@ -100,18 +158,44 @@ la broche n'est reliée à rien. Elle capte les parasites et lit des 0 et des 1 
 hasard. D'où les résistances de *pull-up* ou *pull-down*, qui la ramènent à un niveau
 connu : encore un pont diviseur !
 
-## Défi
+</div>
 
-1. Que veut dire GPIO ?
-2. Une LED est branchée entre le + (5 V) et une broche, avec sa résistance. La broche
-   passe à LOW. La LED s'allume-t-elle ?
-3. Quel composant du module 5 se cache derrière chaque broche ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. *General Purpose Input/Output* : entrée/sortie à tout faire.
-    2. **Oui** : la broche est reliée au −, le courant passe du + à travers la LED.
-    3. Des **transistors** (deux par broche), qui servent d'interrupteurs commandés.
+<div class="quiz" markdown>
+**Que veut dire GPIO ?**
 
----
+- [x] General Purpose Input/Output :: Entrée/sortie à tout faire.
+- [ ] Grande Puissance d'Intensité de sortie :: Bien trouvé, mais c'est de l'anglais : General Purpose Input/Output, entrée/sortie à tout faire.
+</div>
 
-**Fiche suivante** : [6.3 · Pourquoi la résistance reste indispensable](resistance-broche.md)
+<div class="quiz" markdown>
+**Quel composant du module 5 se cache derrière chaque broche ?**
+
+- [x] Des transistors :: Deux par broche, qui servent d'interrupteurs commandés.
+- [ ] Des condensateurs :: Ce sont des transistors : les interrupteurs commandés du module 5.
+- [ ] Des potentiomètres :: Ce sont des transistors : les interrupteurs commandés du module 5.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase avec ses lunettes](../assets/mascottes/hase-lunettes.webp)
+
+**La hase** : une broche à HIGH, c'est une petite pile. Et une LED sur une pile, sans résistance… on sait ce que ça donne depuis le module 2 !
+</div>
+
+[Suite : 6.3 · Pourquoi la résistance reste indispensable →](resistance-broche.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

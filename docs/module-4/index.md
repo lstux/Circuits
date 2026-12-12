@@ -13,6 +13,8 @@ doucement**, comme une veilleuse. Et on comprendra comment fabriquer un clignota
 sans aucun programme !
 </div>
 
+<div class="progression-module" data-module="4" data-fiches="4.1 4.2 4.3 4.4 4.bilan" data-badge="Badge « Gardiens du réservoir »" data-image="../assets/mascottes/renard-chrono.webp"></div>
+
 !!! abstract "À la fin de ce module, tu sauras…"
     - expliquer ce qu'est un **condensateur** et lire sa valeur en **microfarads** (µF) ;
     - le brancher **dans le bon sens** (les condensateurs chimiques ont un + et un −) ;

@@ -37,23 +37,23 @@ vérifier que vous avez tout retenu, puis fabriquer une vraie lampe de poche.
 <div class="quiz" markdown>
 **1. Pour qu'une ampoule s'allume, il faut que le circuit soit…**
 
-- [ ] Ouvert :: Un circuit ouvert, c'est une boucle coupée. Réessaie !
+- [ ] Ouvert :: Un circuit ouvert, c'est une boucle coupée.
 - [x] Fermé :: Oui : une boucle complète, de la pile à la pile.
 </div>
 
 <div class="quiz" markdown>
 **2. Quelle est l'unité de la tension ?**
 
-- [ ] L'ampère (A) :: L'ampère, c'est pour le courant. Réessaie !
-- [x] Le volt (V) :: Oui. Et l'ampère (A), c'est pour le courant.
-- [ ] Le watt (W) :: Le watt, c'est la puissance. Réessaie !
+- [ ] L'ampère (A) :: L'ampère, c'est pour le courant.
+- [x] Le volt (V) :: Le volt mesure la tension, et l'ampère (A) le courant.
+- [ ] Le watt (W) :: Le watt, c'est la puissance.
 </div>
 
 <div class="quiz" markdown>
 **3. Une pile neuve marquée 1,5 V affiche 1,61 V au multimètre. Est-ce normal ?**
 
 - [x] Oui :: Une pile neuve affiche souvent un peu plus que la valeur écrite.
-- [ ] Non, le multimètre se trompe :: Le multimètre a raison : 1,5 V est une valeur moyenne. Réessaie !
+- [ ] Non, le multimètre se trompe :: Le multimètre a raison : 1,5 V est une valeur moyenne.
 </div>
 
 </div>
@@ -63,7 +63,7 @@ vérifier que vous avez tout retenu, puis fabriquer une vraie lampe de poche.
 <div class="quiz" markdown>
 **4. L'écran du multimètre affiche un signe moins. Pourquoi ?**
 
-- [ ] La pile est vide :: Une pile vide afficherait un petit nombre, sans signe moins. Réessaie !
+- [ ] La pile est vide :: Une pile vide afficherait un petit nombre, sans signe moins.
 - [x] Les pointes sont inversées :: Oui : rouge sur le −. La mesure reste juste.
 </div>
 
@@ -71,23 +71,23 @@ vérifier que vous avez tout retenu, puis fabriquer une vraie lampe de poche.
 **5. Pourquoi ne faut-il jamais relier les deux bornes d'une pile avec un fil seul ?**
 
 - [x] C'est un court-circuit : le fil et la pile chauffent :: Exactement. Il n'y a rien pour freiner le courant.
-- [ ] Parce que l'ampoule grillerait :: Il n'y a même pas d'ampoule dans ce montage ! Réessaie.
-- [ ] Ça ne fait rien, mais ça use la pile :: Ça fait bien pire que l'user : ça chauffe. Réessaie !
+- [ ] Parce que l'ampoule grillerait :: Il n'y a même pas d'ampoule dans ce montage !
+- [ ] Ça ne fait rien, mais ça use la pile :: Ça fait bien pire que l'user : ça chauffe.
 </div>
 
 <div class="quiz" markdown>
 **6. Lequel de ces objets est un isolant ?**
 
-- [ ] Un trombone :: Le trombone est en acier : il conduit. Réessaie !
+- [ ] Un trombone :: Le trombone est en acier : il conduit.
 - [x] Une règle en plastique :: Oui, le plastique est un isolant.
-- [ ] Une clé :: La clé est en métal : elle conduit. Réessaie !
+- [ ] Une clé :: La clé est en métal : elle conduit.
 </div>
 
 <div class="quiz" markdown>
 **7. L'interrupteur est en position « éteint ». Le circuit est…**
 
 - [x] Ouvert :: Oui. « Éteindre », c'est ouvrir le circuit.
-- [ ] Fermé :: C'est le piège des mots ! Éteindre, c'est lever le pont, donc ouvrir. Réessaie.
+- [ ] Fermé :: C'est le piège des mots ! Éteindre, c'est lever le pont, donc ouvrir.
 </div>
 
 </div>
@@ -136,6 +136,8 @@ deux punaises (ou attaches parisiennes), un trombone et un morceau de carton.
 ![Le renard et la hase se tapent dans la main](../assets/mascottes/duo-tope.webp)
 Badge « Apprentis électriciens »
 </div>
+
+<span class="quiz-score" hidden></span>
 
 **Le module 1 est terminé !** Le renard, la hase et toi, vous savez maintenant fermer un
 circuit, mesurer une tension et reconnaître un conducteur.

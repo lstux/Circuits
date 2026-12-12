@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** découvrir que chaque couleur de LED a besoin d'une
 « poussée » minimale pour s'allumer : sa **tension de seuil**.
 
+<div class="parcours" data-fiche="3.2" data-module="3" markdown>
+
+<div class="etape" data-titre="Le mystère de la LED verte" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard perplexe](../assets/mascottes/renard-perplexe.webp)
+
+**Le renard** : dans ma veilleuse du module 2, la LED verte s'allumait plus tard que la rouge. Elle était fatiguée ?
+</div>
+
+<div class="bulle hase" markdown>
+![La hase tient une LED](../assets/mascottes/hase-led.webp)
+
+**La hase** : j'ai une idée pour le vérifier : on essaie chaque couleur avec une seule pile AA, puis avec deux.
+</div>
+
+<div class="quiz hypothese" markdown>
+**Avec une seule pile AA (1,5 V), quelles LED vont s'allumer ?**
+
+- [ ] Toutes :: On teste !
+- [ ] Seulement certaines couleurs :: On teste !
+- [ ] Aucune :: On teste !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Des LED de plusieurs couleurs : rouge, jaune, verte, bleue, blanche
     - [ ] Une résistance de 150 Ω et une de 220 Ω
@@ -20,10 +48,9 @@
     - Avec la pile plate 4,5 V, on utilise la résistance de **220 Ω** (avec 150 Ω, une
       LED rouge recevrait un peu trop de courant).
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 9 ans"
-    Toutes les LED s'allument-elles avec la même pile ?
+<div class="etape" data-titre="L'expérience des piles" markdown>
 
 **L'expérience des piles**
 
@@ -40,7 +67,45 @@
 | verte | … | … |
 | bleue | … | … |
 
+</div>
+
+<div class="etape" data-titre="À toi de trouver le seuil" data-defi="seuil-bleue-juste" markdown>
+
+<div class="defi" markdown>
+**Défi** : trouve la **plus petite pile** qui allume la LED **bleue**.
+</div>
+
 <div class="sim" data-sim="seuil"></div>
+
+<div class="reaction" data-quand="seuil-eteinte" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard embêté](../assets/mascottes/renard-oups.webp)
+
+**Le renard** : éteinte ! La pile ne pousse pas assez fort pour cette couleur. Ce n'est pas la LED qui est fatiguée, c'est la pile qui est trop faible pour elle.
+</div>
+
+</div>
+
+<div class="reussite" markdown>
+
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : avec 2 piles AA, la bleue s'allume tout juste. Chaque couleur a sa **tension de seuil** : 1,8 V pour la rouge, presque 3 V pour la bleue !
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
+
+**Le renard** : voilà le mystère de ma veilleuse : la verte avait besoin de plus de poussée que la rouge.
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Mesurer le seuil" markdown>
 
 **Mesurer le seuil** (avec un adulte)
 
@@ -50,11 +115,12 @@
    sur la patte courte. Note la tension.
 8. Recommence avec chaque couleur.
 
-## Je comprends
+</div>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Une LED ne s'allume que si la pile pousse **plus fort** qu'une certaine valeur :
-    c'est sa **tension de seuil**. Et chaque couleur a la sienne.
+<div class="etape" data-titre="La tension de seuil" data-niveau="2" markdown>
+
+Une LED ne s'allume que si la pile pousse **plus fort** qu'une certaine valeur :
+c'est sa **tension de seuil**. Et chaque couleur a la sienne.
 
 C'est un peu comme une **marche** à franchir : tant que la pile ne pousse pas assez
 fort, le courant ne passe pas la marche, et la LED reste éteinte. Une fois la marche
@@ -80,10 +146,9 @@ prend.
     (du phosphore) qui transforme une partie du bleu en jaune. Bleu + jaune, notre œil
     voit du blanc. C'est pour ça qu'elle a le même seuil qu'une bleue !
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    Pourquoi le bleu demande plus de tension que le rouge.
+<div class="etape" data-titre="La couleur et l'énergie" data-niveau="3" markdown>
 
 **La lumière est faite de grains d'énergie, les photons.** Dans une LED, chaque électron
 qui franchit la jonction peut produire **un photon**. L'énergie du photon détermine sa
@@ -114,24 +179,44 @@ D'où la grande plage du tableau.
 **Le mode ▶| du multimètre** envoie souvent moins de 3 V : il affiche le seuil d'une LED
 rouge (et la fait même luire un peu), mais peut afficher « OL » pour une LED bleue.
 
-## Défi
+</div>
 
-1. Une LED bleue a un seuil de 3 V. S'allumera-t-elle avec deux piles AA neuves (3,2 V) ?
-   Et avec deux piles usées (2,6 V) ?
-2. Pourquoi la tension aux bornes de la LED ne change presque pas quand on change la
-   résistance ?
-3. Une Raspberry Pi Pico sort 3,3 V. Quelles couleurs de LED peut-elle allumer
-   confortablement ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. Avec 3,2 V, **à peine** (juste au-dessus du seuil). Avec 2,6 V, **non** : on est
-       sous le seuil.
-    2. Parce qu'une LED, comme toute diode, garde une tension presque constante une fois
-       allumée. C'est le **courant** qui change, et donc la lumière.
-    3. Les **rouges, oranges et jaunes**, sans problème. Les bleues, blanches et vertes
-       modernes s'allument, mais avec très peu de marge : on en reparle à la fiche
-       suivante.
+<div class="quiz" markdown>
+**Une LED bleue a un seuil de 3 V. S'allume-t-elle avec deux piles AA usées (2,6 V) ?**
 
----
+- [ ] Oui :: 2,6 V est sous le seuil de 3 V : la pile ne pousse pas assez fort.
+- [x] Non :: 2,6 V est sous le seuil : elle reste éteinte.
+</div>
 
-**Fiche suivante** : [3.3 · Calculer la résistance d'une LED](calcul-resistance.md)
+<div class="quiz" markdown>
+**Une Raspberry Pi Pico sort 3,3 V. Quelles LED peut-elle allumer confortablement ?**
+
+- [x] Les rouges, oranges et jaunes :: Leur seuil est autour de 2 V : il reste de la marge. Les bleues et blanches s'allument, mais avec très peu de marge.
+- [ ] Seulement les bleues :: C'est l'inverse : les bleues ont le seuil le plus haut, presque 3 V.
+- [ ] Aucune :: 3,3 V suffit largement pour une LED rouge (seuil 1,8 V).
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : chaque LED a son seuil… Alors la bonne résistance n'est pas la même pour toutes ! Il doit y avoir une recette pour la calculer.
+</div>
+
+[Suite : 3.3 · Calculer la résistance d'une LED →](calcul-resistance.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

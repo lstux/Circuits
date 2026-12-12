@@ -9,6 +9,33 @@
 **Dans cette fiche, tu vas** comprendre comment un circuit peut clignoter **tout
 seul**, sans programme, grâce à un réservoir qui se remplit puis bascule.
 
+<div class="parcours" data-fiche="4.4" data-module="4" markdown>
+
+<div class="etape" data-titre="La LED qui clignote toute seule" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard étonné](../assets/mascottes/renard-etonne.webp)
+
+**Le renard** : j'ai trouvé une LED qui clignote toute seule, sans Arduino, sans programme ! Il y a forcément un minuscule ordinateur caché dedans.
+</div>
+
+<div class="bulle hase" markdown>
+![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+
+**La hase** : ou alors un truc beaucoup plus simple. Pense au seau du jardin qui se remplit sous le robinet et qui bascule quand il est plein…
+</div>
+
+<div class="quiz hypothese" markdown>
+**À ton avis, qu'est-ce qui fait clignoter la LED ?**
+
+- [ ] Un minuscule ordinateur :: C'est l'idée du renard. On enquête !
+- [ ] Un réservoir qui se remplit et se vide :: C'est la piste de la hase. On enquête !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Une **LED clignotante** rouge 5 mm (elle ressemble à une LED normale, mais
       contient une minuscule puce)
@@ -22,10 +49,9 @@ seul**, sans programme, grâce à un réservoir qui se remplit puis bascule.
       bien en dessous de 20 mA.
     - Comme toutes les LED : patte longue vers le +.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    Une LED qui clignote toute seule, sans Arduino, sans programme. Comment fait-elle ?
+<div class="etape" data-titre="On observe" markdown>
 
 1. Branche la **LED clignotante** avec sa résistance de 100 Ω sur les 2 piles AA,
    comme une LED normale. Elle clignote !
@@ -37,14 +63,49 @@ seul**, sans programme, grâce à un réservoir qui se remplit puis bascule.
 
 Puis joue avec le simulateur : c'est un **seau qui bascule** qui fait le travail.
 
+</div>
+
+<div class="etape" data-titre="À toi de régler le seau" data-defi="cligno-rapide" markdown>
+
+<div class="defi" markdown>
+**Défi** : règle le robinet et le seau pour que ça clignote **le plus vite possible**.
+</div>
+
 <div class="sim" data-sim="clignotant"></div>
 
-## Je comprends
+<div class="reaction" data-quand="cligno-lent" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Tous les clignotants « sans cerveau » fonctionnent avec la même idée : un
-    réservoir qui se **remplit lentement**, et qui se **vide d'un coup** quand il est
-    plein.
+<div class="bulle renard" markdown>
+![Le renard chronomètre](../assets/mascottes/renard-chrono.webp)
+
+**Le renard** : gros seau, petit robinet : il faut une éternité pour qu'il bascule !
+</div>
+
+</div>
+
+<div class="reussite" markdown>
+
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : petite résistance et petit condensateur : le seau bascule sans arrêt. C'est encore R × C qui décide !
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
+
+**Le renard** : pas besoin d'ordinateur, donc. Un réservoir et un basculement suffisent.
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Le seau qui bascule" data-niveau="2" markdown>
+
+Tous les clignotants « sans cerveau » fonctionnent avec la même idée : un
+réservoir qui se **remplit lentement**, et qui se **vide d'un coup** quand il est
+plein.
 
 Imagine un seau posé sur un pivot, sous un robinet qui coule doucement. Le seau se
 remplit… se remplit… et quand il est assez lourd, **il bascule**, se vide d'un coup,
@@ -70,10 +131,9 @@ la vedette du module 5. Et à la fiche 5.4, on construira un clignotant entière
 « fait main » !
 </div>
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    L'oscillateur à relaxation.
+<div class="etape" data-titre="Dans la LED clignotante" data-niveau="3" markdown>
 
 **Deux seuils.** Le circuit du simulateur s'appelle un **oscillateur à relaxation**.
 L'interrupteur automatique a deux seuils : il se ferme quand \(U_C\) atteint le seuil
@@ -94,20 +154,43 @@ C'est déjà… un tout petit microcontrôleur sans programme !
 passer le courant, il se charge ; quand elle coupe, il se vide un peu dans la LED
 normale. C'est un **filtre RC**.
 
-## Défi
+</div>
 
-1. Dans le seau qui bascule, que se passe-t-il si le robinet coule plus fort ?
-2. En électronique, qu'est-ce qui joue le rôle du robinet qui coule plus fort ?
-3. Pourquoi la LED normale clignote-t-elle quand on la met en série avec la LED
-   clignotante ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. Le seau se remplit plus vite, il bascule plus souvent : **ça clignote plus vite**.
-    2. Une **résistance plus petite** (ou un condensateur plus petit) : la constante de
-       temps RC diminue.
-    3. En série, le même courant traverse les deux LED. Quand la puce de la LED
-       clignotante coupe le courant, il n'y en a plus pour personne.
+<div class="quiz" markdown>
+**En électronique, qu'est-ce qui joue le rôle du robinet qui coule plus fort ?**
 
----
+- [x] Une résistance plus petite :: Une résistance plus petite laisse passer plus de courant : le condensateur se remplit plus vite.
+- [ ] Un condensateur plus gros :: Un gros condensateur, c'est un gros seau : il met plus de temps à se remplir.
+</div>
 
-**Fiche suivante** : [Bilan du module 4](bilan.md)
+<div class="quiz" markdown>
+**Pourquoi la LED normale clignote-t-elle quand on la met en série avec la LED clignotante ?**
+
+- [x] Le même courant traverse les deux LED :: Quand la puce de la LED clignotante coupe le courant, il n'y en a plus pour personne.
+- [ ] Elle a appris à clignoter :: Joli ! Mais c'est le courant : en série, quand l'une coupe, l'autre n'en reçoit plus.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase content](../assets/mascottes/hase-content.webp)
+
+**La hase** : le module 4 est presque fini ! Il reste le bilan, avec une veilleuse à minuterie. Et un badge !
+</div>
+
+[Suite : Bilan du module 4 →](bilan.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

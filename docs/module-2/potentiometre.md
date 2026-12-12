@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** fabriquer un **variateur de lumière** pour ta LED, puis
 découvrir le **pont diviseur**, qui sert partout en électronique.
 
+<div class="parcours" data-fiche="2.5" data-module="2" markdown>
+
+<div class="etape" data-titre="Un bouton pour la lumière" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard content](../assets/mascottes/renard-content.webp)
+
+**Le renard** : j'ai trouvé un composant avec un bouton qui tourne et **trois** pattes. La notice dit « potentiomètre ». On pourrait régler la lumière de la LED avec !
+</div>
+
+<div class="bulle hase" markdown>
+![La hase perplexe](../assets/mascottes/hase-perplexe.webp)
+
+**La hase** : trois pattes pour une résistance ? Les autres n'en ont que deux. À quoi sert la troisième ?
+</div>
+
+<div class="quiz hypothese" markdown>
+**À ton avis, à quoi sert la patte du milieu ?**
+
+- [ ] Elle ne sert à rien :: On va voir !
+- [ ] C'est elle qui bouge quand on tourne :: On va voir !
+- [ ] C'est une deuxième entrée pour la pile :: On va voir !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Un potentiomètre de 10 kΩ (avec un bouton ou une tige à tourner)
     - [ ] Une LED rouge et une résistance de 220 Ω
@@ -19,11 +47,9 @@ découvrir le **pont diviseur**, qui sert partout en électronique.
     - La résistance de **220 Ω reste toujours** en série avec la LED. Sans elle, le
       bouton tourné à fond reviendrait à brancher la LED sans protection.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 9 ans"
-    Le potentiomètre, c'est une résistance qu'on règle avec un bouton, comme le volume
-    d'une radio. On va s'en servir pour régler la lumière de la LED.
+<div class="etape" data-titre="Le variateur et le pont diviseur" markdown>
 
 **Le variateur**
 
@@ -45,13 +71,48 @@ découvrir le **pont diviseur**, qui sert partout en électronique.
 9. Tourne le bouton en lisant l'écran. Quelle est la plus petite valeur ? Et la plus
    grande ?
 
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : la patte du milieu, c'est le **curseur** : il glisse sur une piste résistante quand on tourne. Plus il est loin, plus le chemin est long, plus ça freine.
+</div>
+
+</div>
+
+<div class="etape" data-titre="À toi de régler" data-defi="pot-1v5" markdown>
+
+<div class="defi" markdown>
+**Défi** : en mode variateur, fais briller la LED **au maximum**. Puis passe en pont diviseur et règle la sortie sur **1,5 V** environ.
+</div>
+
 <div class="sim" data-sim="potentiometre"></div>
 
-## Je comprends
+<div class="reaction" data-quand="pot-max" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    À l'intérieur du potentiomètre, il y a une **piste résistante** en arc de cercle, et
-    un **curseur** qui glisse dessus quand on tourne le bouton.
+<div class="bulle renard" markdown>
+![Le renard réfléchit](../assets/mascottes/renard-reflechit.webp)
+
+**Le renard** : LED à fond ! Mais attends… à fond, le potentiomètre ne freine plus rien. Heureusement que la 220 Ω est toujours là pour la protéger.
+</div>
+
+</div>
+
+<div class="reussite" markdown>
+
+<div class="bulle hase" markdown>
+![La hase fière](../assets/mascottes/hase-fiere.webp)
+
+**La hase** : 1,5 V avec une pile de 4,5 V : le curseur au tiers de la course. Le potentiomètre découpe la tension comme un gâteau !
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Dans le potentiomètre" data-niveau="2" markdown>
+
+À l'intérieur du potentiomètre, il y a une **piste résistante** en arc de cercle, et
+un **curseur** qui glisse dessus quand on tourne le bouton.
 
 **Dans le variateur**, le courant entre par un bout de la piste et ressort par le
 curseur. Selon la position du bouton, il traverse **un long morceau** de piste (gros
@@ -69,10 +130,9 @@ multimètre mesure la tension d'un des deux morceaux : de 0 V (curseur tout en b
     exactement comme ça qu'une Arduino ou une Pico « lit » un potentiomètre : elle
     mesure la tension du curseur. On s'en servira au module 6 !
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    La formule du pont diviseur, et pourquoi il a ses limites.
+<div class="etape" data-titre="Le pont diviseur en formule" data-niveau="3" markdown>
 
 Deux résistances \(R_1\) (en haut) et \(R_2\) (en bas) en série sur une tension \(U\).
 Le courant est le même dans les deux : \(I = U / (R_1 + R_2)\). La tension aux bornes
@@ -101,19 +161,44 @@ veilleuse automatique.
 régulièrement. Un potentiomètre marqué **A** (ou « log ») varie lentement au début puis
 vite, ce qui convient mieux au volume d'un son, car notre oreille fonctionne comme ça.
 
-## Défi
+</div>
 
-1. Pourquoi garde-t-on la résistance de 220 Ω dans le variateur ?
-2. Avec une pile de 9 V et le curseur au milieu, combien mesure-t-on au curseur ?
-3. Dans le variateur, la LED brille plus quand on tourne vers la gauche. Que faut-il
-   changer pour que ce soit l'inverse ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. Quand le potentiomètre est tourné à fond, il ne freine plus rien : sans la
-       220 Ω, la LED serait branchée **sans protection** et grillerait.
-    2. La moitié : **4,5 V**.
-    3. Il suffit de relier le + de la pile à **l'autre patte du bout** du potentiomètre.
+<div class="quiz" markdown>
+**Pourquoi garde-t-on la résistance de 220 Ω dans le variateur ?**
 
----
+- [x] Pour protéger la LED quand le bouton est à fond :: Tourné à fond, le potentiomètre ne freine plus rien : sans la 220 Ω, la LED serait sans protection.
+- [ ] Pour que la LED brille plus :: Elle freine, donc elle fait plutôt briller moins. Son rôle est de protéger la LED quand le bouton est à fond.
+</div>
 
-**Suite** : [Bilan du module 2](bilan.md)
+<div class="quiz" markdown>
+**Avec une pile de 9 V et le curseur au milieu, combien mesure-t-on au curseur ?**
+
+- [ ] 9 V :: Ce serait le curseur tout au bout. Au milieu, c'est la moitié.
+- [x] 4,5 V :: Le curseur au milieu partage la tension en deux : 4,5 V.
+- [ ] 0 V :: Ce serait le curseur à l'autre bout. Au milieu, c'est la moitié.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase content](../assets/mascottes/hase-content.webp)
+
+**La hase** : le module 2 est presque fini ! Il reste le bilan, avec une veilleuse réglable à fabriquer. Et un badge !
+</div>
+
+[Suite : Bilan du module 2 →](bilan.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

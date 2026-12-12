@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** découvrir comment un ordinateur parle avec des volts :
 **0** et **1**, c'est juste « pas de tension » et « de la tension ».
 
+<div class="parcours" data-fiche="6.1" data-module="6" markdown>
+
+<div class="etape" data-titre="Des 0 et des 1 dans les fils ?" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard tient la carte](../assets/mascottes/renard-carte.webp)
+
+**Le renard** : enfin, l'Arduino et la Pico ! Il paraît qu'elles ne comprennent que des 0 et des 1. Mais dans un fil, il n'y a pas de chiffres, juste de l'électricité…
+</div>
+
+<div class="bulle hase" markdown>
+![La hase avec le multimètre](../assets/mascottes/hase-multimetre.webp)
+
+**La hase** : alors un 1, c'est peut-être une tension ? Il suffit de mesurer les broches de la carte pour voir.
+</div>
+
+<div class="quiz hypothese" markdown>
+**Pour une carte, un « 1 », c'est…**
+
+- [ ] Exactement 1 volt :: C'est l'idée du renard. On mesure !
+- [ ] Une tension proche de l'alimentation de la carte :: On mesure !
+- [ ] Un courant de 1 mA :: On mesure !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Une Arduino Uno et/ou une Raspberry Pi Pico, avec son câble USB
     - [ ] Le multimètre
@@ -19,12 +47,9 @@
     - Attention à ne pas toucher deux broches voisines en même temps avec une pointe
       du multimètre.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    Les ordinateurs ne connaissent que deux chiffres : **0** et **1**. Mais dans un
-    fil, il n'y a pas de chiffres, il n'y a que de l'électricité. Alors comment
-    font-ils ?
+<div class="etape" data-titre="On mesure les broches" markdown>
 
 1. Branche la carte en USB. Une petite LED s'allume dessus : elle est alimentée.
 2. Mets le multimètre sur **20 V** continu.
@@ -33,13 +58,58 @@
 4. **Pico** : pointe noire sur une broche **GND** (il y en a plusieurs), pointe rouge
    sur la broche **3V3(OUT)** (broche 36). Note la valeur.
 
+</div>
+
+<div class="etape" data-titre="À toi de parler en 0 et en 1" data-defi="niv-pico-1" markdown>
+
+<div class="defi" markdown>
+**Défi** : choisis la **Pico** et règle la tension pour qu'elle lise un **1**.
+</div>
+
 <div class="sim" data-sim="niveaux"></div>
 
-## Je comprends
+<div class="reaction" data-quand="niv-floue" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Pour un microcontrôleur, **0** veut dire « presque 0 V » et **1** veut dire
-    « presque la tension d'alimentation ».
+<div class="bulle hase" markdown>
+![La hase perplexe](../assets/mascottes/hase-perplexe.webp)
+
+**La hase** : zone floue : la carte peut lire 0 ou 1, on ne sait pas. Un ordinateur qui hésite, ça ne va pas !
+</div>
+
+</div>
+
+<div class="reaction" data-quand="niv-stop" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard embêté](../assets/mascottes/renard-oups.webp)
+
+**Le renard** : *Pop !* J'ai envoyé 5 V sur ma Pico… dans l'histoire, elle a fait un petit nuage de fumée et elle ne s'allume plus. Heureusement que ce n'était pas la tienne ! Elle ne supporte que 3,3 V.
+</div>
+
+</div>
+
+<div class="reussite" markdown>
+
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : un 1, c'est « presque la tension d'alimentation » : environ 3,3 V sur la Pico, 5 V sur l'Arduino. Et un 0, c'est presque 0 V.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
+
+**Le renard** : donc les 0 et les 1, ce sont juste des tensions basses et hautes. Comme notre pile, branchée ou pas !
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="HIGH et LOW" data-niveau="2" markdown>
+
+Pour un microcontrôleur, **0** veut dire « presque 0 V » et **1** veut dire
+« presque la tension d'alimentation ».
 
 | Carte | Le 0 (on dit « LOW ») | Le 1 (on dit « HIGH ») |
 |---|---|---|
@@ -63,10 +133,9 @@ compatibles ! Un 1 d'Arduino (5 V) est **trop fort** pour la Pico, qui supporte 
 maximum 3,3 V sur ses broches. On ne les relie jamais directement.
 </div>
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    Les seuils exacts, d'après les fiches techniques.
+<div class="etape" data-titre="Seuils, CMOS et niveaux logiques" data-niveau="3" markdown>
 
 **Les seuils d'entrée.** Une entrée numérique lit un 0 tant que la tension reste sous
 \(V_{IL}\), et un 1 dès qu'elle dépasse \(V_{IH}\) :
@@ -90,18 +159,43 @@ les fils longs et les composants imparfaits. C'est ce qui rend le **numérique**
 fiable. Un chiffre 0 ou 1 s'appelle un **bit** ; huit bits font un **octet**, qui
 peut représenter un nombre de 0 à 255.
 
-## Défi
+</div>
 
-1. Sur une Pico, quelle tension correspond à un 1 ?
-2. Une Arduino lit 0,4 V sur une entrée. Est-ce un 0 ou un 1 ?
-3. Pourquoi ne faut-il jamais envoyer le 5 V d'une Arduino sur une broche de Pico ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. **3,3 V**.
-    2. Un **0** : c'est bien en dessous de 1,5 V.
-    3. Parce que la Pico ne supporte que **3,3 V** sur ses broches : 5 V risquerait de
-       l'abîmer.
+<div class="quiz" markdown>
+**Une Arduino lit 0,4 V sur une entrée. Est-ce un 0 ou un 1 ?**
 
----
+- [x] Un 0 :: 0,4 V est bien en dessous du seuil (1,5 V) : c'est un 0.
+- [ ] Un 1 :: 0,4 V, c'est presque 0 V : la carte lit un 0.
+</div>
 
-**Fiche suivante** : [6.2 · Une broche, un interrupteur piloté](gpio.md)
+<div class="quiz" markdown>
+**Pourquoi ne faut-il jamais envoyer le 5 V d'une Arduino sur une broche de Pico ?**
+
+- [x] La Pico ne supporte que 3,3 V :: 5 V risquerait de l'abîmer… comme celle du renard !
+- [ ] Parce que la Pico lirait un 0 :: Elle ne lirait rien du tout : 5 V risque de l'abîmer, elle ne supporte que 3,3 V.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle renard" markdown>
+![Le renard tient la carte](../assets/mascottes/renard-carte.webp)
+
+**Le renard** : si un 1, c'est une tension… alors une broche de la carte, c'est comme une petite pile qu'on allume et qu'on éteint ?
+</div>
+
+[Suite : 6.2 · Une broche, un interrupteur piloté →](gpio.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

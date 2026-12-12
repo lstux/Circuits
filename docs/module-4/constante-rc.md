@@ -9,6 +9,34 @@
 **Dans cette fiche, tu vas** découvrir qu'on peut **régler le temps** d'un circuit
 avec seulement deux composants : une résistance et un condensateur.
 
+<div class="parcours" data-fiche="4.3" data-module="4" markdown>
+
+<div class="etape" data-titre="La course des condensateurs" markdown>
+
+<div class="bulle hase" markdown>
+![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
+
+**La hase** : on organise une course : deux condensateurs se remplissent en même temps. Le plus rapide gagne.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard content](../assets/mascottes/renard-content.webp)
+
+**Le renard** : je prends le plus petit condensateur, c'est sûr qu'il gagne. La résistance, ça ne doit pas compter beaucoup.
+</div>
+
+<div class="quiz hypothese" markdown>
+**Qu'est-ce qui décide de la vitesse de charge ?**
+
+- [ ] Seulement la taille du condensateur :: C'est le pari du renard. On fait la course !
+- [ ] Seulement la résistance :: On fait la course !
+- [ ] Les deux :: On fait la course !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Des condensateurs chimiques de **100 µF**, **470 µF** et **1000 µF**, 16 V ou plus
     - [ ] Des résistances de **1 kΩ**, **4,7 kΩ** et **10 kΩ**
@@ -19,10 +47,9 @@ avec seulement deux composants : une résistance et un condensateur.
     - Toujours le même réflexe : **patte longue du condensateur vers le +**.
     - Entre deux essais, vide le condensateur en reliant ses pattes avec un fil.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    Une course de condensateurs ! Lequel se remplit le plus vite ?
+<div class="etape" data-titre="Les essais chronométrés" markdown>
 
 On reprend le montage de mesure de la fiche 4.2 : pile, résistance, condensateur, et
 le multimètre sur le condensateur. On chronomètre le temps qu'il faut pour atteindre
@@ -35,13 +62,38 @@ le multimètre sur le condensateur. On chronomètre le temps qu'il faut pour att
 
 Note tes résultats. Que remarques-tu ?
 
+</div>
+
+<div class="etape" data-titre="À toi d'organiser la course" data-defi="rc-egalite" markdown>
+
+<div class="defi" markdown>
+**Défi** : choisis des **R et C différents** pour A et B, mais fais en sorte qu'ils **arrivent en même temps**. Puis lance la course.
+</div>
+
 <div class="sim" data-sim="constante-rc"></div>
 
-## Je comprends
+<div class="reussite" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Deux choses ralentissent la charge : une **résistance plus grande** (le tuyau est
-    plus étroit) et un **condensateur plus gros** (le réservoir est plus grand).
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : ex aequo ! Ce qui compte, c'est **R × C**. Une grande résistance avec un petit condensateur peut aller aussi vite qu'une petite résistance avec un gros.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard embêté](../assets/mascottes/renard-oups.webp)
+
+**Le renard** : donc la résistance compte autant que le condensateur. Encore un pari perdu, mais quelle course !
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="R × C, la constante de temps" data-niveau="2" markdown>
+
+Deux choses ralentissent la charge : une **résistance plus grande** (le tuyau est
+plus étroit) et un **condensateur plus gros** (le réservoir est plus grand).
 
 Reprends l'image de l'eau du module 1 : la pile est une pompe, la résistance un tuyau,
 le condensateur un réservoir.
@@ -62,10 +114,9 @@ condensateur, le temps double aussi. On peut donc **choisir** le temps qu'on veu
 un dixième de seconde, impossible à chronométrer à la main !
 </div>
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    La constante de temps \(\tau\) et la règle des 5 \(\tau\).
+<div class="etape" data-titre="τ et les 5 τ" data-niveau="3" markdown>
 
 **La constante de temps** se note \(\tau\) (la lettre grecque *tau*) :
 
@@ -102,19 +153,45 @@ laisse passer les variations lentes et lisse les rapides), pour **anti-rebond** 
 bouton poussoir, pour retarder l'allumage d'un circuit… et pour fabriquer des
 **clignotants**, comme on va le voir dans la fiche suivante et au module 5.
 
-## Défi
+</div>
 
-1. Calcule τ pour 47 kΩ et 22 µF.
-2. Tu veux une veilleuse qui reste allumée deux fois plus longtemps. Que changes-tu ?
-3. Au bout de combien de temps un condensateur de 470 µF chargé à travers 10 kΩ
-   est-il presque plein ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. \(47\,000 \times 0{,}000\,022 \approx 1{,}03\) s, environ **1 seconde**.
-    2. On **double** le condensateur (par exemple 2 × 1000 µF en parallèle) ou la
-       résistance de la LED.
-    3. τ = 4,7 s, donc presque plein après 5 τ ≈ **24 secondes**.
+<div class="quiz" markdown>
+**Tu veux une veilleuse qui reste allumée deux fois plus longtemps. Que changes-tu ?**
 
----
+- [x] Je double le condensateur :: Deux fois plus de µF, deux fois plus de temps (on pourrait aussi doubler la résistance de la LED).
+- [ ] Je prends une pile deux fois plus forte :: Ça change la lumière, mais pas la constante de temps R × C.
+- [ ] Je divise la résistance par deux :: C'est l'inverse : R × C serait divisé par deux, elle durerait deux fois moins.
+</div>
 
-**Fiche suivante** : [4.4 · Un clignotant sans cerveau](clignotant.md)
+<div class="quiz" markdown>
+**τ = R × C. Combien vaut τ pour 10 kΩ et 470 µF ?**
+
+- [x] 4,7 secondes :: 10 000 × 0,000 47 = 4,7 s.
+- [ ] 4 700 secondes :: Attention aux unités : 470 µF = 0,000 47 F. 10 000 × 0,000 47 = 4,7 s.
+- [ ] 0,47 seconde :: 10 000 × 0,000 47 = 4,7 s.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle renard" markdown>
+![Le renard chronomètre](../assets/mascottes/renard-chrono.webp)
+
+**Le renard** : un réservoir qui se remplit lentement et se vide d'un coup… ça me rappelle un truc : une LED qui clignote toute seule !
+</div>
+
+[Suite : 4.4 · Un clignotant sans cerveau →](clignotant.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

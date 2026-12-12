@@ -30,11 +30,13 @@
  *   <div class="quiz" markdown>
  *   **La question ?**
  *
- *   - [ ] Mauvaise réponse :: ce qu'on répond si on la choisit
- *   - [x] Bonne réponse :: ce qu'on répond si on la choisit
+ *   - [ ] Mauvaise réponse :: pourquoi ce n'est pas ça
+ *   - [x] Bonne réponse :: pourquoi c'est ça
  *   </div>
  *
- * Avec class="quiz hypothese", toutes les réponses sont acceptées : c'est une
+ * On ne répond qu'une fois : bonne ou mauvaise réponse, l'explication s'affiche
+ * (avec la bonne réponse si on s'est trompé) et on peut continuer.
+ * Avec class="quiz hypothese", il n'y a pas de bonne réponse : c'est une
  * prédiction, on vérifie ensuite par l'expérience.
  *
  * Sans JavaScript, la fiche reste lisible d'un bout à l'autre.
@@ -87,6 +89,62 @@
     "testeur-crayon": (d) => d.sim === "testeur" && d.objet === "crayon",
     "testeur-six": (d) => d.sim === "testeur" && d.testes.length >= 6,
     "testeur-tous": (d) => d.sim === "testeur" && d.testes.length >= 10,
+
+    /* Module 2 */
+    "cc-trouve": (d) => d.sim === "code-couleur" && /Bravo/.test(d.message),
+    "ohm-10ma": (d) => d.sim === "ohm" && d.u > 0 && Math.abs(d.u / d.r - 0.01) <= 0.001,
+    "led-coupe": (d) => d.sim === "led-resistance" && /Stop/.test(d.message),
+    "led-sans-r": (d) => d.sim === "led-resistance" && d.r === 0,
+    "led-protegee-9v": (d) => d.sim === "led-resistance" && d.u === 9 && /protégée/.test(d.message),
+    "sp-500": (d) => d.sim === "serie-parallele" && Math.abs((d.mode === "serie" ? d.r1 + d.r2 : (d.r1 * d.r2) / (d.r1 + d.r2)) - 500) < 1,
+    "sp-320": (d) => d.sim === "serie-parallele" && d.mode === "serie" && d.r1 + d.r2 === 320,
+    "pot-max": (d) => d.sim === "potentiometre" && d.mode === "var" && d.pos >= 95,
+    "pot-1v5": (d) => d.sim === "potentiometre" && d.mode === "div" && Math.abs((4.5 * d.pos) / 100 - 1.5) <= 0.1,
+
+    /* Module 3 */
+    "diode-bloque": (d) => d.sim === "diode" && /bloquant/.test(d.message),
+    "diode-aller-retour": (d, m) => {
+      if (d.sim !== "diode") return false;
+      if (/bloquant/.test(d.message)) m.bloque = true;
+      return !!m.bloque && /passant/.test(d.message);
+    },
+    "seuil-eteinte": (d) => d.sim === "seuil" && /ne pousse pas assez/.test(d.message),
+    "seuil-bleue-juste": (d) => d.sim === "seuil" && d.led === "bleue" && d.u === 3,
+    "calc-verte-5v": (d) => d.sim === "calcul-led" && d.led === "verte" && d.u === 5 && Math.abs(d.i - 0.01) < 1e-6,
+    "detr-vert": (d) => d.sim === "detrompeur" && /retournée/.test(d.message),
+    "rgb-jaune": (d) => d.sim === "rgb" && d.r >= 80 && d.g >= 80 && d.b <= 20,
+    "rgb-blanc": (d) => d.sim === "rgb" && d.r >= 80 && d.g >= 80 && d.b >= 80,
+
+    /* Module 4 */
+    "res-sans-pile": (d) => d.sim === "reservoir" && /Pas de pile, et pourtant/.test(d.message),
+    "res-sous-seuil": (d) => d.sim === "reservoir" && /sous le seuil/.test(d.message),
+    "res-sans-condo": (d) => d.sim === "reservoir" && /Sans condensateur, la LED s'éteint/.test(d.message),
+    "courbe-decharge": (d) => d.sim === "courbe" && d.mode === "led" && d.v > 3,
+    "rc-egalite": (d) => d.sim === "constante-rc" && d.court && d.ra !== d.rb && Math.abs(d.ra * d.ca - d.rb * d.cb) < 1e-6,
+    "cligno-rapide": (d) => d.sim === "clignotant" && /très souvent/.test(d.message),
+    "cligno-lent": (d) => d.sim === "clignotant" && /patience/.test(d.message),
+
+    /* Module 5 */
+    "tr-allume": (d) => d.sim === "transistor" && d.on && d.par === "r",
+    "tr-doigt": (d) => d.sim === "transistor" && d.on && d.par === "doigt",
+    "tr-fil": (d) => d.sim === "transistor" && /Stop/.test(d.message),
+    "gain-entrouvert": (d) => d.sim === "gain" && /entrouvert/.test(d.message),
+    "gain-limite": (d) => d.sim === "gain" && d.beta === 200 && d.rb === 100000 && /saturé/.test(d.message),
+    "veil-nuit": (d) => d.sim === "veilleuse" && /Il fait sombre/.test(d.message),
+    "veil-seuil": (d) => d.sim === "veilleuse" && /au seuil/.test(d.message),
+    "mv-asym": (d) => d.sim === "multivibrateur" && d.c1 !== d.c2,
+    "mv-2x": (d) => d.sim === "multivibrateur" && d.c1 === d.c2 && d.r * d.c1 <= 0.5 * 47000 * 22e-6 * 1.01,
+
+    /* Module 6 */
+    "niv-pico-1": (d) => d.sim === "niveaux" && d.carte === "pico" && /lit un 1/.test(d.message),
+    "niv-floue": (d) => d.sim === "niveaux" && /zone floue/.test(d.message),
+    "niv-stop": (d) => d.sim === "niveaux" && /Stop/.test(d.message),
+    "gpio-high": (d) => d.sim === "gpio" && d.montage === "gnd" && d.high,
+    "gpio-vcc-low": (d) => d.sim === "gpio" && d.montage === "vcc" && !d.high,
+    "lim-stop": (d) => d.sim === "limite-broche" && /Stop/.test(d.message),
+    "lim-pico-parfait": (d) => d.sim === "limite-broche" && d.carte === "pico" && /parfait/.test(d.message),
+    "blink-pas-a-pas": (d) => d.sim === "blink" && !d.joue && d.high,
+    "blink-250": (d) => d.sim === "blink" && d.ms === 250 && d.joue,
   };
 
   const NIVEAUX = [
@@ -132,14 +190,24 @@
 
   /* ---------- Les questions à choix ---------- */
 
-  function preparerQuiz(q, quandReussi) {
+  /*
+   * Une seule réponse par question : bonne ou mauvaise, on explique pourquoi
+   * et on enchaîne. On montre aussi la bonne réponse et son explication.
+   */
+  /* « Oui : c'est ça » → « C'est ça » (on écrit déjà « Bonne réponse ! ») */
+  function sansOui(t) {
+    const r = t.replace(/^(oui|exactement|bravo|bien vu|bien joué)\s*(!|:|\.|,)?\s*/i, "");
+    return r.charAt(0).toUpperCase() + r.slice(1);
+  }
+
+  function preparerQuiz(q, quandRepondu) {
     const ul = q.querySelector("ul");
     if (!ul) return;
     const hypothese = q.classList.contains("hypothese");
     const liste = el("div", "quiz-choix");
     const retour = el("div", "quiz-retour");
     retour.setAttribute("aria-live", "polite");
-    let fini = false;
+    const options = [];
 
     Array.from(ul.children).forEach((li) => {
       const case_ = li.querySelector("input[type=checkbox]");
@@ -149,31 +217,33 @@
       const [texte, explication] = li.innerHTML.split("::");
       const b = el("button", "quiz-option", texte.trim());
       b.type = "button";
-      b.addEventListener("click", () => {
-        if (fini && !hypothese) return;
-        liste.querySelectorAll(".quiz-option").forEach((o) => o.classList.remove("choisi", "faux"));
-        retour.innerHTML = explication ? explication.trim() : "";
-        retour.className = "quiz-retour visible";
-        if (hypothese) {
-          b.classList.add("choisi");
-          retour.classList.add("hypothese");
-          fini = true;
-          quandReussi();
-        } else if (bonne) {
-          b.classList.add("bon");
-          retour.classList.add("bon");
-          liste.querySelectorAll(".quiz-option").forEach((o) => { if (o !== b) o.disabled = true; });
-          fini = true;
-          quandReussi();
-        } else {
-          b.classList.add("faux");
-          retour.classList.add("faux");
-          // l'animation « non » se rejoue à chaque essai
-          void b.offsetWidth;
-        }
-      });
+      options.push({ b, bonne, texte: texte.trim(), explication: (explication || "").trim() });
       liste.appendChild(b);
     });
+
+    options.forEach((o) => o.b.addEventListener("click", () => {
+      if (q.classList.contains("repondu")) return;
+      q.classList.add("repondu");
+      options.forEach((x) => { x.b.disabled = true; });
+      if (hypothese) {
+        o.b.classList.add("choisi");
+        retour.className = "quiz-retour visible hypothese";
+        retour.innerHTML = o.explication;
+      } else if (o.bonne) {
+        o.b.classList.add("bon");
+        retour.className = "quiz-retour visible bon";
+        retour.innerHTML = `<strong>Bonne réponse !</strong> ${sansOui(o.explication)}`;
+      } else {
+        o.b.classList.add("faux");
+        const juste = options.find((x) => x.bonne);
+        if (juste) juste.b.classList.add("bon", "attendu");
+        retour.className = "quiz-retour visible faux";
+        retour.innerHTML = `<strong>Raté !</strong> ${o.explication}` +
+          (juste ? `<span class="quiz-juste">La bonne réponse : <strong>${juste.texte}</strong>. ${sansOui(juste.explication)}</span>` : "");
+      }
+      quandRepondu(o.bonne || hypothese);
+    }));
+
     ul.replaceWith(liste);
     q.appendChild(retour);
     q.classList.add("pret");
@@ -240,6 +310,9 @@
     const bSuivant = nav.querySelector(".parcours-suivant");
     const indice = nav.querySelector(".parcours-indice");
 
+    /* Les bonnes réponses de cette visite, affichées à la fin dans .quiz-score */
+    const score = { total: 0, repondu: 0, bon: 0 };
+
     /* Chaque étape : son défi, ses questions, ses réactions */
     etapes.forEach((etape, k) => {
       etape.dataset.index = k;
@@ -249,7 +322,11 @@
       const quiz = Array.from(etape.querySelectorAll(".quiz"));
       quiz.forEach((q, j) => {
         besoins.add(`quiz${j}`);
-        preparerQuiz(q, () => valider(etape, `quiz${j}`));
+        if (!q.classList.contains("hypothese")) score.total++;
+        preparerQuiz(q, (juste) => {
+          if (!q.classList.contains("hypothese")) { score.repondu++; if (juste) score.bon++; }
+          valider(etape, `quiz${j}`);
+        });
       });
       etape.besoins = besoins;
       etape.faits = new Set();
@@ -398,6 +475,11 @@
       }
       sauver();
       marquerLiens();
+      const cible = etapeFin.querySelector(".quiz-score");
+      if (cible) {
+        cible.hidden = !score.repondu;
+        cible.textContent = `Tu as trouvé ${score.bon} bonne${score.bon > 1 ? "s" : ""} réponse${score.bon > 1 ? "s" : ""} sur ${score.repondu} question${score.repondu > 1 ? "s" : ""}.`;
+      }
       if (premiereFois) confettis(etapeFin);
     }
 

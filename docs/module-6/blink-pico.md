@@ -9,6 +9,33 @@
 **Dans cette fiche, tu vas** faire clignoter une LED avec une Raspberry Pi Pico, en
 **MicroPython**, et retrouver chaque idée de la fiche précédente.
 
+<div class="parcours" data-fiche="6.5" data-module="6" markdown>
+
+<div class="etape" data-titre="Même idée, autre langage" markdown>
+
+<div class="bulle hase" markdown>
+![La hase prépare le matériel](../assets/mascottes/hase-materiel.webp)
+
+**La hase** : à mon tour de programmer ! Avec la Pico, on écrit en **Python**. Il paraît qu'il compte en secondes, pas en millisecondes.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard perplexe](../assets/mascottes/renard-perplexe.webp)
+
+**Le renard** : alors pour attendre une demi-seconde, j'écris `time.sleep(500)` comme avec l'Arduino ?
+</div>
+
+<div class="quiz hypothese" markdown>
+**Pour attendre une demi-seconde en Python, on écrit…**
+
+- [ ] time.sleep(500) :: C'est l'idée du renard. On regarde !
+- [ ] time.sleep(0.5) :: On regarde !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Une **Raspberry Pi Pico** (ou Pico W, Pico 2), **avec ses broches soudées**,
       et un câble micro-USB qui transporte les données (pas seulement la charge)
@@ -21,11 +48,9 @@
     - La Pico fonctionne en **3,3 V** : jamais de 5 V sur ses broches.
     - 330 Ω avec une LED rouge, c'est environ 4,5 mA : parfait pour une broche de Pico.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 8 ans"
-    Même idée qu'avec l'Arduino, autre carte, autre langage. Le langage s'appelle
-    **Python** : il ressemble presque à de l'anglais.
+<div class="etape" data-titre="Le circuit, MicroPython et le programme" markdown>
 
 **Le circuit** (carte débranchée)
 
@@ -65,13 +90,44 @@
 9. Pour que le programme démarre tout seul, même sans ordinateur : *Fichier →
    Enregistrer sous… → Raspberry Pi Pico*, et nomme-le **`main.py`**.
 
+<div class="bulle renard" markdown>
+![Le renard embêté](../assets/mascottes/renard-oups.webp)
+
+**Le renard** : j'avais écrit `time.sleep(500)`… ma LED est restée allumée plus de huit minutes ! En Python, c'est des secondes : 0,5.
+</div>
+
+</div>
+
+<div class="etape" data-titre="À toi de régler le rythme" data-defi="blink-250" markdown>
+
+<div class="defi" markdown>
+**Défi** : règle l'attente sur **250 ms** et lance le programme.
+</div>
+
 <div class="sim" data-sim="blink" data-carte="pico"></div>
 
-## Je comprends
+<div class="reussite" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    Le programme Python dit exactement la même chose que le programme Arduino, avec
-    d'autres mots.
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : deux fois plus vite ! Arduino ou Pico, C ou Python : c'est la même idée. Une broche qu'on bascule, et une attente.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
+
+**Le renard** : on a réussi le Blink sur les deux cartes. Le parcours touche à sa fin !
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="Les mêmes ordres, d'autres mots" data-niveau="2" markdown>
+
+Le programme Python dit exactement la même chose que le programme Arduino, avec
+d'autres mots.
 
 | Python (Pico) | Arduino | Ce qui se passe dans le circuit |
 |---|---|---|
@@ -92,10 +148,9 @@ par `Pin("LED", Pin.OUT)` : c'est elle qui clignote, sans aucun fil ! Ça marche
 la Pico, la Pico W et la Pico 2.
 </div>
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    Interprété ou compilé, et un clignotement qui ne bloque pas.
+<div class="etape" data-titre="Python, la Pico et la suite" data-niveau="3" markdown>
 
 **Compilé ou interprété ?** Sur Arduino, le programme C++ est **compilé** sur
 l'ordinateur : traduit une bonne fois en instructions de la puce, puis envoyé. Sur la
@@ -131,19 +186,43 @@ Timer(period=500, mode=Timer.PERIODIC, callback=basculer)
 versions récentes de MicroPython. Mais avec la bonne résistance, on n'en a pas
 besoin.
 
-## Défi
+</div>
 
-1. Comment faire clignoter la LED deux fois plus vite ?
-2. Que se passe-t-il si on oublie les espaces devant `led.value(1)` ?
-3. Écris un programme qui allume la LED 0,1 s toutes les 2 secondes.
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. `time.sleep(0.25)` aux deux endroits.
-    2. Python affiche une **erreur** (`IndentationError`) : il ne sait plus quelles
-       lignes sont dans la boucle.
-    3. Dans la boucle : `led.value(1)`, `time.sleep(0.1)`, `led.value(0)`,
-       `time.sleep(1.9)`.
+<div class="quiz" markdown>
+**Que se passe-t-il si on oublie les espaces devant `led.value(1)` ?**
 
----
+- [x] Python affiche une erreur :: Une IndentationError : il ne sait plus quelles lignes sont dans la boucle.
+- [ ] Rien, les espaces ne comptent pas :: En Python, les espaces comptent : ils disent ce qui est dans la boucle.
+</div>
 
-**Fiche suivante** : [Bilan du module 6](bilan.md)
+<div class="quiz" markdown>
+**Pour allumer la LED 0,1 s toutes les 2 secondes, on écrit…**
+
+- [x] sleep(0.1) allumée, puis sleep(1.9) éteinte :: 0,1 + 1,9 = 2 secondes par tour.
+- [ ] sleep(0.1) allumée, puis sleep(2) éteinte :: Presque : le tour durerait 2,1 s. Il faut 1,9 s éteinte.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle hase" markdown>
+![La hase content](../assets/mascottes/hase-content.webp)
+
+**La hase** : il ne reste plus que le bilan final, avec un feu tricolore à fabriquer. Et le dernier badge !
+</div>
+
+[Suite : Bilan du module 6 →](bilan.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

@@ -8,7 +8,15 @@ Bravo ! Tu maîtrises la brique de base de toute l'électronique moderne. Avec u
 transistor, un petit courant commande un gros : c'est ce qui permet à un
 microcontrôleur de piloter le monde réel.
 
-## Ce qu'il faut retenir
+<div class="parcours" data-fiche="5.bilan" data-module="5" data-badge="Chefs d'orchestre du transistor" markdown>
+
+<div class="etape" data-titre="Ce qu'on a découvert ensemble" markdown>
+
+<div class="bulle hase" markdown>
+![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
+
+**La hase** : on relit nos notes sur le transistor avant le quiz ?
+</div>
 
 - Un transistor NPN a trois pattes : **base**, **collecteur**, **émetteur**. L'ordre
   dépend du modèle !
@@ -22,26 +30,67 @@ microcontrôleur de piloter le monde réel.
 - Deux transistors et deux condensateurs croisés forment un **multivibrateur** :
   un clignotant sans programme, de période \(T \approx 1{,}4\,RC\).
 
-## Le quiz
+<div class="bulle renard" markdown>
+![Le renard fier](../assets/mascottes/renard-fier.webp)
 
-1. Par quelle patte arrive le petit courant de commande ?
-2. Pourquoi faut-il une résistance sur la base ?
-3. Un transistor de gain 200 reçoit 0,05 mA dans sa base. Quel courant maximal
-   peut-il laisser passer ?
-4. La résistance d'une photorésistance augmente-t-elle ou diminue-t-elle dans le noir ?
-5. Dans le multivibrateur, quels composants fixent le rythme ?
-6. Pourquoi le multivibrateur est-il alimenté en 4,5 V et pas en 9 V ?
+**Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Même mon doigt peut allumer une LED !
+</div>
 
-??? question "Réponses"
-    1. La **base**.
-    2. Parce que la base se comporte comme une diode : sans résistance, le courant n'y
-       serait pas limité, et le transistor grillerait.
-    3. \(200 \times 0{,}05 = 10\) mA.
-    4. Elle **augmente** (jusqu'à 1 MΩ environ).
-    5. Les **résistances de base** et les **condensateurs** : \(T \approx 1{,}4\,RC\).
-    6. Pour ne pas dépasser les 6 V que supporte la base en inverse : on n'abîme rien.
+</div>
 
-## Mini-projet : la minuterie qui coupe net
+<div class="etape" data-titre="Le quiz, première manche" markdown>
+
+<div class="quiz" markdown>
+**1. Par quelle patte arrive le petit courant de commande ?**
+
+- [x] La base :: C'est le bouton magique du transistor.
+- [ ] Le collecteur :: Le collecteur est sur le chemin de la LED. La commande arrive par la base.
+- [ ] L'émetteur :: L'émetteur va au −. La commande arrive par la base.
+</div>
+
+<div class="quiz" markdown>
+**2. Pourquoi faut-il une résistance sur la base ?**
+
+- [x] Sinon le courant de base ne serait pas limité et le transistor grillerait :: La base se comporte comme une diode : il lui faut une résistance, comme une LED.
+- [ ] Pour que la LED brille plus :: Elle protège le transistor : sans elle, le courant de base ne serait pas limité.
+</div>
+
+<div class="quiz" markdown>
+**3. Un transistor de gain 200 reçoit 0,05 mA dans sa base. Quel courant maximal peut-il laisser passer ?**
+
+- [x] 10 mA :: 200 × 0,05 = 10 mA.
+- [ ] 200 mA :: 200 × 0,05 mA = 10 mA.
+- [ ] 0,25 mA :: On multiplie : 200 × 0,05 = 10 mA.
+</div>
+
+</div>
+
+<div class="etape" data-titre="Le quiz, deuxième manche" markdown>
+
+<div class="quiz" markdown>
+**4. Dans le noir, la résistance d'une photorésistance…**
+
+- [x] Augmente :: Elle peut monter jusqu'à 1 MΩ environ.
+- [ ] Diminue :: C'est l'inverse : elle augmente dans le noir.
+</div>
+
+<div class="quiz" markdown>
+**5. Dans le multivibrateur, quels composants fixent le rythme ?**
+
+- [x] Les résistances de base et les condensateurs :: Le rythme dépend de R × C (T ≈ 1,4 RC).
+- [ ] Les LED :: Les LED ne font qu'afficher : le rythme vient de R × C.
+</div>
+
+<div class="quiz" markdown>
+**6. Pourquoi le multivibrateur est-il alimenté en 4,5 V et pas en 9 V ?**
+
+- [x] Pour ne pas dépasser ce que supporte la base en inverse :: Environ 6 V : à 9 V, on risquerait d'abîmer les transistors. On n'abîme rien !
+- [ ] Parce que les LED ne supportent pas 9 V :: Avec la bonne résistance, une LED supporte 9 V. Ici, c'est la base des transistors qu'on protège.
+</div>
+
+</div>
+
+<div class="etape" data-titre="Mini-projet : la minuterie qui coupe net" markdown>
 
 !!! decouvre "Le défi"
     Au module 4, la veilleuse faiblissait doucement. Fabrique une veilleuse qui reste
@@ -67,8 +116,43 @@ fournit que le petit courant de base !
     sur la base du second) : le gain est multiplié, le condensateur se vide encore
     plus lentement, et l'extinction est encore plus nette.
 
-## Et la suite ?
+<div class="bulle renard" markdown>
+![Le renard chronomètre](../assets/mascottes/renard-chrono.webp)
 
-Au [module 6](../module-6/index.md), dernière étape : l'**Arduino** et la **Raspberry
-Pi Pico**. Tu vas voir que tout ce que tu as appris (tension, résistance, LED,
-transistor) se retrouve dans le célèbre programme *Blink*.
+**Le renard** : ma minuterie coupe net au bout de 20 secondes, pas tout doucement comme la veilleuse du module 4 !
+</div>
+
+<div class="bulle hase" markdown>
+![La hase ravi](../assets/mascottes/hase-eureka.webp)
+
+**La hase** : c'est le transistor : tant que le condensateur pousse assez sur la base, il reste ouvert en grand. Puis il se ferme d'un coup.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Module 5 réussi !" markdown>
+
+<div class="badge-gagne" markdown>
+![Le renard et la hase](../assets/mascottes/duo-atelier.webp)
+Badge « Chefs d'orchestre du transistor »
+</div>
+
+<span class="quiz-score" hidden></span>
+
+<div class="bulle hase" markdown>
+![La hase fière](../assets/mascottes/hase-fiere.webp)
+
+**La hase** : le transistor, c'est l'interrupteur commandé. Avec lui, on a fabriqué une veilleuse automatique et un clignotant.
+</div>
+
+<div class="bulle renard" markdown>
+![Le renard tient la carte](../assets/mascottes/renard-carte.webp)
+
+**Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Et je parie qu'il y a des transistors dedans !
+</div>
+
+[Module 6 : vers le microcontrôleur →](../module-6/index.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>

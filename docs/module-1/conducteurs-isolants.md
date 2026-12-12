@@ -171,9 +171,9 @@ pinces crocodiles ont souvent un capuchon en plastique pour la même raison.
 <div class="quiz" markdown>
 **Pourquoi les poignées des tournevis d'électricien sont-elles en plastique ?**
 
-- [ ] Parce que c'est moins cher :: Peut-être, mais ce n'est pas la vraie raison. Réessaie !
+- [ ] Parce que c'est moins cher :: Peut-être, mais ce n'est pas la vraie raison.
 - [x] Parce que le plastique est un isolant :: Oui : il protège la main de l'électricien.
-- [ ] Pour qu'ils soient plus légers :: Ce n'est pas la raison principale. Réessaie !
+- [ ] Pour qu'ils soient plus légers :: Ce n'est pas la raison principale.
 </div>
 
 </div>
@@ -228,16 +228,16 @@ dangereux ou non.**
 <div class="quiz" markdown>
 **Avec quel objet de la cuisine peut-on remplacer le fil perdu ?**
 
-- [ ] Une paille en plastique :: Le plastique est un isolant : l'ampoule resterait éteinte. Réessaie !
+- [ ] Une paille en plastique :: Le plastique est un isolant : l'ampoule resterait éteinte.
 - [x] Une fourchette en métal :: Oui ! Posée pour toucher les deux contacts, elle ferme la boucle comme un fil.
-- [ ] Un torchon sec :: Le tissu sec est un isolant. Réessaie !
+- [ ] Un torchon sec :: Le tissu sec est un isolant.
 </div>
 
 <div class="quiz" markdown>
 **Une pièce de 1 centime et une pièce de 2 euros : lesquelles sont conductrices ?**
 
-- [ ] Seulement la pièce de 2 euros :: Elles sont pourtant toutes les deux en métal. Réessaie !
-- [ ] Aucune des deux :: Elles sont en métal, et le métal conduit. Réessaie !
+- [ ] Seulement la pièce de 2 euros :: Elles sont pourtant toutes les deux en métal.
+- [ ] Aucune des deux :: Elles sont en métal, et le métal conduit.
 - [x] Les deux :: Oui : elles sont en métal, l'ampoule s'allume avec chacune.
 </div>
 

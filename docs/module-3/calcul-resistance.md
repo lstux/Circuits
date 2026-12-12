@@ -10,6 +10,33 @@
 quelle LED** sur **n'importe quelle pile**. C'est exactement le calcul qu'on fera au
 module 6 pour l'Arduino et la Pico.
 
+<div class="parcours" data-fiche="3.3" data-module="3" markdown>
+
+<div class="etape" data-titre="Quelle résistance choisir ?" markdown>
+
+<div class="bulle renard" markdown>
+![Le renard content](../assets/mascottes/renard-content.webp)
+
+**Le renard** : au module 2, on prenait toujours une 220 Ω. Ça marchait, alors je garde la 220 Ω pour toutes les LED, quelle que soit la pile.
+</div>
+
+<div class="bulle hase" markdown>
+![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
+
+**La hase** : mais maintenant on sait que chaque couleur a son seuil. La même résistance ne peut pas donner le même courant pour toutes… J'ai trouvé une recette en trois étapes.
+</div>
+
+<div class="quiz hypothese" markdown>
+**Pour une LED bleue et une LED rouge sur la même pile, il faut…**
+
+- [ ] La même résistance :: C'est l'idée du renard. On calcule !
+- [ ] Une résistance différente :: On calcule !
+</div>
+
+</div>
+
+<div class="etape" data-titre="On prépare le matériel" markdown>
+
 !!! materiel "Matériel"
     - [ ] Une LED rouge et une LED jaune ou verte
     - [ ] Des résistances : 150 Ω, 220 Ω, 330 Ω, 470 Ω
@@ -21,11 +48,9 @@ module 6 pour l'Arduino et la Pico.
       **juste au-dessus**, jamais en dessous.
     - Pour mesurer le courant, multimètre en **mA⎓**, en série, comme à la fiche 2.2.
 
-## Je découvre
+</div>
 
-!!! decouvre "Je découvre · dès 10 ans"
-    La recette tient en trois étapes. On va la suivre pour une LED rouge sur la pile
-    plate, puis vérifier avec le multimètre.
+<div class="etape" data-titre="La recette" markdown>
 
 **La recette**
 
@@ -43,13 +68,38 @@ module 6 pour l'Arduino et la Pico.
 8. Mesure le courant avec le multimètre en série (mA⎓). Tu devrais trouver autour de
    **8 mA**. Le calcul marche !
 
+</div>
+
+<div class="etape" data-titre="À toi de calculer" data-defi="calc-verte-5v" markdown>
+
+<div class="defi" markdown>
+**Défi** : avec le calculateur, trouve la résistance pour une LED **verte** sur **5 V** à **10 mA**.
+</div>
+
 <div class="sim" data-sim="calcul-led"></div>
 
-## Je comprends
+<div class="reussite" markdown>
 
-!!! comprends "Je comprends · dès 10 ans"
-    La pile pousse, la LED garde sa part, et **la résistance prend tout le reste**.
-    En choisissant la résistance, on choisit le courant.
+<div class="bulle renard" markdown>
+![Le renard ravi](../assets/mascottes/renard-eureka.webp)
+
+**Le renard** : 330 Ω pour la rouge, et moins pour la verte sur la même pile : la verte garde plus de tension pour elle, il en reste moins pour la résistance.
+</div>
+
+<div class="bulle hase" markdown>
+![La hase fière](../assets/mascottes/hase-fiere.webp)
+
+**La hase** : la recette marche à tous les coups : pile − seuil, divisé par le courant voulu.
+</div>
+
+</div>
+
+</div>
+
+<div class="etape" data-titre="La résistance prend le reste" data-niveau="2" markdown>
+
+La pile pousse, la LED garde sa part, et **la résistance prend tout le reste**.
+En choisissant la résistance, on choisit le courant.
 
 Imagine que la tension de la pile est un gâteau à partager entre la LED et la
 résistance. La LED prend toujours **la même part** (sa tension de seuil). La résistance
@@ -60,10 +110,9 @@ Pourquoi arrondir **au-dessus** ? Une résistance un peu plus grande donne un co
 peu plus petit : la LED brille un poil moins, mais elle est en sécurité. L'inverse
 pourrait la fatiguer.
 
-## Pour aller plus loin
+</div>
 
-!!! loin "Pour aller plus loin · ados et adultes"
-    La formule générale, les cas de l'Arduino et de la Pico, et la puissance.
+<div class="etape" data-titre="Puissance et marges" data-niveau="3" markdown>
 
 **La formule**, à connaître par cœur :
 
@@ -97,21 +146,44 @@ pour une résistance de ¼ W.
 **Les LED modernes sont très efficaces** : beaucoup brillent déjà nettement à 2 ou
 5 mA. Pas besoin de pousser jusqu'à 20 mA pour un simple témoin lumineux.
 
-## Défi
+</div>
 
-1. LED rouge sur 2 piles AA (3 V), 10 mA voulus : quelle résistance ?
-2. LED jaune (2 V) sur la pile plate (4,5 V), 15 mA voulus : quelle résistance ? Quelle
-   valeur normalisée ?
-3. Pourquoi est-ce difficile d'allumer une LED blanche avec une seule pile AA, même avec
-   une petite résistance ?
+<div class="etape" data-titre="Dernière énigme" markdown>
 
-??? question "Réponses"
-    1. \((3 - 1{,}8) / 0{,}01 = 120\ \Omega\) : on prend **120 Ω** (c'est une valeur
-       normalisée).
-    2. \((4{,}5 - 2) / 0{,}015 \approx 167\ \Omega\) : on prend **180 Ω**.
-    3. 1,5 V est sous le seuil de la LED blanche (environ 3 V) : même sans résistance, la
-       pile ne pousse pas assez fort. Aucune résistance ne peut **ajouter** de la tension.
+<div class="quiz" markdown>
+**LED rouge (1,8 V) sur 2 piles AA (3 V), 10 mA voulus : quelle résistance ?**
 
----
+- [x] 120 Ω :: (3 − 1,8) ÷ 0,01 = 120 Ω, et c'est une valeur normalisée.
+- [ ] 300 Ω :: On a oublié d'enlever la part de la LED : (3 − 1,8) ÷ 0,01 = 120 Ω.
+- [ ] 180 Ω :: (3 − 1,8) ÷ 0,01 = 120 Ω.
+</div>
 
-**Fiche suivante** : [3.4 · Le détrompeur de polarité](detrompeur.md)
+<div class="quiz" markdown>
+**Pourquoi ne peut-on pas allumer une LED blanche avec une seule pile AA ?**
+
+- [x] 1,5 V est sous son seuil (environ 3 V) :: Même sans résistance, la pile ne pousse pas assez fort. Une résistance ne peut pas ajouter de tension.
+- [ ] Il faudrait une plus petite résistance :: Aucune résistance ne peut ajouter de la tension : 1,5 V reste sous le seuil.
+</div>
+
+</div>
+
+<div class="etape fin" data-titre="Fiche réussie !" markdown>
+
+<div class="duo-mascottes" markdown>
+![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![La hase applaudit](../assets/mascottes/hase-bravo.webp)
+</div>
+
+**Bravo, l'équipe !**
+
+<div class="bulle renard" markdown>
+![Le renard tient une pile](../assets/mascottes/renard-pile.webp)
+
+**Le renard** : j'ai une idée d'invention : un appareil qui dit tout de suite dans quel sens est une pile. Avec deux LED !
+</div>
+
+[Suite : 3.4 · Le détrompeur de polarité →](detrompeur.md){ .md-button .md-button--primary }
+
+</div>
+
+</div>
