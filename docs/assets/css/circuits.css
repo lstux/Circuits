@@ -184,6 +184,32 @@
   .md-typeset .bulle > p:first-child { flex-basis: 4.2rem; }
 }
 
+/* Une scène du duo (accueil, bilans, module 6) */
+.md-typeset .duo-scene { text-align: center; margin: 1rem 0; }
+.md-typeset .duo-scene img { width: 100%; max-width: 24rem; }
+
+/* La hase dans les encadrés Matériel et Sécurité */
+.md-typeset .admonition.materiel,
+.md-typeset .admonition.danger { position: relative; min-height: 7rem; padding-right: 6rem; }
+.md-typeset .admonition.materiel > .admonition-title,
+.md-typeset .admonition.danger > .admonition-title { margin-right: -6rem; }
+.md-typeset .admonition.materiel::after,
+.md-typeset .admonition.danger::after {
+  content: ""; position: absolute; right: .4rem; bottom: .2rem;
+  width: 5rem; height: 5rem;
+  background: no-repeat bottom right / contain;
+}
+.md-typeset .admonition.materiel::after { background-image: url("../mascottes/hase-materiel.webp"); }
+.md-typeset .admonition.danger::after { background-image: url("../mascottes/hase-lunettes.webp"); }
+@media screen and (max-width: 30em) {
+  .md-typeset .admonition.materiel,
+  .md-typeset .admonition.danger { padding-right: .6rem; min-height: 0; }
+  .md-typeset .admonition.materiel > .admonition-title,
+  .md-typeset .admonition.danger > .admonition-title { margin-right: -.6rem; padding-right: 3.6rem; }
+  .md-typeset .admonition.materiel::after,
+  .md-typeset .admonition.danger::after { top: -.9rem; bottom: auto; right: .2rem; width: 3.4rem; height: 3.4rem; background-position: top right; }
+}
+
 /* Le duo des mascottes, en tête de module ou de bilan */
 .md-typeset .duo-mascottes { display: flex; justify-content: center; gap: .5rem; margin: 1rem 0; }
 .md-typeset .duo-mascottes img { width: 8rem; }

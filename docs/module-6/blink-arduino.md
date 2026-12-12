@@ -79,7 +79,7 @@ module 5. Mais pour changer le rythme, plus besoin de changer de condensateur : 
 change **un nombre** dans le programme.
 
 <div class="bulle renard" markdown>
-![Le renard applaudit](../assets/mascottes/renard-bravo.webp)
+![Le renard tape sur son ordinateur](../assets/mascottes/renard-ordi.webp)
 
 **Le renard** : essaie `delay(100)` à la place de `delay(500)`, puis `delay(2000)`.
 Et pour un clignotement de phare, essaie 100 ms allumée et 900 ms éteinte. À toi de

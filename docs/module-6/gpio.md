@@ -67,7 +67,7 @@ La LED peut donc être branchée de deux façons :
   rejoindre le −.
 
 <div class="bulle renard" markdown>
-![Le renard explique](../assets/mascottes/renard-console.webp)
+![Le renard regarde une carte microcontrôleur](../assets/mascottes/renard-carte.webp)
 
 **Le renard** : ces transistors sont des milliers de fois plus petits que nos BC547.
 Une Pico en contient des **millions**, presque tous pour faire des calculs. Mais le

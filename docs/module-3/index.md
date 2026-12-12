@@ -6,7 +6,7 @@ magiques : les **diodes**, qui ne laissent passer le courant que dans un sens, e
 **LED**, des diodes qui font de la lumière.
 
 <div class="bulle hase" markdown>
-![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+![La hase, perplexe](../assets/mascottes/hase-perplexe.webp)
 
 **La hase** : une LED ne s'allume que dans un sens… Pourquoi ? C'est le mystère de ce module. Indice : c'est une **diode** !
 </div>

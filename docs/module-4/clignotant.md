@@ -62,7 +62,7 @@ Et quand la LED clignotante coupe le courant, la LED normale branchée en série
 s'éteint aussi : elle clignote au même rythme !
 
 <div class="bulle renard" markdown>
-![Le renard explique](../assets/mascottes/renard-console.webp)
+![Le renard tient une plaque d'essai avec une LED](../assets/mascottes/renard-plaque.webp)
 
 **Le renard** : il nous manque juste une chose pour fabriquer nous-mêmes un vrai
 clignotant : un **interrupteur commandé par l'électricité**. C'est le **transistor**,

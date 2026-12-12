@@ -6,7 +6,7 @@ nouveau composant : le **condensateur**, un petit réservoir d'électricité qui
 remplit et se vide.
 
 <div class="bulle renard" markdown>
-![Le renard, tout content](../assets/mascottes/renard-content.webp)
+![Le renard dit bonjour](../assets/mascottes/renard-salut.webp)
 
 **Le renard** : à la fin de ce module, on aura une LED qui s'éteint **toute seule,
 doucement**, comme une veilleuse. Et on comprendra comment fabriquer un clignotant

@@ -117,7 +117,7 @@ deux punaises (ou attaches parisiennes), un trombone et un morceau de carton.
 </div>
 
 <div class="bulle hase" markdown>
-![La hase réfléchit](../assets/mascottes/hase-reflechit.webp)
+![La hase, perplexe](../assets/mascottes/hase-perplexe.webp)
 
 **La hase** : ton trombone est tout coloré… Il ne serait pas recouvert de plastique, par hasard ? On sort le multimètre !
 </div>
@@ -133,7 +133,7 @@ deux punaises (ou attaches parisiennes), un trombone et un morceau de carton.
 <div class="etape fin" data-titre="Module 1 réussi !" markdown>
 
 <div class="badge-gagne" markdown>
-![Le renard et la hase](../assets/mascottes/duo.webp)
+![Le renard et la hase se tapent dans la main](../assets/mascottes/duo-tope.webp)
 Badge « Apprentis électriciens »
 </div>
 
