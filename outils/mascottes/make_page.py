@@ -181,17 +181,141 @@ CARDS = [
     },
 ]
 
+GAG = ("The tone is a gentle slapstick gag for children: a tiny comic puff of grey smoke, never fire, never flames, never sparks "
+       "flying at the characters, nobody is hurt, nobody is scared. Think of a classic cartoon where the hero ends up with frizzy fur "
+       "and a sheepish grin. ")
+SCENE = "Create ONE illustration in landscape 3:2 format (1536x1024 pixels), the characters seen from the waist up, with nothing else around them. "
+
+
+def gag(texte, seul=False):
+    persos = [FOX] if seul else [FOX, HARE.replace('never cut by the edge of a cell', 'never cut by the edge of the image')]
+    return '\n\n'.join(["Same characters and same style as the reference sheet (if this is a new conversation, the reference sheet is attached)."]
+                         + persos + [SCENE + texte, GAG, BG, STYLE])
+
+
+GAGS = [
+    {
+        'id': 'I', 'who': 'renard', 'title': 'Gag · l\'ampoule en 9 V',
+        'section': 'Les gags du renard et de la hase',
+        'sectionNote': "Dans l'histoire, le renard grille parfois quelque chose (jamais le lecteur : les simulateurs coupent toujours). "
+                       "Ces scènes s'affichent dans la bulle du renard, au moment où il fait la bêtise. Même conversation que les poses, ou une nouvelle avec la référence jointe. I à N : les fiches. O à S : le bac à sable.",
+        'files': ['gag-ampoule'],
+        'uses': [['gag-ampoule', "Fiche 1.2 (Tension et courant) : il essaie la pile de 9 V sur l'ampoule de 3,5 V."]],
+        'attach': True,
+        'prompt': gag("The fox alone. He holds up a small flashlight bulb in its screw socket connected by two crocodile-clip wires to a square 9-volt battery (no writing). "
+                      "The bulb is dark and blackened inside, its thin filament visibly broken, a tiny curl of grey smoke rising from it. The fox's face fur is a "
+                      "little frizzy, his eyes are squeezed into a sheepish wince and he shows an embarrassed toothy grin, ears slightly down.", seul=True),
+        'check': "Une petite ampoule de lampe de poche (pas une grosse ampoule de maison). Pile carrée sans inscription. Fumée minuscule, pas de feu. Il a l'air penaud, pas blessé.",
+    },
+    {
+        'id': 'J', 'who': 'duo', 'title': 'Gag · le fusible du multimètre',
+        'files': ['gag-fusible'],
+        'uses': [['gag-fusible', "Fiche 1.3 (Le multimètre) : il met le sélecteur sur A avec les pointes sur la pile, le fusible grille, la hase en rachète un."]],
+        'attach': False,
+        'prompt': gag("The fox, on the left, holds " + OBJ['multi'].replace('blank grey screen (no digits)', 'dark blank screen') + ", with a tiny puff of grey smoke "
+                      "coming out of the back of the multimeter; his ears are down and he grins with embarrassment. The hare, on the right, holds out to him a tiny "
+                      "glass tube fuse between two fingers with one paw, and an open little coin purse in the other, with a fond, slightly exasperated smile, "
+                      "one eyebrow raised, as if saying \"again?\"."),
+        'check': "Le multimètre sans marque ni chiffres. Le petit fusible (tube de verre) visible dans la patte de la hase. Elle est amusée, pas fâchée. Oreilles de la hase entières, pas de cils.",
+    },
+    {
+        'id': 'K', 'who': 'duo', 'title': 'Gag · la LED sans résistance',
+        'files': ['gag-led'],
+        'uses': [['gag-led', "Fiche 2.3 (LED et résistance) : il branche la LED sans résistance, *pop*, elle sent le caramel brûlé."]],
+        'attach': False,
+        'prompt': gag("The fox, on the left, holds a red LED directly against the two terminals of a flat 4.5-volt battery (no writing), with no resistor. "
+                      "A small comic \"pop\" puff of grey smoke bursts from the LED, which is now dark and slightly blackened. The fox's whiskers and the fur "
+                      "on top of his head stick up, his eyes are wide in surprise. The hare, on the right, pinches her nose with one paw because of the burnt "
+                      "smell and holds up a resistor with coloured stripes in the other paw, as if saying \"you forgot this!\"."),
+        'check': "Pas de résistance entre la LED et la pile côté renard, une résistance à rayures dans la patte de la hase. Pas de texte, pas d'onomatopée écrite.",
+    },
+    {
+        'id': 'L', 'who': 'renard', 'title': 'Gag · le transistor brûlant',
+        'files': ['gag-transistor'],
+        'uses': [['gag-transistor', "Fiche 5.1 (Le transistor) : il relie la base au + avec un fil direct, le transistor devient brûlant."]],
+        'attach': False,
+        'prompt': gag("The fox alone. He holds a tiny black half-cylinder transistor with three thin metal legs at arm's length between two fingertips, "
+                      "blowing on it with puffed cheeks because it is too hot; three little wavy heat lines and a thin wisp of steam rise from it. "
+                      "His other paw shakes in the air as if he just burnt his fingertips a little. Comic expression, one eye closed.", seul=True),
+        'check': "Le transistor : petit demi-cylindre noir à trois pattes, sans inscription. Lignes de chaleur discrètes, pas de feu.",
+    },
+    {
+        'id': 'M', 'who': 'duo', 'title': 'Gag · la Pico en 5 V',
+        'files': ['gag-pico'],
+        'uses': [['gag-pico', "Fiche 6.1 (Les niveaux logiques) : il envoie 5 V sur une broche de Pico, petit nuage de fumée."]],
+        'attach': False,
+        'prompt': gag("The fox, on the left, holds " + OBJ['board'].replace('one tiny glowing LED', 'its tiny LED switched off') + ", with a small grey cloud of "
+                      "smoke above it; a red wire still dangles from one of its pins. He looks at the board with a guilty, apologetic grin. The hare, on the "
+                      "right, has both paws on her cheeks and her mouth open in a round \"oh no!\", both long ears straight up."),
+        'check': "La carte sans inscription ni logo. Petit nuage, pas de flammes. La hase surprise, pas en colère. Oreilles entières.",
+    },
+    {
+        'id': 'N', 'who': 'renard', 'title': 'Gag · le record de composants grillés',
+        'files': ['gag-record'],
+        'uses': [['gag-record', "Fiche 6.3 (La résistance reste indispensable) : la LED et la broche grillent d'un coup, « record battu »."]],
+        'attach': False,
+        'prompt': gag("The fox alone, his face fur frizzy and a little smudged with grey soot, a few hairs sticking up on his head. He proudly but sheepishly "
+                      "holds up a small gold trophy cup in one paw (no writing) and, in the other, a blackened red LED with a tiny wisp of smoke. He grins, "
+                      "showing his teeth, as if he just won the prize for the most burnt components.", seul=True),
+        'check': "Coupe sans inscription. Suie légère et drôle, pas de brûlure. Le renard rit de lui-même.",
+    },
+]
+
+BUSTE = ("Create ONE bust portrait in square format (1024x1024 pixels): head and chest, cut at mid-chest with a soft rounded bottom edge, "
+         "exactly the framing, proportions and line width of the busts in part 2 of the reference sheet, the character turned slightly towards "
+         "the RIGHT (three-quarter view), with a clear empty margin all around (ears complete). ")
+
+
+def buste(qui, texte):
+    perso = FOX if qui == 'renard' else HARE.replace('never cut by the edge of a cell', 'never cut by the edge of the image')
+    return '\n\n'.join(["Same characters and same style as the reference sheet (if this is a new conversation, the reference sheet is attached).",
+                         perso, BUSTE + texte, GAG, BG, STYLE])
+
+
+BAC = "Bac à sable (le simulateur libre) : "
+GAGS += [
+    {'id': 'O', 'who': 'renard', 'title': 'Gag · le renard plein de suie', 'files': ['renard-suie'],
+     'uses': [['renard-suie', BAC + "après une bêtise qui fait de la fumée. Servira aussi ailleurs quand il grille quelque chose."]], 'attach': False,
+     'prompt': buste('renard', "THE FOX: his face and ears are covered in black soot after a small comic puff, his fur frizzy and sticking up, a little puff of "
+                     "grey smoke rising from the top of his head. He blinks with a sheepish, embarrassed grin: he knows he made a mistake but finds it funny."),
+     'check': "Suie comique, pas de brûlure. Sweat bleu visible. Différent du gag N : pas de coupe, juste la tête noircie."},
+    {'id': 'P', 'who': 'hase', 'title': 'Gag · la hase chasse la fumée', 'files': ['hase-fumee'],
+     'uses': [['hase-fumee', BAC + "quand un composant fume."]], 'attach': False,
+     'prompt': buste('hase', "THE HARE: she waves one paw in front of her face to chase away a small cloud of grey smoke, coughing lightly, eyes half closed, "
+                     "with an amused \"oh no, again\" expression. Her safety glasses are pushed up on her forehead, between her ears."),
+     'check': "Lunettes de protection sur le front. Elle s'amuse, elle ne gronde pas. Oreilles entières, pas de cils."},
+    {'id': 'Q', 'who': 'renard', 'title': 'Gag · la pile brûlante', 'files': ['renard-doigts'],
+     'uses': [['renard-doigts', BAC + "le court-circuit de la pile."]], 'attach': False,
+     'prompt': buste('renard', "THE FOX: he has just touched a battery that got hot: he blows on his fingertips with puffed cheeks, eyes squeezed, while his other "
+                     "paw holds a cylindrical AA battery (no writing) with small comic wavy heat lines. Funny, not painful."),
+     'check': "Une pile (pas un transistor : c'est la différence avec le gag L). Pile sans inscription."},
+    {'id': 'R', 'who': 'hase', 'title': 'Gag · la hase répare tout', 'files': ['hase-tournevis'],
+     'uses': [['hase-tournevis', BAC + "le bouton « Réparer » et le message « Tout est réparé »."]], 'attach': False,
+     'prompt': buste('hase', "THE HARE: she holds a small screwdriver up proudly like a magic wand, with a confident wink and a little sparkle at its tip, "
+                     "as if saying \"fixed!\"."),
+     'check': "Le tournevis bien lisible. Un clin d'œil, pas de cils. Oreilles entières."},
+    {'id': 'S', 'who': 'duo', 'title': 'Gag · le condensateur qui fait pop', 'files': ['duo-pop'],
+     'uses': [['duo-pop', BAC + "le condensateur branché à l'envers, avec le rappel des lunettes."]], 'attach': False,
+     'prompt': gag("Both characters behind a wooden workbench with a small white breadboard. A small blue electrolytic capacitor has just popped open "
+                   "with a comic \"pop\" cloud and a few confetti-like bits flying. The fox, on the left, jumps back in surprise, ears straight up. "
+                   "The hare, on the right, wears safety glasses, raises an eyebrow and points at her glasses as if saying \"that's why we wear these\"."),
+     'check': "Les lunettes de la hase bien visibles. Confettis, pas d'éclats dangereux. Pas de texte."},
+]
+
+CARDS = CARDS + GAGS
+
 FIXES = [
     ["Si la hase devient une lapine", "Great, keep everything but make this change: the hare is a real hare, not a rabbit: longer upright ears with dark brown tips (both ears always complete), speckled brown-grey fur, a clearly visible white blaze from the forehead to the muzzle, NO eyelashes, a slightly longer muzzle, exactly like part 1 of the reference sheet."],
     ["Si une oreille est coupée par le bord", "Great, keep everything exactly the same, but make each bust a little smaller in its cell so that both ears are complete with a clear empty margin above them."],
     ["Si le style dérive (3D, trop réaliste)", "Keep the exact drawing style of part 2 of the reference sheet: flat 2D cel shading, clean ink outlines, no 3D rendering, no realistic fur texture."],
+    ["Si un gag fait peur (feu, flammes, étincelles)", "Same image, but make it gentler and funnier: only a tiny cartoon puff of grey smoke, no fire, no flames, no sparks, and a sheepish grin instead of fear."],
     ["Si le fond n'est ni transparent ni blanc", "Same image, but on a flat uniform pure white background, with no shadow, no floor and no gradient."],
 ]
 
 data = {
     'claudeUrl': 'https://claude.ai/code/project/chan_01MBkC2rdPxTkXLsggrQuEq2?thread=cmsg_01MBkC2rdPxTkXLsggrQuEq2Rnv88U8rFbsgEqFxcpYCbw',
     'cards': CARDS, 'fixes': FIXES,
-    'state': {'chat': '', 'done': {}, 'notes': {}, 'open': 'A'},
+    'state': {'chat': '', 'done': {k: True for k in 'ABCDEFGH'}, 'notes': {}, 'open': 'I'},
 }
 
 T = open(sys.argv[0].replace('make_page.py', 'template.html'), encoding='utf-8').read()
