@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuits · poses des mascottes</title>
+<meta name="claude:search" content="Atelier de prompts pour générer avec ChatGPT de nouvelles poses du renard et de la hase, mascottes d'un site pour apprendre l'électronique. Chaque carte donne l'image de référence à joindre, le prompt à copier, les points à vérifier et une case à cocher. Style livret d'atelier coloré, bleu, orange et vert menthe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7ef,#14161f);--card:light-dark(#fff,#1d2030);--ink:light-dark(#1f2333,#eceef6);--mute:light-dark(#5d6275,#a6abc0);--line:light-dark(#e6e0d2,#2d3146);--blue:#2340c4;--blue2:light-dark(#1a2f94,#0f1a55);--or:#f0701c;--mint:light-dark(#d9f5e1,#1c3a2a);--mintk:light-dark(#1d5a35,#9fe3b5);--code:light-dark(#f4f1e8,#161925);--ok:light-dark(#22874d,#6fd69a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.hero{background:var(--blue);color:#fff;padding:22px 16px 0}
+.hero .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:end}
+.hero h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+.hero p{margin:.6em 0;max-width:34em;color:#dfe5ff}
+.hero img{width:100%;max-width:380px;display:block;margin-left:auto}
+.hero .steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.hero .steps span{background:rgb(255 255 255/.14);border-radius:99px;padding:4px 12px;font-size:14px}
+@media(max-width:640px){.hero .in{grid-template-columns:1fr}.hero img{max-width:240px;margin:0 auto}}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 70px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:24px;margin-bottom:6px}
+.refgrid{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start}
+.refgrid img{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff}
+@media(max-width:560px){.refgrid{grid-template-columns:1fr}.refgrid img{max-width:220px}}
+label.l{display:block;font-weight:800;font-size:14px;margin:.6em 0 .2em}
+input[type=url],input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Nunito,sans-serif}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden;margin:.7em 0 .3em}.bar i{display:block;height:100%;background:var(--or);transition:width .3s}
+.mute{color:var(--mute);font-size:14px}
+button,a.btn{display:inline-flex;align-items:center;min-height:44px;background:var(--or);color:#fff;border:0;border-radius:10px;padding:8px 16px;font:800 15px Nunito,sans-serif;text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}
+button.alt,a.btn.alt{background:var(--code);color:var(--ink);border:1px solid var(--line)}
+.who{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px}
+.who.hase{background:var(--mint);color:var(--mintk)}.who.renard{background:light-dark(#ffe7d4,#43260f);color:light-dark(#8a3c06,#ffc08f)}.who.duo{background:light-dark(#e1e6ff,#1f2a5c);color:light-dark(#2340c4,#b9c6ff)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.card.done{opacity:.7}.card.done h3{text-decoration:line-through}
+.head{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;min-height:56px}
+.num{flex:none;width:38px;height:38px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 20px "Baloo 2",sans-serif}
+.card.hase .num{background:#2f9e5b}.card.renard .num{background:var(--or)}
+.head h3{flex:1;font-size:20px}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;white-space:nowrap;cursor:pointer}
+.chk input{width:24px;height:24px;accent-color:var(--ok)}
+.body{display:none;padding:0 14px 16px}.card.open .body{display:block}
+.step{margin:1em 0 .3em;font:800 17px "Baloo 2",sans-serif;color:var(--blue)}
+:root[data-theme=dark] .step{color:#9fb0ff}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .step{color:#9fb0ff}}
+.uses{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.uses li{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr);gap:10px;font-size:15px;border-bottom:1px dashed var(--line);padding:4px 0}
+.uses code{font-size:13px;background:var(--code);border-radius:6px;padding:1px 6px;align-self:start;overflow-wrap:anywhere}
+@media(max-width:520px){.uses li{grid-template-columns:1fr;gap:2px}}
+pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:360px;overflow:auto;margin:.4em 0}
+.verif{border-left:4px solid var(--ok);padding:4px 12px;font-size:15px;background:var(--mint);border-radius:0 10px 10px 0;color:var(--ink)}
+.fix{border-top:1px solid var(--line);padding:10px 0}
+.fix b{display:block;margin-bottom:2px}
+ol.how{margin:.3em 0;padding-left:1.3em}ol.how li{margin:.25em 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header class="hero"><div class="in">
+<div>
+<h1>Nouvelles poses du renard et de la hase</h1>
+<p>Huit images à faire avec ChatGPT, dans une seule conversation, dans l'ordre A → H : quatre planches de six bustes (deux pour la hase, deux pour le renard) et quatre scènes du duo. Le renard et la hase apprennent ensemble, comme le lecteur : ils essaient, se trompent, comprennent et réussissent. Coche chaque image faite : la page s'en souvient, et je la relis pour savoir où tu en es.</p>
+<div class="steps"><span>1 · Joindre la référence</span><span>2 · Copier le prompt</span><span>3 · Vérifier</span><span>4 · Me l'envoyer</span></div>
+</div>
+<img id="duo" alt="Le renard et la hase marchent ensemble">
+</div></header>
+<main id="root"></main>
+<script type="text/plain" id="b64ref">__REF__</script>
+<script type="text/plain" id="b64duo">__DUO__</script>
+<script type="application/json" id="data">__DATA__</script>
+<script id="app">
+{
+const $ = (s, r = document) => r.querySelector(s);
+const DATA = JSON.parse($('#data').textContent);
+const S = DATA.state;
+const REF = 'data:image/jpeg;base64,' + $('#b64ref').textContent.trim();
+$('#duo').src = 'data:image/webp;base64,' + $('#b64duo').textContent.trim();
+let artifact = null, downloads = null, timer = null;
+const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== false && v != null) e.setAttribute(k, v); } for (const c of kids.flat()) e.append(c && c.nodeType ? c : document.createTextNode(c == null ? '' : c)); return e; };
+
+function makeDoc() {
+  const close = '<' + '/script>';
+  const meta = document.querySelector('meta[name="claude:search"]').getAttribute('content').replace(/"/g, '&quot;');
+  const hero = $('header.hero').outerHTML.replace(/<img id="duo"[^>]*>/, '<img id="duo" alt="Le renard et la hase marchent ensemble">');
+  const pre = '<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>' + document.title + '</title>\n<meta name="claude:search" content="' + meta + '">\n'
+    + '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    + '<link href="' + document.querySelector('link[href*="fonts.googleapis.com/css2"]').getAttribute('href') + '" rel="stylesheet">\n'
+    + '<style>' + $('style').textContent + '</style></head><body>\n' + hero + '\n';
+  const data = JSON.stringify({ ...DATA, state: S }).replace(/</g, '\\u003c');
+  return '<!DOCTYPE html>\n' + pre + '<main id="root"></main>\n'
+    + '<script type="text/plain" id="b64ref">' + $('#b64ref').textContent + close + '\n'
+    + '<script type="text/plain" id="b64duo">' + $('#b64duo').textContent + close + '\n'
+    + '<script type="application/json" id="data">' + data + close + '\n'
+    + '<script id="app">' + $('#app').textContent + close + '\n</body></html>';
+}
+function setMsg(t) { const m = $('#msg'); if (m) m.textContent = t; }
+function save() {
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    if (!artifact) { setMsg('Sauvegarde indisponible dans cette vue : les cases ne seront pas gardées.'); return; }
+    try { sessionStorage.setItem('scroll', String(scrollY)); } catch (e) {}
+    try { await artifact.publish(makeDoc()); } catch (e) { if (!(e && e.code === 'conflict')) setMsg('Sauvegarde refusée : ' + (e && (e.message || e.code) || e)); }
+  }, 700);
+}
+async function copy(text, btn, label) {
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copié ✓'; setTimeout(() => btn.textContent = label, 1800); }
+  catch (e) { const pre = btn.nextElementSibling; const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = 'Texte sélectionné : copie-le'; }
+}
+async function saveRef(btn) {
+  try { const blob = await (await fetch(REF)).blob(); await downloads.save({ filename: 'ref-circuits.jpg', data: blob }); btn.textContent = 'Enregistrée ✓'; }
+  catch (e) { if (!(e && e.code === 'declined')) setMsg('Enregistrement impossible ici : fais un appui long sur l\'image (ou clic droit) puis « Enregistrer l\'image ».'); }
+}
+
+function render() {
+  const root = $('#root'); root.textContent = '';
+  const cards = DATA.cards, done = cards.filter((c) => S.done[c.id]).length;
+  const chat = el('input', { type: 'url', id: 'chat', placeholder: 'https://chatgpt.com/c/…', value: S.chat || '' });
+  chat.addEventListener('change', () => { S.chat = chat.value.trim(); save(); render(); });
+  const dl = el('button', { class: 'alt', hidden: !downloads }, 'Enregistrer la référence'); dl.addEventListener('click', () => saveRef(dl));
+  root.append(el('section', { class: 'panel' },
+    el('h2', {}, 'Avant de commencer'),
+    el('div', { class: 'refgrid' },
+      el('img', { src: REF, alt: 'Planche de référence : 1 = planche des héros, 2 = les bustes actuels du site' }),
+      el('div', {},
+        el('ol', { class: 'how' },
+          el('li', {}, 'Enregistre l\'image de référence (bouton ci-dessous, ou appui long sur l\'image). Partie 1 : la planche des héros de Slovingo kids. Partie 2 : les huit bustes déjà sur le site.'),
+          el('li', {}, 'Ouvre une nouvelle conversation ChatGPT et colle son adresse ici. Garde la même conversation pour les huit images : le style reste cohérent.'),
+          el('li', {}, 'Pour chaque carte : joins la référence quand c\'est demandé, colle le prompt, vérifie l\'image, coche « faite ».'),
+          el('li', {}, 'Envoie-moi les images dans notre fil Claude. Je découpe les planches, détoure, réduis en WebP 480 px et je les place dans les fiches.')),
+        dl,
+        el('label', { class: 'l', for: 'chat' }, 'Conversation ChatGPT'), chat,
+        S.chat && /^https:\/\//.test(S.chat) ? el('a', { class: 'btn alt', href: S.chat, target: '_blank', rel: 'noopener' }, 'Ouvrir ChatGPT') : '',
+        el('a', { class: 'btn alt', href: DATA.claudeUrl, target: '_blank', rel: 'noopener' }, 'Notre fil Claude'),
+        el('div', { class: 'bar' }, el('i', { style: 'width:' + Math.round(100 * done / cards.length) + '%' })),
+        el('div', { class: 'mute' }, done + ' / ' + cards.length + ' images faites'),
+        el('div', { class: 'mute', id: 'msg', role: 'status' })))));
+
+  for (const c of cards) {
+    const isDone = !!S.done[c.id], isOpen = S.open === c.id;
+    const box = el('input', { type: 'checkbox', 'aria-label': 'Image ' + c.id + ' faite' }); box.checked = isDone;
+    box.addEventListener('click', (e) => e.stopPropagation());
+    box.addEventListener('change', () => { S.done[c.id] = box.checked; if (box.checked && S.open === c.id) { const i = cards.indexOf(c); S.open = cards[i + 1] ? cards[i + 1].id : null; } save(); render(); });
+    const card = el('article', { class: 'card ' + c.who + (isDone ? ' done' : '') + (isOpen ? ' open' : '') });
+    const head = el('div', { class: 'head', role: 'button', tabindex: '0', 'aria-expanded': String(isOpen) },
+      el('span', { class: 'num' }, c.id), el('h3', {}, c.title), el('span', { class: 'who ' + c.who }, c.who === 'duo' ? 'duo' : c.who === 'hase' ? 'la hase' : 'le renard'),
+      el('label', { class: 'chk', onclick: (e) => e.stopPropagation() }, box, 'faite'));
+    const toggle = () => { S.open = isOpen ? null : c.id; render(); };
+    head.addEventListener('click', toggle);
+    head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    const b = el('div', { class: 'body' });
+    b.append(el('div', { class: 'step' }, c.files.length > 1 ? 'Ce que ça donnera sur le site (6 fichiers)' : 'Ce que ça donnera sur le site'),
+      el('ul', { class: 'uses' }, c.uses.map((u) => el('li', {}, el('code', {}, u[0] + '.webp'), el('span', {}, u[1])))));
+    b.append(el('div', { class: 'step' }, '1 · Image à joindre'),
+      el('div', { class: 'mute' }, c.attach ? 'Joins ref-circuits.jpg (la planche ci-dessus).' : 'Rien à joindre : même conversation, ChatGPT a déjà la référence.'));
+    b.append(el('div', { class: 'step' }, '2 · Prompt'));
+    const cb = el('button', {}, 'Copier le prompt'); cb.addEventListener('click', () => copy(c.prompt, cb, 'Copier le prompt'));
+    b.append(cb, el('pre', {}, c.prompt));
+    b.append(el('div', { class: 'step' }, '3 · À vérifier sur l\'image'), el('div', { class: 'verif' }, c.check));
+    const nt = el('input', { type: 'text', placeholder: 'Une remarque pour Claude (refaite 2 fois, la hase a des cils…)', value: S.notes[c.id] || '' });
+    nt.addEventListener('change', () => { S.notes[c.id] = nt.value; save(); });
+    b.append(el('div', { class: 'step' }, 'Note'), nt);
+    card.append(head, b); root.append(card);
+  }
+
+  const fx = el('section', { class: 'panel' }, el('h2', {}, 'Si une image rate'), el('p', { class: 'mute' }, 'À coller dans la même conversation, juste après l\'image ratée.'));
+  for (const f of DATA.fixes) {
+    const btn = el('button', { class: 'alt' }, 'Copier');
+    btn.addEventListener('click', () => copy(f[1], btn, 'Copier'));
+    fx.append(el('div', { class: 'fix' }, el('b', {}, f[0]), btn, el('pre', {}, f[1])));
+  }
+  root.append(fx);
+  try { const y = sessionStorage.getItem('scroll'); if (y) { scrollTo(0, +y); sessionStorage.removeItem('scroll'); } } catch (e) {}
+}
+render();
+(async () => {
+  try { artifact = await claude.use('artifact'); } catch (e) {}
+  try { downloads = await claude.use('downloads'); } catch (e) {}
+  render();
+  if (!artifact) setMsg('Mode lecture : les cases ne sont pas sauvegardées dans cette vue.');
+})();
+}
+</script></body></html>
