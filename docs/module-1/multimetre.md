@@ -114,6 +114,13 @@
 ![Le renard, embêté](../assets/mascottes/renard-oups.webp)
 
 **Le renard** : j'ai mis la molette sur **A** avec les pointes sur la pile… *Clac !* Dans l'histoire, le fusible de mon multimètre a grillé, et la hase a dû aller en racheter un avec son argent de poche. Le simulateur, lui, affiche STOP. C'était exactement la position interdite de l'encadré rouge !
+{ .v-kids }
+
+**Le renard** : molette sur **A**, pointes sur la pile… *Clac !* Dans l'histoire, le fusible de mon multimètre a grillé. Andrea a soupiré « les renards, ça ne lit jamais les encadrés rouges » et elle est allée en racheter un. Le simulateur, lui, affiche STOP. C'était exactement la position interdite !
+{ .v-friends }
+
+**Le renard** : molette sur **A**, pointes sur la pile… *Clac !* Dans l'histoire, le fusible du multimètre a grillé, et Lola m'a montré l'encadré rouge du doigt, sans un mot. Le simulateur, lui, affiche STOP. C'était exactement la position interdite !
+{ .v-sk-fr }
 </div>
 </div>
 

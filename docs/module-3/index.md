@@ -9,6 +9,13 @@ magiques : les **diodes**, qui ne laissent passer le courant que dans un sens, e
 ![La hase, perplexe](../assets/mascottes/hase-perplexe.webp)
 
 **La hase** : une LED ne s'allume que dans un sens… Pourquoi ? C'est le mystère de ce module. Indice : c'est une **diode** !
+{ .v-kids }
+
+**La hase** : une LED ne s'allume que dans un sens. Gab trouve ça injuste. Moi, je voudrais surtout savoir pourquoi. Indice : c'est une **diode**.
+{ .v-friends }
+
+**La hase** : une LED ne s'allume que dans un sens… Hugo l'a branchée à l'envers trois fois. Je savais pourquoi, évidemment. Bon, je ne m'en souviens plus très bien. Indice : c'est une **diode** !
+{ .v-sk-fr }
 </div>
 
 <div class="progression-module" data-module="3" data-fiches="3.1 3.2 3.3 3.4 3.5 3.bilan" data-badge="Badge « Maîtres de la lumière »" data-image="../assets/mascottes/hase-led.webp"></div>

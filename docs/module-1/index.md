@@ -8,12 +8,26 @@ On en utilise tous les jours, mais on ne la voit jamais. Dans ce premier module,
 ![La hase dit bonjour](../assets/mascottes/hase-salut.webp)
 
 **La hase** : salut ! Le renard et moi, on débute en électronique, comme toi. On va tout découvrir ensemble : faire les expériences, se tromper parfois, et comprendre pourquoi.
+{ .v-kids }
+
+**La hase** : salut. Gab et moi, on débute en électronique, comme toi. Lui est persuadé que ça va être facile. Moi, je parie qu'on va se tromper souvent. Tant mieux : c'est comme ça qu'on comprend.
+{ .v-friends }
+
+**La hase** : bonjour ! Gab a promis à Hugo et Lola de leur expliquer l'électricité. Il n'y connaît rien, moi un peu plus… enfin, je crois. On découvre tout ensemble, avec toi.
+{ .v-sk-fr }
 </div>
 
 <div class="bulle renard" markdown>
 ![Le renard, tout content](../assets/mascottes/renard-content.webp)
 
 **Le renard** : on commence par le plus simple : une pile, une ampoule et des fils. Chaque fiche est un petit parcours, avec des défis à réussir. Au bout du module, il y a un badge !
+{ .v-kids }
+
+**Le renard** : on commence par une pile, une ampoule et des fils. Le grand frisson, quoi. Chaque fiche est un petit parcours avec des défis, et au bout du module, il y a un badge. J'adore les badges, je ne vais pas mentir.
+{ .v-friends }
+
+**Le renard** : les enfants voulaient commencer directement par le robot. J'ai négocié : d'abord une pile, une ampoule et des fils. Chaque fiche est un petit parcours avec des défis, et au bout du module, un badge pour toute la famille.
+{ .v-sk-fr }
 </div>
 
 <div class="progression-module" data-module="1" data-fiches="1.1 1.2 1.3 1.4 1.bilan" data-badge="Badge « Apprentis électriciens »" data-image="../assets/mascottes/duo.webp"></div>

@@ -16,6 +16,13 @@ plus de la magie : c'est de l'électronique, et tu la comprends.
 ![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
 
 **La hase** : on a fait tout le chemin, de la pile à la carte programmée. Je relis tout le parcours ?
+{ .v-kids }
+
+**La hase** : on a fait tout le chemin, de la pile à la carte programmée. Je relis tout le parcours. Gab, tu as le droit de dire « on a réussi » une fois. Une seule.
+{ .v-friends }
+
+**La hase** : on a fait tout le chemin, de la pile à la carte programmée. Je relis tout le parcours ? Les enfants ont fait le résumé, il est meilleur que le mien.
+{ .v-sk-fr }
 </div>
 
 - **0** et **1**, c'est **0 V** et **5 V** (Arduino Uno) ou **3,3 V** (Pico).
@@ -44,6 +51,13 @@ Voici le circuit Blink, et ce que chaque module t'a appris à son sujet :
 ![Le renard fier](../assets/mascottes/renard-fier.webp)
 
 **Le renard** : six modules, des dizaines de paris, et j'en ai perdu au moins la moitié. Mais chaque pari perdu m'a appris quelque chose !
+{ .v-kids }
+
+**Le renard** : six modules, des dizaines de paris, j'en ai perdu au moins la moitié. Andrea dit les trois quarts. Mais chaque pari perdu m'a appris quelque chose !
+{ .v-friends }
+
+**Le renard** : six modules, des dizaines de paris, et les enfants en ont gagné plus que moi. Mais chaque pari perdu m'a appris quelque chose !
+{ .v-sk-fr }
 </div>
 
 </div>
@@ -186,12 +200,26 @@ transistor.
 ![La hase fière](../assets/mascottes/hase-fiere.webp)
 
 **La hase** : de la pile et l'ampoule jusqu'au Blink : on a tout compris, ensemble.
+{ .v-kids }
+
+**La hase** : de la pile et l'ampoule jusqu'au Blink : on a tout compris, ensemble. Même toi, Gab. Je suis presque fière.
+{ .v-friends }
+
+**La hase** : de la pile et l'ampoule jusqu'au Blink : on a tout compris, ensemble. Et cette fois, je m'en souviendrai.
+{ .v-sk-fr }
 </div>
 
 <div class="bulle renard" markdown>
 ![Le renard ravi](../assets/mascottes/renard-eureka.webp)
 
 **Le renard** : et la règle d'or reste vraie : en vrai, on ne grille rien exprès ! Un calcul ou une simulation avant de brancher. Les catastrophes, on les laisse à l'histoire.
+{ .v-kids }
+
+**Le renard** : et la règle d'or reste vraie : en vrai, on ne grille rien exprès ! Un calcul ou une simulation avant de brancher. Les catastrophes, on les laisse à l'histoire. Et à moi.
+{ .v-friends }
+
+**Le renard** : et la règle d'or reste vraie : en vrai, on ne grille rien exprès ! Un calcul ou une simulation avant de brancher. Les catastrophes, on les laisse à l'histoire… et au tonton.
+{ .v-sk-fr }
 </div>
 
 [Retour à l'accueil →](../index.md){ .md-button .md-button--primary }

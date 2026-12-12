@@ -5,6 +5,14 @@
 {% extends "base.html" %}
 
 {% block extrahead %}
+  {#- Réglages (duo de personnages, animations) posés avant l'affichage : voir assets/js/duo.js et reglages.js -#}
+  <script>
+    try {
+      var d = localStorage.getItem("circuits.duo");
+      if (d === "friends" || d === "sk-fr") document.documentElement.dataset.duo = d;
+      if (localStorage.getItem("circuits.calme") === "1") document.documentElement.dataset.calme = "1";
+    } catch (e) {}
+  </script>
   <link rel="manifest" href="{{ 'manifest.webmanifest' | url }}">
   <meta name="theme-color" content="#ffc107">
   <link rel="apple-touch-icon" href="{{ 'assets/icones/apple-touch-icon.png' | url }}">

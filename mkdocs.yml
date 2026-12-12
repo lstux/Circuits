@@ -11,6 +11,12 @@ theme:
   custom_dir: overrides
   language: fr
   palette:
+    - media: "(prefers-color-scheme)"
+      primary: amber
+      accent: deep orange
+      toggle:
+        icon: material/brightness-auto
+        name: Passer en mode clair
     - media: "(prefers-color-scheme: light)"
       scheme: default
       primary: amber
@@ -24,7 +30,7 @@ theme:
       accent: deep orange
       toggle:
         icon: material/weather-sunny
-        name: Passer en mode clair
+        name: Suivre le réglage de l'appareil
   font:
     text: Nunito
     code: JetBrains Mono
@@ -73,6 +79,8 @@ markdown_extensions:
       generic: true
 
 extra_javascript:
+  - assets/js/duo.js
+  - assets/js/reglages.js
   - assets/js/simulateurs.js
   - assets/js/parcours.js
   - assets/js/mathjax.js
@@ -131,3 +139,4 @@ nav:
       - "6.5 · Blink sur Raspberry Pi Pico": module-6/blink-pico.md
       - "Bilan du module 6": module-6/bilan.md
   - Glossaire: glossaire.md
+  - Réglages: reglages.md

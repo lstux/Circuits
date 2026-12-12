@@ -15,6 +15,13 @@ ce qu'il faut pour comprendre la LED qui clignote sur une Arduino.
 ![La hase prend des notes](../assets/mascottes/hase-carnet.webp)
 
 **La hase** : on relit nos notes du module 3 avant le quiz ?
+{ .v-kids }
+
+**La hase** : on relit nos notes du module 3 avant le quiz. Oui, Gab, toutes les notes.
+{ .v-friends }
+
+**La hase** : on relit nos notes du module 3 avant le quiz ? Les miennes sont les plus complètes, évidemment.
+{ .v-sk-fr }
 </div>
 
 - Une **diode** ne laisse passer le courant que dans un sens : de l'anode (sans anneau)
@@ -31,6 +38,13 @@ ce qu'il faut pour comprendre la LED qui clignote sur une Arduino.
 ![Le renard fier](../assets/mascottes/renard-fier.webp)
 
 **Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Et que j'ai perdu au moins trois paris dans ce module !
+{ .v-kids }
+
+**Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Et que j'ai perdu au moins trois paris dans ce module. Andrea les a comptés, évidemment.
+{ .v-friends }
+
+**Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Lola a gagné tous ses paris, moi aucun. On ne lui dit pas, sinon elle va prendre la grosse tête.
+{ .v-sk-fr }
 </div>
 
 </div>
@@ -140,12 +154,26 @@ Badge « Maîtres de la lumière »
 ![La hase fière](../assets/mascottes/hase-fiere.webp)
 
 **La hase** : diodes, seuils, calculs, mélanges de couleurs : la LED n'a plus de secret pour nous.
+{ .v-kids }
+
+**La hase** : diodes, seuils, calculs, mélanges de couleurs : la LED n'a plus de secret pour nous. Bon, presque.
+{ .v-friends }
+
+**La hase** : diodes, seuils, calculs, mélanges de couleurs : la LED n'a plus de secret pour nous. Pour moi, elle n'en avait déjà plus. Enfin, presque plus.
+{ .v-sk-fr }
 </div>
 
 <div class="bulle renard" markdown>
 ![Le renard chronomètre](../assets/mascottes/renard-chrono.webp)
 
 **Le renard** : au module 4, un petit réservoir d'électricité, et une LED qui clignote toute seule, sans programme. J'ai hâte !
+{ .v-kids }
+
+**Le renard** : au module 4, un petit réservoir d'électricité, et une LED qui clignote toute seule, sans programme. Si ça, ce n'est pas de la magie…
+{ .v-friends }
+
+**Le renard** : au module 4, un petit réservoir d'électricité, et une LED qui clignote toute seule, sans programme. Les enfants veulent en mettre dans toute la maison.
+{ .v-sk-fr }
 </div>
 
 [Module 4 : le condensateur →](../module-4/index.md){ .md-button .md-button--primary }
