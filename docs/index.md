@@ -134,8 +134,7 @@ comment elle « réfléchit » : des portes logiques jusqu'au processeur de la P
 
     Un processeur 4 bits qui exécute un programme sous tes yeux.
 
-    *Bientôt*
-    { .a-venir }
+    [:octicons-arrow-right-24: C'est parti](module-10/index.md)
 
 -   :material-raspberry-pi:{ .lg } **11 · La Pico vue de l'intérieur**
 

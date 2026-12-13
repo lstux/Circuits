@@ -12,6 +12,9 @@
 **Anode**
 :   La patte **+** d'une diode ou d'une LED (la patte longue d'une LED neuve).
 
+**Assembleur**
+:   Façon d'écrire le langage machine avec des petits mots (LDA, ADD, JMP…) au lieu de 0 et de 1.
+
 **Bascule**
 :   Petit circuit qui garde un bit (0 ou 1). La **bascule RS** : deux portes rebouclées. La **bascule D** copie son entrée au top d'horloge.
 
@@ -42,6 +45,9 @@
 
 **Compteur**
 :   Circuit qui ajoute 1 à chaque top d'horloge. Fait de bascules, chacune deux fois plus lente que la précédente.
+
+**Compteur de programme (PC)**
+:   Le registre qui indique au processeur la case de la mémoire où lire la prochaine instruction.
 
 **Condensateur**
 :   Composant qui stocke un peu d'électricité, comme un petit réservoir. Les condensateurs **chimiques** ont un sens (patte longue = +).
@@ -100,8 +106,14 @@
 **Horloge**
 :   Signal qui passe sans arrêt de 0 à 1 et de 1 à 0, et donne le rythme à toutes les bascules d'un circuit.
 
+**Instruction**
+:   Un ordre pour le processeur (charger, additionner, sauter…), rangé en mémoire sous forme de nombre.
+
 **Isolant**
 :   Matière qui ne laisse pas passer le courant (plastique, bois sec, verre…).
+
+**Langage machine**
+:   Les instructions écrites en 0 et en 1 : le seul langage que le processeur comprend directement.
 
 **LED**
 :   *Light Emitting Diode*, diode électroluminescente : une diode qui émet de la lumière. Toujours avec une résistance !
@@ -148,6 +160,9 @@
 **Potentiomètre**
 :   Résistance réglable avec un bouton, munie d'un curseur.
 
+**Processeur**
+:   Le circuit qui lit un programme en mémoire et l'exécute, instruction après instruction : chercher, décoder, exécuter.
+
 **Puissance**
 :   L'énergie consommée chaque seconde. Se note P, se mesure en watts (W) :
     \(P = U \times I\).
@@ -185,6 +200,9 @@
 
 **Transistor**
 :   Composant à trois pattes qui sert d'interrupteur commandé (ou d'amplificateur) : un petit courant en commande un gros.
+
+**UAL**
+:   Unité arithmétique et logique : la partie du processeur qui calcule (additionner, soustraire, comparer…).
 
 **Volt (V)**
 :   L'unité de la tension.

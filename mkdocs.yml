@@ -164,5 +164,12 @@ nav:
       - "9.3 · La bascule D et le registre": module-9/bascule-d.md
       - "9.4 · Le compteur": module-9/compteur.md
       - "Bilan du module 9": module-9/bilan.md
+  - "Module 10 · Un mini processeur":
+      - module-10/index.md
+      - "10.1 · Les pièces du processeur": module-10/pieces.md
+      - "10.2 · Le programme en mémoire": module-10/programme.md
+      - "10.3 · Les sauts et les boucles": module-10/boucles.md
+      - "10.4 · Programmer en binaire": module-10/programmer.md
+      - "Bilan du module 10": module-10/bilan.md
   - Glossaire: glossaire.md
   - Réglages: reglages.md

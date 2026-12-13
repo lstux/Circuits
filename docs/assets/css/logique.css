@@ -155,3 +155,68 @@
 /* Les chronogrammes */
 .sim-trace-logique { fill: none; stroke: #e67e22; stroke-width: 3; stroke-linejoin: round; }
 .sim-scene .sim-chiffre-bit.petit { font-size: 22px; }
+
+/* ---------- Module 10 : le mini-processeur ---------- */
+
+.cpu {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: .8rem;
+  align-items: start;
+  width: 100%;
+}
+@media screen and (max-width: 44em) { .cpu { grid-template-columns: 1fr; } }
+.cpu-titre { font-weight: 800; font-size: .75rem; margin-bottom: .2rem; }
+.md-typeset .cpu-memoire table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: .62rem;
+  border-collapse: collapse;
+}
+.md-typeset .cpu-memoire th,
+.md-typeset .cpu-memoire td { padding: .1rem .35rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .cpu-memoire td.adr { text-align: right; color: var(--md-default-fg-color--light); }
+.md-typeset .cpu-memoire td.bin { font-family: var(--md-code-font-family, monospace); white-space: nowrap; }
+.md-typeset .cpu-memoire td.bin .op { color: #c0392b; font-weight: 700; }
+.md-typeset .cpu-memoire select { font-size: .62rem; padding: 0 .1rem; max-width: 4.6rem; }
+.md-typeset .cpu-memoire tr.pc td { background: rgba(243, 156, 18, .22); }
+.md-typeset .cpu-memoire tr.pc td.adr::before { content: "▶ "; color: #e67e22; }
+.md-typeset .cpu-memoire tr.lue td { background: rgba(52, 152, 219, .25); }
+.md-typeset .cpu-memoire tr.ecrite td { background: rgba(46, 204, 113, .3); }
+.cpu-coeur { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.md-typeset ol.cpu-phases {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: .3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .62rem;
+}
+.md-typeset ol.cpu-phases li {
+  flex: 1;
+  margin: 0;
+  padding: .2rem .3rem;
+  border-radius: .4rem;
+  text-align: center;
+  background: var(--md-default-fg-color--lightest);
+}
+.md-typeset ol.cpu-phases li.actif { background: #f39c12; color: #1e2330; font-weight: 800; }
+.cpu-bloc {
+  display: flex;
+  flex-direction: column;
+  padding: .35rem .5rem;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  border-radius: .5rem;
+  background: var(--md-default-bg-color);
+  font-size: .62rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.cpu-bloc b { font-family: var(--md-code-font-family, monospace); font-size: .85rem; }
+.cpu-bloc small { color: var(--md-default-fg-color--light); }
+.cpu-bloc.actif { border-color: #f39c12; box-shadow: 0 0 0 3px rgba(243, 156, 18, .3); }
+.cpu-bloc.sortie { grid-column: 1 / -1; align-items: center; }
+.cpu-bloc.sortie svg { width: 9rem; }
+.cpu-led::before { content: "●"; margin-right: .3em; color: #7f8c8d; }
+.cpu-led.allume::before { color: #ff3b30; text-shadow: 0 0 6px #ff3b30; }

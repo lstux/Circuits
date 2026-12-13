@@ -1562,6 +1562,233 @@
   DEFIS["cpt-decimal"] = (d) => d.sim === "compteur" && d.apres9;
 
 
+  /* =====================================================================
+   * Module 10 · Un mini processeur 4 bits
+   * ===================================================================== */
+
+  /* Le jeu d'instructions : 4 bits de code, 4 bits d'adresse ou de nombre */
+  const INSTR = {
+    0: { m: "NOP", x: "ne rien faire (ou simple nombre rangé là)" },
+    1: { m: "LDA", x: "charger dans A le nombre de la case n" },
+    2: { m: "ADD", x: "ajouter à A le nombre de la case n" },
+    3: { m: "SUB", x: "retirer à A le nombre de la case n" },
+    4: { m: "STA", x: "ranger A dans la case n" },
+    5: { m: "LDI", x: "mettre le nombre n dans A" },
+    6: { m: "JMP", x: "sauter à la case n" },
+    7: { m: "JC", x: "sauter à la case n s'il y a eu une retenue" },
+    8: { m: "JZ", x: "sauter à la case n si A vaut 0" },
+    14: { m: "OUT", x: "copier A sur l'afficheur" },
+    15: { m: "HLT", x: "arrêter le processeur" },
+  };
+  const SANS_ARG = [14, 15];
+  const oct = (op, n) => ((op & 15) << 4) | (n & 15);
+
+  const PROGRAMMES = {
+    addition: { nom: "Addition", code: [[1, 14], [2, 15], [14, 0], [15, 0]], donnees: { 14: 3, 15: 4 } },
+    compter: { nom: "Compter", code: [[5, 0], [14, 0], [2, 15], [6, 1]], donnees: { 15: 1 } },
+    blink: { nom: "Blink", code: [[5, 1], [14, 0], [5, 0], [14, 0], [6, 0]], donnees: {} },
+    rebours: { nom: "Compte à rebours", code: [[5, 9], [14, 0], [3, 15], [8, 5], [6, 1], [14, 0], [15, 0]], donnees: { 15: 1 } },
+    libre: { nom: "Page blanche", code: [], donnees: {} },
+  };
+
+  function simCpu(hote) {
+    const liste = (hote.dataset.programmes || "addition").split(/\s+/);
+    const c = cadre(
+      "Le mini-processeur 4 bits",
+      "Le programme est rangé dans la mémoire, à gauche. Avance phase par phase (chercher, décoder, exécuter), ou lance le processeur."
+    );
+    const scene = c.querySelector(".sim-scene");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `
+      ${liste.length > 1 ? boutonsChoix(liste.map((p) => ({ v: p, t: PROGRAMMES[p].nom })), "prog", "Programme :") : ""}
+      <div class="sim-choix">
+        <button type="button" data-role="phase">⏭ Phase suivante</button>
+        <button type="button" data-role="instr">⏩ Instruction suivante</button>
+        <button type="button" data-role="run">▶ Lancer</button>
+        <button type="button" data-role="reset">↺ Redémarrer</button>
+      </div>
+      ${boutonsChoix([{ v: "lent", t: "lent" }, { v: "rapide", t: "rapide" }], "vitesse", "Vitesse :")}`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { prog: liste[0], pc: 0, ir: 0, a: 0, carry: 0, zero: 1, out: 0, halt: false, phase: 0, instr: 0, pas: 0, sorties: [], changements: 0, modifie: false, joue: false, vitesse: "lent" };
+    c.etat = e;
+    let mem = new Array(16).fill(0);
+    let lue = -1, ecrite = -1, actif = "";
+    let reste = 0;
+
+    function charger() {
+      const p = PROGRAMMES[e.prog];
+      mem = new Array(16).fill(0);
+      p.code.forEach(([op, n], k) => { mem[k] = oct(op, n); });
+      Object.entries(p.donnees).forEach(([k, v]) => { mem[+k] = v & 15; });
+      e.modifie = false;
+    }
+    function redemarrer() {
+      e.pc = 0; e.ir = 0; e.a = 0; e.carry = 0; e.zero = 1; e.out = 0; e.halt = false; e.phase = 0;
+      e.instr = 0; e.pas = 0; e.sorties = []; e.changements = 0; lue = -1; ecrite = -1; actif = "";
+    }
+    const nom = (v) => INSTR[v >> 4] ? INSTR[v >> 4].m : "???";
+    const sens = (v) => {
+      const op = v >> 4, n = v & 15;
+      if (!INSTR[op]) return "???";
+      if (op === 0) return `NOP (nombre ${n})`;
+      return SANS_ARG.includes(op) ? INSTR[op].m : `${INSTR[op].m} ${n}`;
+    };
+
+    function afficher() {
+      const p = PROGRAMMES[e.prog];
+      const lignes = mem.map((v, k) => {
+        const estDonnee = k in p.donnees;
+        const opts = Object.keys(INSTR).map((o) => `<option value="${o}" ${+o === v >> 4 ? "selected" : ""}>${+o === 0 ? "nombre" : INSTR[o].m}</option>`).join("");
+        const args = Array.from({ length: 16 }, (_, n) => `<option value="${n}" ${n === (v & 15) ? "selected" : ""}>${n}</option>`).join("");
+        return `<tr class="${k === e.pc && !e.halt ? "pc" : ""} ${k === lue ? "lue" : ""} ${k === ecrite ? "ecrite" : ""}">
+          <td class="adr">${k}</td>
+          <td class="bin"><span class="op">${enBinaire(v >> 4, 4)}</span> ${enBinaire(v & 15, 4)}</td>
+          <td class="sens">${estDonnee
+            ? `nombre <select data-case="${k}" data-champ="n" aria-label="Nombre de la case ${k}">${args}</select>`
+            : `<select data-case="${k}" data-champ="op" aria-label="Instruction de la case ${k}">${opts}</select>${SANS_ARG.includes(v >> 4) ? "" : ` <select data-case="${k}" data-champ="n" aria-label="Argument de la case ${k}">${args}</select>`}`}</td>
+        </tr>`;
+      }).join("");
+      const dizaines = Math.floor(e.out / 10), unites = e.out % 10;
+      const phases = ["Chercher", "Décoder", "Exécuter"];
+      scene.innerHTML = `
+        <div class="cpu">
+          <div class="cpu-memoire">
+            <div class="cpu-titre">Mémoire</div>
+            <table><thead><tr><th>Case</th><th>Contenu</th><th>Ce que c'est</th></tr></thead><tbody>${lignes}</tbody></table>
+          </div>
+          <div class="cpu-coeur">
+            <ol class="cpu-phases">${phases.map((t, k) => `<li class="${!e.halt && e.phase === k ? "actif" : ""}">${k + 1}. ${t}</li>`).join("")}</ol>
+            <div class="cpu-bloc ${actif === "pc" ? "actif" : ""}"><span>Compteur de programme</span><b>${enBinaire(e.pc, 4)}</b><small>case ${e.pc}</small></div>
+            <div class="cpu-bloc ${actif === "ir" ? "actif" : ""}"><span>Registre d'instruction</span><b>${enBinaire(e.ir >> 4, 4)} ${enBinaire(e.ir & 15, 4)}</b><small>${e.instr || e.phase ? sens(e.ir) : "—"}</small></div>
+            <div class="cpu-bloc ${actif === "a" ? "actif" : ""}"><span>Registre A</span><b>${enBinaire(e.a, 4)}</b><small>= ${e.a}</small></div>
+            <div class="cpu-bloc ${actif === "ual" ? "actif" : ""}"><span>UAL (calcul)</span><b>${e.carry ? "retenue 1" : "retenue 0"}</b><small>${e.zero ? "A = 0" : "A ≠ 0"}</small></div>
+            <div class="cpu-bloc sortie ${actif === "out" ? "actif" : ""}"><span>Afficheur</span>
+              <svg viewBox="0 0 230 160" role="img" aria-label="L'afficheur montre ${e.out}">
+                ${afficheur7(60, 75, e.out >= 10 ? CHIFFRES[dizaines] : "", false)}${afficheur7(170, 75, CHIFFRES[unites], false)}
+              </svg>
+              <small class="cpu-led ${e.out & 1 ? "allume" : ""}">LED du bit 1</small>
+            </div>
+          </div>
+        </div>`;
+      scene.querySelectorAll("select[data-case]").forEach((s) => s.addEventListener("change", () => {
+        const k = +s.dataset.case, v = +s.value;
+        if (s.dataset.champ === "op") mem[k] = oct(v, mem[k] & 15);
+        else mem[k] = (mem[k] & 0xf0) | v;
+        e.modifie = true;
+        afficher();
+        signalerEtat();
+      }));
+    }
+    function signalerEtat() {
+      c.etat.memoire = mem.slice();
+      c.dispatchEvent(new Event("change", { bubbles: false }));
+    }
+
+    function phaseSuivante() {
+      if (e.halt) { msg.textContent = "Le processeur est arrêté (HLT). Clique sur « Redémarrer » pour recommencer."; return; }
+      lue = -1; ecrite = -1;
+      const op = e.ir >> 4, n = e.ir & 15;
+      let t = "";
+      if (e.phase === 0) {
+        e.ir = mem[e.pc];
+        lue = e.pc;
+        const ancien = e.pc;
+        e.pc = (e.pc + 1) % 16;
+        actif = "ir";
+        t = `1. Chercher : le compteur de programme vaut ${ancien}. On lit la case ${ancien} de la mémoire (${enBinaire(e.ir >> 4, 4)} ${enBinaire(e.ir & 15, 4)}) et on la copie dans le registre d'instruction. Le compteur avance à ${e.pc}.`;
+        e.phase = 1;
+      } else if (e.phase === 1) {
+        const o = e.ir >> 4, a = e.ir & 15;
+        actif = "ir";
+        t = INSTR[o]
+          ? `2. Décoder : les 4 premiers bits, ${enBinaire(o, 4)}, c'est ${INSTR[o].m} : ${INSTR[o].x.replace(/ n\b/g, ` ${a}`)}.`
+          : `2. Décoder : ${enBinaire(o, 4)} n'est pas une instruction connue. Le processeur ne fait rien.`;
+        e.phase = 2;
+      } else {
+        switch (op) {
+          case 1: e.a = mem[n] & 15; lue = n; actif = "a"; t = `A reçoit le nombre de la case ${n} : ${e.a}.`; break;
+          case 2: case 3: {
+            const b = mem[n] & 15;
+            const r = op === 2 ? e.a + b : e.a - b;
+            e.carry = op === 2 ? +(r > 15) : +(r < 0);
+            const av = e.a;
+            e.a = (r + 16) & 15;
+            lue = n; actif = "ual";
+            t = `L'UAL calcule ${av} ${op === 2 ? "+" : "−"} ${b} = ${r}${e.carry ? ` : ça ne tient pas sur 4 bits, la retenue passe à 1 et A reçoit ${e.a}` : ""}. A vaut maintenant ${e.a}.`;
+            break;
+          }
+          case 4: mem[n] = e.a; ecrite = n; actif = "a"; t = `On range A (${e.a}) dans la case ${n} de la mémoire.`; break;
+          case 5: e.a = n; actif = "a"; t = `A reçoit directement le nombre ${n}.`; break;
+          case 6: e.pc = n; actif = "pc"; t = `Saut ! Le compteur de programme passe à ${n} : la prochaine instruction sera lue dans la case ${n}.`; break;
+          case 7: if (e.carry) { e.pc = n; t = `Il y a eu une retenue : on saute à la case ${n}.`; } else t = "Pas de retenue : on ne saute pas, on continue."; actif = "pc"; break;
+          case 8: if (e.a === 0) { e.pc = n; t = `A vaut 0 : on saute à la case ${n}.`; } else t = `A vaut ${e.a}, pas 0 : on ne saute pas, on continue à la case ${e.pc}.`; actif = "pc"; break;
+          case 14: {
+            if (e.out !== e.a) e.changements++;
+            e.out = e.a; actif = "out";
+            if (!e.sorties.includes(e.a)) e.sorties.push(e.a);
+            t = `L'afficheur reçoit A : ${e.a}.`;
+            break;
+          }
+          case 15: e.halt = true; e.joue = false; actif = ""; t = "HLT : le processeur s'arrête. Fin du programme !"; break;
+          default: t = "Rien à faire pour cette instruction."; actif = "";
+        }
+        e.zero = +(e.a === 0);
+        e.phase = 0;
+        e.instr++;
+        t = `3. Exécuter : ${t}`;
+      }
+      e.pas++;
+      afficher();
+      msg.textContent = t;
+    }
+    function instructionSuivante() {
+      do phaseSuivante(); while (e.phase !== 0 && !e.halt);
+    }
+    function majBoutons() {
+      activer(cmd, "prog", e.prog);
+      activer(cmd, "vitesse", e.vitesse);
+      cmd.querySelector('[data-role="run"]').textContent = e.joue ? "⏸ Pause" : "▶ Lancer";
+    }
+
+    boucle((dt) => {
+      if (!e.joue) return;
+      reste -= dt;
+      if (reste > 0) return;
+      if (e.vitesse === "lent") { reste = 0.8; phaseSuivante(); } else { reste = 0.25; instructionSuivante(); }
+      if (e.halt) { e.joue = false; majBoutons(); }
+    });
+    cmd.querySelector('[data-role="phase"]').addEventListener("click", () => { e.joue = false; majBoutons(); phaseSuivante(); });
+    cmd.querySelector('[data-role="instr"]').addEventListener("click", () => { e.joue = false; majBoutons(); instructionSuivante(); });
+    cmd.querySelector('[data-role="run"]').addEventListener("click", () => {
+      if (e.halt) { redemarrer(); afficher(); }
+      e.joue = !e.joue; reste = 0; majBoutons();
+    });
+    cmd.querySelector('[data-role="reset"]').addEventListener("click", () => {
+      e.joue = false; redemarrer(); majBoutons(); afficher();
+      msg.textContent = "Redémarrage : tous les registres à 0, le compteur de programme repart de la case 0. La mémoire, elle, garde le programme.";
+    });
+    cmd.querySelectorAll("[data-prog]").forEach((b) => b.addEventListener("click", () => {
+      e.prog = b.dataset.prog; e.joue = false; charger(); redemarrer(); majBoutons(); afficher();
+      msg.textContent = e.prog === "libre"
+        ? "Page blanche : toute la mémoire vaut 0. Choisis une instruction pour chaque case, à toi de programmer !"
+        : `Programme « ${PROGRAMMES[e.prog].nom} » chargé dans la mémoire. Avance pas à pas, ou lance-le.`;
+    }));
+    cmd.querySelectorAll("[data-vitesse]").forEach((b) => b.addEventListener("click", () => { e.vitesse = b.dataset.vitesse; majBoutons(); }));
+    charger(); redemarrer(); majBoutons(); afficher();
+    msg.textContent = "Le processeur est prêt : le compteur de programme vaut 0. Clique sur « Phase suivante » pour qu'il aille chercher sa première instruction.";
+  }
+
+  DEFIS["cpu-instruction"] = (d) => d.sim === "cpu" && d.pas >= 3 && d.instr >= 1;
+  DEFIS["cpu-add7"] = (d) => d.sim === "cpu" && d.prog === "addition" && d.halt && d.out === 7;
+  DEFIS["cpu-add9"] = (d) => d.sim === "cpu" && d.prog === "addition" && d.halt && d.out === 9;
+  DEFIS["cpu-compte10"] = (d) => d.sim === "cpu" && d.prog === "compter" && d.out === 10;
+  DEFIS["cpu-blink"] = (d) => d.sim === "cpu" && d.prog === "blink" && d.changements >= 4;
+  DEFIS["cpu-rebours"] = (d) => d.sim === "cpu" && d.prog === "rebours" && d.halt && d.out === 0;
+  DEFIS["cpu-12"] = (d) => d.sim === "cpu" && d.prog === "libre" && d.out === 12;
+  DEFIS["cpu-table3"] = (d) => d.sim === "cpu" && d.prog === "libre" && [3, 6, 9, 12].every((v) => d.sorties.includes(v));
+
+
   /* ---------- Déclaration des simulateurs ---------- */
 
   S.ajouter("inter-logique", simInterLogique);
@@ -1579,7 +1806,8 @@
   S.ajouter("horloge", simHorloge);
   S.ajouter("bascule-d", simBasculeD);
   S.ajouter("compteur", simCompteur);
+  S.ajouter("cpu", simCpu);
 
   /* Pour les modules suivants */
-  window.CircuitsLogique = { PORTES, symbolePorte, tableVerite, poussoir, boutonEntree, majBoutonEntree, deleguer, rangeeBits, majRangee, brancherRangee, enBinaire, afficheur7, CHIFFRES, CHIFFRES_4511, chronogramme, noter, impulsion };
+  window.CircuitsLogique = { PORTES, symbolePorte, tableVerite, poussoir, boutonEntree, majBoutonEntree, deleguer, rangeeBits, majRangee, brancherRangee, enBinaire, afficheur7, CHIFFRES, CHIFFRES_4511, chronogramme, noter, impulsion, INSTR };
 })();
