@@ -126,8 +126,7 @@ comment elle « réfléchit » : des portes logiques jusqu'au processeur de la P
 
     Bascules, horloge, registres et compteurs.
 
-    *Bientôt*
-    { .a-venir }
+    [:octicons-arrow-right-24: C'est parti](module-9/index.md)
 
 -   :material-cpu-64-bit:{ .lg } **10 · Un mini processeur**
 

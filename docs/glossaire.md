@@ -12,6 +12,9 @@
 **Anode**
 :   La patte **+** d'une diode ou d'une LED (la patte longue d'une LED neuve).
 
+**Bascule**
+:   Petit circuit qui garde un bit (0 ou 1). La **bascule RS** : deux portes rebouclées. La **bascule D** copie son entrée au top d'horloge.
+
 **Base, collecteur, émetteur**
 :   Les trois pattes d'un transistor. Un petit courant dans la **base** laisse passer un grand courant du **collecteur** vers l'**émetteur**.
 
@@ -36,6 +39,9 @@
 
 **CMOS**
 :   La façon dont sont fabriquées presque toutes les puces modernes : des transistors montés par paires, l'un vers le +, l'autre vers le −. Au repos, une porte CMOS ne consomme presque rien.
+
+**Compteur**
+:   Circuit qui ajoute 1 à chaque top d'horloge. Fait de bascules, chacune deux fois plus lente que la précédente.
 
 **Condensateur**
 :   Composant qui stocke un peu d'électricité, comme un petit réservoir. Les condensateurs **chimiques** ont un sens (patte longue = +).
@@ -73,17 +79,26 @@
 **Fiche technique (datasheet)**
 :   Le document publié par le fabricant d'un composant : brochage, tensions, courants maximum… Gratuit, en anglais.
 
+**Front montant**
+:   L'instant où un signal passe de 0 à 1. Les bascules D réagissent au front montant de l'horloge.
+
 **Gain (β)**
 :   Le nombre par lequel un transistor multiplie le courant de base (100 à 800 pour un BC547).
 
 **GPIO**
 :   *General Purpose Input/Output* : une broche de microcontrôleur que le programme peut commander (sortie) ou lire (entrée).
 
+**Hertz (Hz)**
+:   L'unité de fréquence : le nombre de fois par seconde. 1 MHz = un million de hertz.
+
 **Hexadécimal**
 :   Écriture des nombres en base 16 : 0 à 9 puis A à F. Un chiffre hexadécimal = 4 bits.
 
 **HIGH, LOW**
 :   Les deux niveaux logiques d'une broche : HIGH (1) = la tension d'alimentation (5 V ou 3,3 V), LOW (0) = 0 V.
+
+**Horloge**
+:   Signal qui passe sans arrêt de 0 à 1 et de 1 à 0, et donne le rythme à toutes les bascules d'un circuit.
 
 **Isolant**
 :   Matière qui ne laisse pas passer le courant (plastique, bois sec, verre…).
@@ -136,6 +151,12 @@
 **Puissance**
 :   L'énergie consommée chaque seconde. Se note P, se mesure en watts (W) :
     \(P = U \times I\).
+
+**Rebond**
+:   Quand le contact d'un bouton se ferme, il rebondit quelques fois en quelques millisecondes. Un compteur peut compter chaque rebond.
+
+**Registre**
+:   Plusieurs bascules D avec la même horloge : elles gardent un nombre.
 
 **Résistance**
 :   La difficulté qu'a le courant à traverser une matière. Se mesure en ohms (Ω).

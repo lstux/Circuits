@@ -1151,6 +1151,417 @@
   DEFIS["calc-trop"] = (d) => d.sim === "calculatrice" && d.somme > 9;
 
 
+  /* =====================================================================
+   * Module 9 · La mémoire
+   * ===================================================================== */
+
+  /* Chronogramme : des lignes de signaux 0/1 au cours du temps (fenêtre de `duree` s) */
+  function chronogramme(x0, y0, l, hLigne, noms, histo, t, duree) {
+    let s = "";
+    noms.forEach((nom, k) => {
+      const yb = y0 + k * hLigne + hLigne - 6, yh = y0 + k * hLigne + 8;
+      const X = (tt) => x0 + (l * (tt - t + duree)) / duree;
+      let pts = [];
+      let prec = null;
+      histo.forEach((h) => {
+        const x = Math.max(x0, X(h.t));
+        const y = h.v[k] ? yh : yb;
+        if (prec !== null && prec !== y) pts.push(`${x.toFixed(1)},${prec}`);
+        pts.push(`${x.toFixed(1)},${y}`);
+        prec = y;
+      });
+      if (prec !== null) pts.push(`${x0 + l},${prec}`);
+      s += `<text x="${x0 - 8}" y="${yb - 2}" text-anchor="end" class="sim-etiquette">${nom}</text>
+        <line x1="${x0}" y1="${yb}" x2="${x0 + l}" y2="${yb}" class="sim-grille" />
+        <polyline points="${pts.join(" ")}" class="sim-trace-logique" />`;
+    });
+    return s;
+  }
+  function noter(histo, t, v, duree) {
+    const der = histo[histo.length - 1];
+    if (!der || der.v.join() !== v.join()) histo.push({ t, v: v.slice() });
+    while (histo.length > 2 && histo[1].t < t - duree) histo.shift();
+  }
+
+  /* Bouton qu'on « appuie » un court instant (clic, doigt ou clavier) */
+  function impulsion(bouton, duree, debut, fin) {
+    bouton.addEventListener("click", () => {
+      if (bouton.classList.contains("appuye")) return;
+      bouton.classList.add("appuye");
+      debut();
+      setTimeout(() => { bouton.classList.remove("appuye"); fin(); }, duree);
+    });
+  }
+
+  /* ---------- 9.1 La bascule RS (deux portes NON-OU qui se tiennent) ---------- */
+
+  function simBasculeRS(hote) {
+    const c = cadre(
+      "La bascule RS",
+      "Appuie un instant sur S (mise à 1) ou sur R (remise à 0), puis lâche. La LED se souvient-elle ?"
+    );
+    const scene = c.querySelector(".sim-scene");
+    scene.classList.add("sim-logique");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `<div class="sim-choix">
+        <button type="button" class="sim-poussoir" data-role="s">S · mise à 1</button>
+        <button type="button" class="sim-poussoir" data-role="r">R · remise à 0</button>
+        <button type="button" class="sim-poussoir" data-role="sr">Les deux en même temps</button>
+      </div>`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { s: 0, r: 0, q: 0, qb: 1, deux: false, fois: 0 };
+    c.etat = e;
+
+    function stabiliser() {
+      for (let k = 0; k < 4; k++) {
+        e.q = +!(e.r || e.qb);
+        e.qb = +!(e.s || e.q);
+      }
+    }
+    function dessiner() {
+      const f = (v) => `sim-fil-logique ${v ? "niveau-1" : "niveau-0"}`;
+      scene.innerHTML = `
+        <svg viewBox="0 0 480 250" role="img" aria-label="Deux portes NON-OU qui se tiennent par la main : une bascule RS">
+          <text x="10" y="60" class="sim-nom-entree ${e.r ? "niveau-1" : ""}">R=${e.r}</text>
+          <text x="10" y="210" class="sim-nom-entree ${e.s ? "niveau-1" : ""}">S=${e.s}</text>
+          <path class="${f(e.r)}" d="M60 55 H170" />
+          <path class="${f(e.s)}" d="M60 205 H170" />
+          <path class="${f(e.q)}" d="M270 70 H390 M300 70 V120 H150 V175 H170" />
+          <path class="${f(e.qb)}" d="M270 190 H340 M310 190 V140 H140 V85 H170" />
+          <circle cx="300" cy="70" r="5" class="sim-noeud ${e.q ? "niveau-1" : ""}" />
+          <circle cx="310" cy="190" r="5" class="sim-noeud ${e.qb ? "niveau-1" : ""}" />
+          ${symbolePorte("nonou", 220, 70, [e.r, e.qb, e.q])}
+          ${symbolePorte("nonou", 220, 190, [e.q, e.s, e.qb])}
+          <path class="${f(e.q)}" d="M390 70 H413 V82" />
+          <g transform="translate(420,30)">${dessinLed(0, 0, LEDS.rouge.hex)}</g>
+          <text x="352" y="60" class="sim-nom-entree ${e.q ? "niveau-1" : ""}">Q=${e.q}</text>
+          <text x="346" y="195" class="sim-nom-entree ${e.qb ? "niveau-1" : ""}">Q̄=${e.qb}</text>
+        </svg>`;
+      eclairerLed(scene.querySelector(".sim-led"), e.q ? 0.9 : 0);
+    }
+    function maj(texte) {
+      dessiner();
+      if (texte) { msg.textContent = texte; return; }
+      if (e.s && e.r) msg.textContent = "S et R appuyés ensemble : les deux portes reçoivent un 1, Q et Q̄ valent 0 tous les deux. C'est l'état « interdit » : Q̄ devrait être l'inverse de Q !";
+      else if (e.s) msg.textContent = "S appuyé : la porte du bas donne Q̄ = 0, donc la porte du haut reçoit deux 0 et donne Q = 1.";
+      else if (e.r) msg.textContent = "R appuyé : la porte du haut reçoit un 1, elle donne Q = 0. La LED s'éteint.";
+      else msg.textContent = e.q
+        ? "Les boutons sont relâchés… et la LED reste allumée ! Q = 1 revient sur la porte du bas, qui garde Q̄ = 0, qui garde Q = 1. La bascule se souvient."
+        : "Les boutons sont relâchés et la LED reste éteinte : la bascule se souvient qu'on l'a remise à 0.";
+    }
+    const b = (r) => cmd.querySelector(`[data-role="${r}"]`);
+    impulsion(b("s"), 500, () => { e.s = 1; e.deux = false; stabiliser(); maj(); }, () => { e.s = 0; stabiliser(); if (e.q) e.fois++; maj(); });
+    impulsion(b("r"), 500, () => { e.r = 1; e.deux = false; stabiliser(); maj(); }, () => { e.r = 0; stabiliser(); maj(); });
+    impulsion(b("sr"), 700, () => { e.s = 1; e.r = 1; e.deux = true; stabiliser(); maj(); }, () => {
+      e.s = 0; e.r = 0;
+      // les deux portes repartent en même temps : la plus rapide gagne, au hasard
+      if (Math.random() < 0.5) { e.q = 1; e.qb = 0; } else { e.q = 0; e.qb = 1; }
+      maj(`On lâche les deux en même temps… et la bascule tombe au hasard sur Q = ${e.q}. Les deux portes ont fait la course, et on ne sait pas laquelle gagne. C'est pour ça qu'on n'appuie jamais sur S et R ensemble.`);
+    });
+    stabiliser();
+    maj();
+  }
+
+  DEFIS["rs-allume"] = (d) => d.sim === "bascule-rs" && d.q === 1 && !d.s && !d.r && !d.deux;
+  DEFIS["rs-eteint"] = (d, m) => {
+    if (d.sim !== "bascule-rs") return false;
+    if (d.q === 1 && !d.s) m.allume = true;
+    return !!m.allume && d.q === 0 && !d.s && !d.r && !d.deux;
+  };
+  DEFIS["rs-deux"] = (d) => d.sim === "bascule-rs" && d.deux;
+
+  /* ---------- 9.2 L'horloge : un 555 en astable ---------- */
+
+  function simHorloge(hote) {
+    const c = cadre(
+      "L'horloge du circuit",
+      "Le 555 fait clignoter la LED tout seul. Change la résistance R2 et le condensateur C : l'horloge bat plus vite ou plus lentement."
+    );
+    const scene = c.querySelector(".sim-scene");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `
+      ${boutonsChoix([{ v: 10000, t: "10 kΩ" }, { v: 47000, t: "47 kΩ" }, { v: 100000, t: "100 kΩ" }], "r2", "R2 :")}
+      ${boutonsChoix([{ v: 1e-6, t: "1 µF" }, { v: 10e-6, t: "10 µF" }, { v: 22e-6, t: "22 µF" }], "cap", "C :")}`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { r2: 47000, cap: 10e-6, f: 0, sortie: 0, tops: 0 };
+    c.etat = e;
+    const R1 = 1000;
+    let t = 0, phase = 0;
+    const histo = [];
+    const DUREE = 6;
+
+    scene.innerHTML = `
+      <svg viewBox="0 0 520 250" role="img" aria-label="Un circuit 555 qui fait clignoter une LED, et la courbe de sa sortie">
+        <rect x="40" y="30" width="110" height="110" rx="6" class="sim-puce" />
+        <text x="95" y="80" text-anchor="middle" class="sim-blanc">555</text>
+        <text x="95" y="100" text-anchor="middle" class="sim-blanc petit">horloge</text>
+        <text x="40" y="158" class="sim-etiquette">R1 = 1 kΩ, <tspan data-role="txt"></tspan></text>
+        <path class="sim-fil-logique niveau-0" data-role="fs" d="M150 85 H200" />
+        ${dessinResistance(245, 85)}
+        <text x="245" y="70" text-anchor="middle" class="sim-etiquette">1 kΩ</text>
+        <path class="sim-fil" d="M290 85 H303 V122" />
+        <g transform="translate(310,70)">${dessinLed(0, 0, LEDS.verte.hex)}</g>
+        <text x="370" y="70" class="sim-grand" data-role="f"></text>
+        <text x="370" y="92" class="sim-etiquette">tops par seconde</text>
+        <text x="370" y="125" class="sim-etiquette" data-role="tops"></text>
+        <g data-role="chrono"></g>
+      </svg>`;
+    const svg = scene.querySelector("svg");
+    const led = svg.querySelector(".sim-led");
+
+    function regler() {
+      e.f = 1.44 / ((R1 + 2 * e.r2) * e.cap);
+      activer(cmd, "r2", e.r2);
+      activer(cmd, "cap", e.cap);
+      svg.querySelector('[data-role="f"]').textContent = `${S.fmtCourt(e.f)} Hz`;
+      svg.querySelector('[data-role="txt"]').textContent = `R2 ${S.ohms(e.r2)}, C ${S.fmtCourt(e.cap * 1e6)} µF`;
+      msg.textContent = e.f < 1
+        ? `Environ ${S.fmtCourt(e.f)} top par seconde : une horloge tranquille, on a le temps de compter. f = 1,44 ÷ ((R1 + 2 × R2) × C).`
+        : e.f > 5
+          ? `Environ ${S.fmtCourt(e.f)} tops par seconde : la LED clignote très vite. Une puce comme la Pico bat 125 millions de fois par seconde !`
+          : `Environ ${S.fmtCourt(e.f)} tops par seconde. Plus R2 ou C sont grands, plus le condensateur met de temps à se remplir et à se vider (module 4), plus l'horloge est lente.`;
+    }
+    boucle((dt) => {
+      t += dt;
+      const periode = 1 / e.f;
+      const haut = (R1 + e.r2) / (R1 + 2 * e.r2); // part du temps où la sortie est à 1
+      phase = (phase + dt / periode) % 1;
+      const s = phase < haut ? 1 : 0;
+      if (s && !e.sortie) e.tops++;
+      if (s !== e.sortie) {
+        e.sortie = s;
+        eclairerLed(led, s ? 0.9 : 0);
+        const fs = svg.querySelector('[data-role="fs"]');
+        fs.classList.toggle("niveau-1", !!s); fs.classList.toggle("niveau-0", !s);
+        svg.querySelector('[data-role="tops"]').textContent = `${e.tops} top${e.tops > 1 ? "s" : ""} depuis le début`;
+      }
+      noter(histo, t, [s], DUREE);
+      svg.querySelector('[data-role="chrono"]').innerHTML = chronogramme(70, 180, 430, 60, ["sortie"], histo, t, DUREE);
+    });
+    cmd.querySelectorAll("[data-r2]").forEach((b) => b.addEventListener("click", () => { e.r2 = +b.dataset.r2; regler(); }));
+    cmd.querySelectorAll("[data-cap]").forEach((b) => b.addEventListener("click", () => { e.cap = +b.dataset.cap; regler(); }));
+    regler();
+  }
+
+  DEFIS["h-lent"] = (d) => d.sim === "horloge" && d.f < 1;
+  DEFIS["h-rapide"] = (d) => d.sim === "horloge" && d.f > 5;
+
+  /* ---------- 9.3 La bascule D et le registre ---------- */
+
+  function simBasculeD(hote) {
+    const n = parseInt(hote.dataset.bits || "1", 10);
+    const registre = n > 1;
+    const c = cadre(
+      registre ? "Le registre 4 bits" : "La bascule D",
+      registre
+        ? "Prépare un nombre sur les entrées D, puis donne un top d'horloge : le registre le copie et le garde, même si les entrées changent ensuite."
+        : "Choisis D, puis donne un top d'horloge. Q ne copie D qu'au moment du top, et le garde jusqu'au top suivant."
+    );
+    const scene = c.querySelector(".sim-scene");
+    if (!registre) scene.classList.add("sim-logique");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `${registre ? rangeeBits("d", 4, "Entrées D :") : `<div class="sim-choix">${boutonEntree("D")}</div>`}
+      <div class="sim-choix"><button type="button" class="sim-poussoir" data-role="clk">⏱ Top d'horloge</button></div>`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { d: 0, q: 0, clk: 0, tops: 0 };
+    c.etat = e;
+    let t = 0;
+    const histo = [];
+    const DUREE = 8;
+    let attente = 0;
+
+    function dessiner() {
+      if (registre) {
+        let s = "";
+        for (let k = 3; k >= 0; k--) {
+          const x = 70 + (3 - k) * 110;
+          const dv = (e.d >> k) & 1, qv = (e.q >> k) & 1;
+          s += `
+            <text x="${x}" y="25" text-anchor="middle" class="sim-poids">${1 << k}</text>
+            <text x="${x}" y="52" text-anchor="middle" class="sim-nom-entree ${dv ? "niveau-1" : ""}">D=${dv}</text>
+            <path class="sim-fil-logique ${dv ? "niveau-1" : "niveau-0"}" d="M${x} 60 V80" />
+            <rect x="${x - 38}" y="80" width="76" height="56" rx="6" class="sim-bloc-add" />
+            <text x="${x}" y="113" text-anchor="middle" class="sim-etiquette">bascule</text>
+            <path class="sim-fil-logique ${qv ? "niveau-1" : "niveau-0"}" d="M${x} 136 V160" />
+            <circle cx="${x}" cy="180" r="20" class="sim-lampe-bit ${qv ? "allume" : ""}" />
+            <text x="${x}" y="188" text-anchor="middle" class="sim-chiffre-bit petit">${qv}</text>`;
+        }
+        scene.innerHTML = `
+          <svg viewBox="0 0 480 240" role="img" aria-label="Quatre bascules D qui forment un registre">
+            <path class="sim-fil-logique ${e.clk ? "niveau-1" : "niveau-0"}" d="M20 108 H442" />
+            <text x="20" y="100" class="sim-etiquette">horloge</text>
+            ${s}
+            <text x="240" y="232" text-anchor="middle" class="sim-grand">mémoire : ${enBinaire(e.q, 4)} = ${e.q}</text>
+          </svg>`;
+        return;
+      }
+      scene.innerHTML = `
+        <svg viewBox="0 0 520 300" role="img" aria-label="Une bascule D, son horloge et le chronogramme de D, de l'horloge et de Q">
+          <text x="30" y="60" class="sim-nom-entree ${e.d ? "niveau-1" : ""}">D=${e.d}</text>
+          <text x="30" y="110" class="sim-nom-entree ${e.clk ? "niveau-1" : ""}">⏱=${e.clk}</text>
+          <path class="sim-fil-logique ${e.d ? "niveau-1" : "niveau-0"}" d="M95 55 H160" />
+          <path class="sim-fil-logique ${e.clk ? "niveau-1" : "niveau-0"}" d="M95 105 H160" />
+          <rect x="160" y="30" width="110" height="100" rx="6" class="sim-bloc-add" />
+          <text x="172" y="60" class="sim-etiquette">D</text>
+          <path d="M160 96 l12 9 l-12 9" class="sim-porte-trait" />
+          <text x="258" y="60" text-anchor="end" class="sim-etiquette">Q</text>
+          <text x="215" y="100" text-anchor="middle" class="sim-etiquette">bascule D</text>
+          <path class="sim-fil-logique ${e.q ? "niveau-1" : "niveau-0"}" d="M270 55 H353 V67" />
+          <g transform="translate(360,15)">${dessinLed(0, 0, LEDS.rouge.hex)}</g>
+          <text x="400" y="60" class="sim-nom-entree ${e.q ? "niveau-1" : ""}">Q=${e.q}</text>
+          ${chronogramme(70, 160, 430, 45, ["D", "⏱", "Q"], histo, t, DUREE)}
+        </svg>`;
+      eclairerLed(scene.querySelector(".sim-led"), e.q ? 0.9 : 0);
+    }
+    function maj(texte) {
+      if (registre) majRangee(cmd, "d", 4, e.d); else majBoutonEntree(cmd, "D", e.d);
+      dessiner();
+      if (texte) msg.textContent = texte;
+    }
+    boucle((dt) => {
+      t += dt;
+      if (registre) return;
+      noter(histo, t, [e.d, e.clk, e.q], DUREE);
+      attente -= dt;
+      if (attente <= 0) { attente = 0.05; dessiner(); }
+    });
+    if (registre) brancherRangee(cmd, "d", (k) => {
+      e.d ^= 1 << k;
+      maj(e.d === e.q ? "Les entrées et la mémoire sont pareilles." : `Les entrées valent ${enBinaire(e.d, 4)}, mais la mémoire garde ${enBinaire(e.q, 4)} : sans top d'horloge, le registre ne bouge pas.`);
+    });
+    else cmd.querySelector('[data-entree="D"]').addEventListener("click", () => {
+      e.d ^= 1;
+      maj(e.d === e.q ? `D = ${e.d}, Q = ${e.q} : pareil.` : `D passe à ${e.d}, mais Q reste à ${e.q} : sans top d'horloge, la bascule ne regarde pas D.`);
+    });
+    impulsion(cmd.querySelector('[data-role="clk"]'), 350, () => {
+      e.clk = 1; e.tops++;
+      const avant = e.q;
+      e.q = e.d;
+      maj(registre
+        ? `Top ! Le registre copie ${enBinaire(e.d, 4)} (${e.d}) et le garde.`
+        : `Top ! Au moment où l'horloge monte, Q copie D : Q = ${e.q}.${avant === e.q ? " (Il valait déjà " + avant + ".)" : ""}`);
+    }, () => { e.clk = 0; maj(); });
+    maj(registre ? "La mémoire vaut 0000. Prépare un nombre sur les entrées, puis donne un top." : "D = 0, Q = 0. Change D, puis donne un top d'horloge.");
+  }
+
+  DEFIS["d-capture"] = (d) => d.sim === "bascule-d" && d.q === 1 && d.tops > 0;
+  DEFIS["d-garde"] = (d, m) => {
+    if (d.sim !== "bascule-d") return false;
+    if (d.q === 1 && d.tops > 0) m.un = true;
+    return !!m.un && d.q === 1 && d.d === 0;
+  };
+  DEFIS["reg-10"] = (d) => d.sim === "bascule-d" && d.q === 10;
+  DEFIS["reg-garde"] = (d) => d.sim === "bascule-d" && d.q === 10 && d.d !== 10;
+
+  /* ---------- 9.4 Le compteur (74HC393), et sa remise à zéro à 10 ---------- */
+
+  function simCompteur(hote) {
+    const afficheur = hote.dataset.afficheur === "oui";
+    const c = cadre(
+      afficheur ? "Le compteur qui avance tout seul" : "Le compteur binaire",
+      afficheur
+        ? "Une horloge, un compteur, un décodeur, un afficheur. Lance l'horloge et regarde compter. Et si le compteur revenait à 0 après 9 ?"
+        : "Chaque top d'horloge ajoute 1. Regarde les bits : chacun bascule deux fois moins souvent que son voisin de droite."
+    );
+    const scene = c.querySelector(".sim-scene");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `
+      <div class="sim-choix">
+        <button type="button" class="sim-poussoir" data-role="clk">⏱ Top à la main</button>
+        <button type="button" data-role="auto">▶ Horloge automatique</button>
+        <button type="button" data-role="raz">↺ Remise à zéro</button>
+      </div>
+      ${afficheur
+        ? boutonsChoix([{ v: "non", t: "compter jusqu'à 15" }, { v: "oui", t: "revenir à 0 après 9" }], "dec", "Le compteur :")
+        : boutonsChoix([{ v: "propre", t: "bouton anti-rebond" }, { v: "rebond", t: "bouton ordinaire" }], "bouton", "Le bouton du top :")}`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { valeur: 0, tops: 0, auto: false, dec: "non", bouton: "propre", tour: false, rebond: false, apres9: false };
+    c.etat = e;
+    let t = 0, phase = 0, clk = 0, attente = 0;
+    const histo = [];
+    const DUREE = 8;
+
+    function avancer(source) {
+      e.tops++;
+      const avant = e.valeur;
+      e.valeur = (e.valeur + 1) % 16;
+      let texte = "";
+      if (afficheur && e.dec === "oui" && e.valeur === 10) {
+        e.valeur = 0;
+        e.apres9 = true;
+        texte = "9 + 1 = 10 = 1010 : les bits de 8 et de 2 valent 1 en même temps. La porte ET le voit, et remet aussitôt le compteur à 0. Un compteur décimal !";
+      } else if (avant === 15) {
+        e.tour = true;
+        texte = "15 + 1 = 16… qui ne tient pas sur 4 bits : le compteur repart de 0, comme un compteur kilométrique qui fait le tour.";
+      } else if (afficheur && e.valeur > 9) texte = `${e.valeur} = ${enBinaire(e.valeur, 4)} : le décodeur ne sait pas l'afficher, l'afficheur s'éteint. Il faudrait revenir à 0 après 9…`;
+      else texte = `${source === "rebond" ? "" : "Top ! "}${avant} + 1 = ${e.valeur}, soit ${enBinaire(e.valeur, 4)}.`;
+      return texte;
+    }
+
+    function dessiner() {
+      let s = "";
+      for (let k = 3; k >= 0; k--) {
+        const x = 60 + (3 - k) * 75;
+        const v = (e.valeur >> k) & 1;
+        s += `<circle cx="${x}" cy="50" r="24" class="sim-lampe-bit ${v ? "allume" : ""}" />
+          <text x="${x}" y="59" text-anchor="middle" class="sim-chiffre-bit petit">${v}</text>
+          <text x="${x}" y="95" text-anchor="middle" class="sim-poids">${1 << k}</text>`;
+      }
+      const allumes = e.valeur <= 9 ? CHIFFRES_4511[e.valeur] : "";
+      scene.innerHTML = `
+        <svg viewBox="0 0 520 ${afficheur ? 140 : 330}" role="img" aria-label="Un compteur 4 bits${afficheur ? " et son afficheur" : ", avec le chronogramme de l'horloge et des bits"}">
+          ${s}
+          <text x="${afficheur ? 330 : 400}" y="62" text-anchor="middle" class="sim-grand">= ${e.valeur}</text>
+          ${afficheur ? afficheur7(450, 70, allumes, false).replace('translate(450,70)', 'translate(450,70) scale(0.85)') : chronogramme(70, 120, 430, 40, ["⏱", "1", "2", "4", "8"], histo, t, DUREE)}
+        </svg>`;
+    }
+    function maj(texte) {
+      activer(cmd, "dec", e.dec);
+      activer(cmd, "bouton", e.bouton);
+      cmd.querySelector('[data-role="auto"]').textContent = e.auto ? "⏸ Arrêter l'horloge" : "▶ Horloge automatique";
+      dessiner();
+      if (texte) msg.textContent = texte;
+    }
+    boucle((dt) => {
+      t += dt;
+      if (e.auto) {
+        phase += dt * 2.5;
+        if (phase >= 1) phase -= 1;
+        const n = phase < 0.5 ? 1 : 0;
+        if (n && !clk) { clk = 1; maj(avancer("auto")); } else if (!n && clk) { clk = 0; }
+      }
+      noter(histo, t, [clk, e.valeur & 1, (e.valeur >> 1) & 1, (e.valeur >> 2) & 1, (e.valeur >> 3) & 1], DUREE);
+      attente -= dt;
+      if (!afficheur && attente <= 0) { attente = 0.05; dessiner(); }
+    });
+    impulsion(cmd.querySelector('[data-role="clk"]'), 250, () => {
+      clk = 1;
+      let texte = avancer("main");
+      if (e.bouton === "rebond") {
+        const extra = 1 + Math.floor(Math.random() * 3);
+        for (let k = 0; k < extra; k++) avancer("rebond");
+        e.rebond = true;
+        texte = `Un seul appui… et le compteur a avancé de ${extra + 1} ! Le contact du bouton a « rebondi » : en se fermant, il a fait plusieurs tops en quelques millisecondes. Le compteur, très rapide, les a tous comptés.`;
+      }
+      maj(texte);
+    }, () => { clk = 0; maj(); });
+    cmd.querySelector('[data-role="auto"]').addEventListener("click", () => { e.auto = !e.auto; maj(e.auto ? "L'horloge tourne : 2,5 tops par seconde." : "Horloge arrêtée."); });
+    cmd.querySelector('[data-role="raz"]').addEventListener("click", () => { e.valeur = 0; maj("Remise à zéro : tous les bits à 0."); });
+    cmd.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => { e.dec = b.dataset.dec; maj(e.dec === "oui" ? "Une porte ET surveille les bits de 8 et de 2. Quand les deux valent 1 (c'est 10), elle remet le compteur à zéro." : "Le compteur va jusqu'à 15."); }));
+    cmd.querySelectorAll("[data-bouton]").forEach((b) => b.addEventListener("click", () => { e.bouton = b.dataset.bouton; maj(); }));
+    maj(afficheur ? "Lance l'horloge, ou donne des tops à la main." : "Le compteur vaut 0. Donne des tops, à la main ou avec l'horloge.");
+  }
+
+  DEFIS["cpt-5"] = (d) => d.sim === "compteur" && d.valeur === 5;
+  DEFIS["cpt-tour"] = (d) => d.sim === "compteur" && d.tour;
+  DEFIS["cpt-rebond"] = (d) => d.sim === "compteur" && d.rebond;
+  DEFIS["cpt-decimal"] = (d) => d.sim === "compteur" && d.apres9;
+
+
   /* ---------- Déclaration des simulateurs ---------- */
 
   S.ajouter("inter-logique", simInterLogique);
@@ -1164,7 +1575,11 @@
   S.ajouter("additionneur", simAdditionneur);
   S.ajouter("sept-segments", simSeptSegments);
   S.ajouter("calculatrice", simCalculatrice);
+  S.ajouter("bascule-rs", simBasculeRS);
+  S.ajouter("horloge", simHorloge);
+  S.ajouter("bascule-d", simBasculeD);
+  S.ajouter("compteur", simCompteur);
 
   /* Pour les modules suivants */
-  window.CircuitsLogique = { PORTES, symbolePorte, tableVerite, poussoir, boutonEntree, majBoutonEntree, deleguer, rangeeBits, majRangee, brancherRangee, enBinaire, afficheur7, CHIFFRES, CHIFFRES_4511 };
+  window.CircuitsLogique = { PORTES, symbolePorte, tableVerite, poussoir, boutonEntree, majBoutonEntree, deleguer, rangeeBits, majRangee, brancherRangee, enBinaire, afficheur7, CHIFFRES, CHIFFRES_4511, chronogramme, noter, impulsion };
 })();

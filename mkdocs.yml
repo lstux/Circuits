@@ -157,5 +157,12 @@ nav:
       - "8.3 · L'additionneur 4 bits": module-8/additionneur.md
       - "8.4 · L'afficheur 7 segments": module-8/sept-segments.md
       - "Bilan du module 8": module-8/bilan.md
+  - "Module 9 · La mémoire":
+      - module-9/index.md
+      - "9.1 · La bascule qui se souvient": module-9/bascule-rs.md
+      - "9.2 · L'horloge": module-9/horloge.md
+      - "9.3 · La bascule D et le registre": module-9/bascule-d.md
+      - "9.4 · Le compteur": module-9/compteur.md
+      - "Bilan du module 9": module-9/bilan.md
   - Glossaire: glossaire.md
   - Réglages: reglages.md

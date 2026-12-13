@@ -140,3 +140,18 @@
 
 /* Une commande masquée l'est vraiment (les .sim-choix sont en flex) */
 .sim-commandes [hidden] { display: none !important; }
+
+/* ---------- Module 9 ---------- */
+
+/* Les boutons-poussoirs qu'on appuie un instant */
+.sim-commandes button.sim-poussoir { min-height: 2.6rem; font-weight: 700; }
+.sim-commandes button.sim-poussoir.appuye {
+  background: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: #fff;
+  transform: translateY(2px);
+}
+
+/* Les chronogrammes */
+.sim-trace-logique { fill: none; stroke: #e67e22; stroke-width: 3; stroke-linejoin: round; }
+.sim-scene .sim-chiffre-bit.petit { font-size: 22px; }
