@@ -1789,6 +1789,484 @@
   DEFIS["cpu-table3"] = (d) => d.sim === "cpu" && d.prog === "libre" && [3, 6, 9, 12].every((v) => d.sorties.includes(v));
 
 
+  /* =====================================================================
+   * Module 11 · La Pico vue de l'intérieur
+   * ===================================================================== */
+
+  const nombreFr = (v, d) => v.toLocaleString("fr-FR", { maximumFractionDigits: d === undefined ? 2 : d });
+  const hex8 = (v) => "0x" + (v >>> 0).toString(16).padStart(8, "0");
+  function duree(s) {
+    if (s >= 1) return `${nombreFr(s)} s`;
+    if (s >= 1e-3) return `${nombreFr(s * 1e3)} ms`;
+    if (s >= 1e-6) return `${nombreFr(s * 1e6)} µs`;
+    return `${nombreFr(s * 1e9, 0)} ns`;
+  }
+
+  /* ---------- 11.1 La carte de la puce RP2040 ---------- */
+
+  const BLOCS_RP = [
+    { id: "coeur0", t: "Cœur 0", x: 20, y: 20, w: 85, h: 62, cl: "coeur",
+      d: "Un processeur Cortex-M0+ de 32 bits. Comme Renard-1, il a un compteur de programme, un registre d'instruction, une UAL… mais 16 registres de 32 bits au lieu d'un seul de 4 bits, et une cinquantaine d'instructions. Tu connais : module 10." },
+    { id: "coeur1", t: "Cœur 1", x: 115, y: 20, w: 85, h: 62, cl: "coeur",
+      d: "Un deuxième processeur, identique au premier ! La Pico peut faire deux choses à la fois. MicroPython n'utilise que le cœur 0, sauf si on lui demande." },
+    { id: "sram", t: "SRAM 264 Ko", x: 210, y: 20, w: 180, h: 62, cl: "memoire",
+      d: "La mémoire vive : 264 Ko, plus de 2 millions de bits. Chaque bit est gardé par une petite bascule de 6 transistors (module 9). Elle s'efface quand on coupe le courant : les variables de ton programme y vivent." },
+    { id: "bus", t: "Le bus : le grand carrefour", x: 20, y: 92, w: 370, h: 26, cl: "bus",
+      d: "Des centaines de fils qui relient les cœurs aux mémoires et aux périphériques. Comme les fils entre la mémoire et les registres de Renard-1, mais en 32 bits." },
+    { id: "rom", t: "ROM 16 Ko", x: 20, y: 128, w: 85, h: 50, cl: "memoire",
+      d: "Une mémoire gravée en usine, qu'on ne peut pas modifier. Elle contient le tout premier programme lancé à l'allumage : celui qui fait apparaître le disque RPI-RP2 quand on branche la Pico en appuyant sur BOOTSEL." },
+    { id: "flash", t: "Accès flash", x: 115, y: 128, w: 85, h: 50, cl: "memoire",
+      d: "Ton programme, et MicroPython lui-même, sont rangés dans une puce de mémoire flash de 2 Mo, posée à côté du RP2040 sur la carte. Elle garde tout sans courant. Ce bloc permet aux cœurs d'y lire leurs instructions." },
+    { id: "horloge", t: "Horloges", x: 210, y: 128, w: 85, h: 50, cl: "temps",
+      d: "Un quartz de 12 MHz sur la carte, et un circuit (une PLL) qui multiplie sa fréquence : 125 millions de tops par seconde. C'est l'horloge du module 9, en très, très rapide." },
+    { id: "timer", t: "Timer", x: 305, y: 128, w: 85, h: 50, cl: "temps",
+      d: "Un compteur (module 9) qui avance d'un cran à chaque microseconde. C'est lui que time.sleep() regarde pour savoir quand la demi-seconde est passée." },
+    { id: "gpio", t: "GPIO", x: 20, y: 188, w: 85, h: 50, cl: "broches",
+      d: "Les 30 broches GPIO et leurs registres de commande. On écrit un 1 dans le bon bit d'un registre, et la broche passe à 3,3 V : c'est la fiche 11.2. Tu connais : module 6." },
+    { id: "pio", t: "PIO × 2", x: 115, y: 188, w: 85, h: 50, cl: "broches",
+      d: "Deux blocs de 4 minuscules processeurs qui ne savent faire qu'une chose : remuer des broches, très vite et très régulièrement. C'est une spécialité de la Pico." },
+    { id: "comm", t: "UART SPI I2C", x: 210, y: 188, w: 85, h: 50, cl: "broches",
+      d: "Des circuits pour discuter avec d'autres puces (capteurs, écrans, autres cartes) en envoyant les bits les uns après les autres sur quelques fils." },
+    { id: "pwm", t: "PWM", x: 305, y: 188, w: 85, h: 50, cl: "broches",
+      d: "Des compteurs qui allument et éteignent une broche très vite, plus ou moins longtemps à chaque fois : pour faire varier la lumière d'une LED ou la vitesse d'un moteur." },
+    { id: "adc", t: "ADC", x: 20, y: 248, w: 85, h: 42, cl: "broches",
+      d: "Le convertisseur analogique-numérique : il transforme une tension entre 0 et 3,3 V en un nombre de 12 bits (de 0 à 4095). Il a aussi un thermomètre intégré !" },
+    { id: "usb", t: "USB", x: 115, y: 248, w: 85, h: 42, cl: "broches",
+      d: "Le circuit qui parle avec l'ordinateur par le câble USB : c'est par là que Thonny envoie ton programme." },
+  ];
+
+  function simRp2040(hote) {
+    const c = cadre(
+      "La carte de la puce RP2040",
+      "Voici le plan de la puce de la Pico, vu de très près. Touche chaque bloc pour savoir ce qu'il fait."
+    );
+    const scene = c.querySelector(".sim-scene");
+    scene.classList.add("sim-logique");
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { choisi: "", vus: [], total: BLOCS_RP.length };
+    c.etat = e;
+
+    function dessiner() {
+      const blocs = BLOCS_RP.map((b) => `
+        <g class="sim-cliquable rp-bloc rp-${b.cl} ${e.choisi === b.id ? "choisi" : ""} ${e.vus.includes(b.id) ? "vu" : ""}" data-role="${b.id}" tabindex="0" role="button" aria-label="${b.t}" aria-pressed="${e.choisi === b.id}">
+          <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="5" />
+          <text x="${b.x + b.w / 2}" y="${b.y + b.h / 2 + 4}" text-anchor="middle">${b.t}</text>
+          ${e.vus.includes(b.id) ? `<text x="${b.x + b.w - 9}" y="${b.y + 13}" text-anchor="middle" class="rp-coche">✓</text>` : ""}
+        </g>`).join("");
+      scene.innerHTML = `
+        <svg viewBox="0 0 410 310" role="img" aria-label="Plan de la puce RP2040, ${e.vus.length} blocs visités sur ${e.total}">
+          <rect x="6" y="6" width="398" height="298" rx="10" class="rp-puce" />
+          ${blocs}
+          <text x="300" y="266" text-anchor="middle" class="rp-nom">RP2040</text>
+          <text x="300" y="284" text-anchor="middle" class="rp-legende">${e.vus.length} / ${e.total} blocs visités</text>
+        </svg>`;
+    }
+    deleguer(scene, BLOCS_RP.map((b) => b.id), (r) => {
+      const b = BLOCS_RP.find((x) => x.id === r);
+      e.choisi = r;
+      vus(e.vus, r);
+      dessiner();
+      msg.textContent = `${b.t} : ${b.d}${e.vus.length === e.total ? " Tu as visité toute la puce !" : ""}`;
+    });
+    dessiner();
+    msg.textContent = "La puce mesure 7 mm de côté. Dedans, le silicium ne fait qu'environ 1,5 mm de côté. Touche un bloc pour commencer la visite.";
+  }
+
+  DEFIS["rp-coeur"] = (d) => d.sim === "rp2040" && (d.vus.includes("coeur0") || d.vus.includes("coeur1"));
+  DEFIS["rp-tout"] = (d) => d.sim === "rp2040" && d.vus.length === d.total;
+
+  /* ---------- 11.2 Les registres qui commandent les broches ---------- */
+
+  function simGpioRegistres(hote) {
+    const c = cadre(
+      "Les registres des broches",
+      "Deux registres de 32 bits commandent les broches : GPIO_OE (sortie ou pas) et GPIO_OUT (1 ou 0). Le bit n° 25 commande GP25, la LED de la carte."
+    );
+    const scene = c.querySelector(".sim-scene");
+    scene.classList.add("sim-logique");
+    const cmd = c.querySelector(".sim-commandes");
+    const options = Array.from({ length: 29 }, (_, k) => `<option value="${k}" ${k === 25 ? "selected" : ""}>GP${k}${k === 25 ? " (LED de la carte)" : k === 15 ? " (notre LED)" : ""}</option>`).join("");
+    cmd.innerHTML = `
+      <div class="sim-choix"><span class="sim-legende">Broche :</span><select data-role="broche" aria-label="Broche choisie">${options}</select></div>
+      <div class="sim-choix">
+        <button type="button" class="sim-entree" data-reg="oe"><span>GPIO_OE</span> <b>0</b></button>
+        <button type="button" class="sim-entree" data-reg="out"><span>GPIO_OUT</span> <b>0</b></button>
+        <button type="button" data-role="zero">Tout à 0</button>
+      </div>`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { broche: 25, oe: 0, out: 0, oubli: false, led25: false, led15: false };
+    c.etat = e;
+    const bit = (v, k) => (v >>> k) & 1;
+    const X = (i) => 14 + i * 12 + Math.floor(i / 8) * 4; // i = 0 pour le bit 31
+
+    function registre(nom, adr, v, y) {
+      let s = `<text x="14" y="${y - 6}" class="gp-nom">${nom} <tspan class="gp-adr">(adresse ${adr})</tspan> = ${hex8(v)}</text>`;
+      for (let i = 0; i < 32; i++) {
+        const k = 31 - i;
+        const on = bit(v, k);
+        s += `<g class="${k <= 28 ? "sim-cliquable " : ""}gp-bit ${on ? "un" : ""} ${k === e.broche ? "choisi" : ""} ${k > 29 ? "inutile" : ""}" data-role="${nom === "GPIO_OE" ? "oe" : "out"}-${k}" tabindex="-1" role="button" aria-label="${nom}, bit ${k}">
+          <rect x="${X(i)}" y="${y}" width="11" height="18" rx="2" />
+          <text x="${X(i) + 5.5}" y="${y + 13}" text-anchor="middle">${on}</text></g>`;
+      }
+      [31, 25, 15, 0].forEach((k) => { s += `<text x="${X(31 - k) + 5.5}" y="${y + 30}" text-anchor="middle" class="gp-num">${k}</text>`; });
+      return s;
+    }
+
+    function dessiner() {
+      const sortie = (k) => bit(e.oe, k);
+      const niveau = (k) => sortie(k) && bit(e.out, k);
+      const etatBroche = (k) => sortie(k) ? (bit(e.out, k) ? "3,3 V" : "0 V") : "entrée";
+      const autre = e.broche !== 15 && e.broche !== 25;
+      scene.innerHTML = `
+        <svg viewBox="0 0 420 320" role="img" aria-label="Registres GPIO_OE et GPIO_OUT, et la carte Pico">
+          ${registre("GPIO_OE", "0xd0000020", e.oe, 24)}
+          ${registre("GPIO_OUT", "0xd0000010", e.out, 82)}
+          <rect x="20" y="150" width="280" height="110" rx="8" class="gp-carte" />
+          <rect x="8" y="188" width="26" height="34" rx="3" class="gp-usb" />
+          <rect x="130" y="180" width="54" height="54" rx="4" class="gp-rp" />
+          <text x="157" y="211" text-anchor="middle" class="gp-rp-nom">RP2040</text>
+          ${Array.from({ length: 20 }, (_, k) => `<circle cx="${34 + k * 13.5}" cy="160" r="3" class="gp-trou" /><circle cx="${34 + k * 13.5}" cy="250" r="3" class="gp-trou" />`).join("")}
+          <circle cx="56" cy="192" r="8" class="gp-led ${niveau(25) ? "allume verte" : ""}" />
+          <text x="56" y="218" text-anchor="middle" class="gp-etiquette">GP25</text>
+          <text x="56" y="230" text-anchor="middle" class="gp-etiquette">${etatBroche(25)}</text>
+          <circle cx="${34 + 9 * 13.5}" cy="250" r="5" class="gp-trou choisi" />
+          <text x="${34 + 9 * 13.5}" y="242" text-anchor="middle" class="gp-etiquette">GP15</text>
+          <path d="M${34 + 9 * 13.5} 255 V290 H330" class="sim-fil-logique ${niveau(15) ? "niveau-1" : "niveau-0"}" />
+          <rect x="315" y="284" width="30" height="12" rx="3" class="gp-resistance" />
+          <text x="330" y="312" text-anchor="middle" class="gp-etiquette">330 Ω</text>
+          <path d="M345 290 H370" class="sim-fil-logique ${niveau(15) ? "niveau-1" : "niveau-0"}" />
+          <circle cx="382" cy="290" r="11" class="gp-led ${niveau(15) ? "allume" : ""}" />
+          <path d="M393 290 H410 V150" class="sim-fil-logique niveau-0" />
+          <text x="406" y="145" text-anchor="end" class="gp-etiquette">GND</text>
+          <text x="382" y="270" text-anchor="middle" class="gp-etiquette">${etatBroche(15)}</text>
+          ${autre ? `<text x="240" y="205" text-anchor="middle" class="gp-etiquette">GP${e.broche} :</text><text x="240" y="219" text-anchor="middle" class="gp-etiquette fort">${etatBroche(e.broche)}</text>` : ""}
+        </svg>`;
+    }
+    function maj() {
+      const k = e.broche;
+      const o = bit(e.oe, k), v = bit(e.out, k);
+      e.led25 = !!(bit(e.oe, 25) && bit(e.out, 25));
+      e.led15 = !!(bit(e.oe, 15) && bit(e.out, 15));
+      if (!o && v) e.oubli = true;
+      c.querySelector('[data-reg="oe"] b').textContent = o;
+      c.querySelector('[data-reg="out"] b').textContent = v;
+      c.querySelector('[data-reg="oe"]').classList.toggle("actif", !!o);
+      c.querySelector('[data-reg="out"]').classList.toggle("actif", !!v);
+      c.querySelector('[data-reg="oe"] span').textContent = `GPIO_OE bit ${k}`;
+      c.querySelector('[data-reg="out"] span').textContent = `GPIO_OUT bit ${k}`;
+      dessiner();
+      const nomB = `GP${k}`;
+      if (!o && v) msg.textContent = `Le bit ${k} de GPIO_OUT vaut 1… mais celui de GPIO_OE vaut 0 : ${nomB} n'est pas une sortie. Ses deux transistors (module 6) restent bloqués : rien ne sort !`;
+      else if (o && v) msg.textContent = `${nomB} est une sortie à 1 : 3,3 V.${k === 25 ? " La LED de la carte s'allume !" : k === 15 ? " Notre LED s'allume !" : " Rien n'y est branché, mais un multimètre y lirait 3,3 V."} Le registre GPIO_OUT vaut ${hex8(e.out)}.`;
+      else if (o) msg.textContent = `${nomB} est une sortie à 0 : 0 V. Le transistor du bas relie la broche au GND.`;
+      else msg.textContent = `${nomB} est une entrée : elle écoute, elle ne commande rien. Pour en faire une sortie, mets à 1 son bit dans GPIO_OE.`;
+    }
+    deleguer(scene, Array.from({ length: 29 }, (_, k) => [`oe-${k}`, `out-${k}`]).flat(), (r) => {
+      const [reg, k] = r.split("-");
+      e[reg] = (e[reg] ^ (1 << +k)) >>> 0;
+      e.broche = +k;
+      cmd.querySelector('[data-role="broche"]').value = e.broche;
+      maj();
+    });
+    cmd.querySelector('[data-role="broche"]').addEventListener("change", (ev) => { e.broche = +ev.target.value; maj(); });
+    cmd.querySelectorAll("[data-reg]").forEach((b) => b.addEventListener("click", () => {
+      const reg = b.dataset.reg;
+      e[reg] = (e[reg] ^ (1 << e.broche)) >>> 0;
+      maj();
+    }));
+    cmd.querySelector('[data-role="zero"]').addEventListener("click", () => { e.oe = 0; e.out = 0; maj(); });
+    maj();
+  }
+
+  DEFIS["gpio-oubli"] = (d) => d.sim === "gpio-registres" && d.oubli;
+  DEFIS["gpio-led25"] = (d) => d.sim === "gpio-registres" && d.led25;
+  DEFIS["gpio-deux"] = (d) => d.sim === "gpio-registres" && d.led25 && d.led15;
+
+  /* ---------- 11.3 Le Blink en langage machine du Cortex-M0+ ---------- */
+
+  const F_PICO = 125e6;
+  const CODE_BLINK = [
+    { e: "", a: "ldr  r0, =0xd0000000", c: "r0 ← l'adresse du bloc SIO, qui commande les broches", t: 2 },
+    { e: "", a: "movs r1, #1", c: "r1 ← 1", t: 1 },
+    { e: "", a: "lsls r1, r1, #25", c: "décaler ce 1 de 25 crans vers la gauche : r1 = le bit 25", t: 1 },
+    { e: "", a: "str  r1, [r0, #0x24]", c: "écrire r1 dans GPIO_OE_SET : GP25 devient une sortie", t: 2 },
+    { e: "boucle:", a: "str  r1, [r0, #0x1c]", c: "écrire r1 dans GPIO_OUT_XOR : la LED change d'état", t: 2 },
+    { e: "", a: "ldr  r2, =N", c: "r2 ← N, le nombre de tours d'attente", t: 2 },
+    { e: "attente:", a: "subs r2, r2, #1", c: "r2 ← r2 − 1 (et Z = 1 si on arrive à 0)", t: 1 },
+    { e: "", a: "bne  attente", c: "si Z = 0 (r2 n'est pas nul), sauter à attente", t: 2 },
+    { e: "", a: "b    boucle", c: "sauter à boucle, sans fin", t: 2 },
+  ];
+  const ATTENTES = [3, 1000, 20000000];
+
+  function simPicoAsm(hote) {
+    const c = cadre(
+      "Le Blink du Cortex-M0+",
+      "Voici le Blink écrit dans le langage machine du processeur de la Pico (en assembleur). Avance instruction par instruction, ou lance-le à la vraie vitesse : 125 millions de tops par seconde."
+    );
+    const scene = c.querySelector(".sim-scene");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `
+      ${boutonsChoix(ATTENTES.map((v) => ({ v, t: nombreFr(v) })), "attente", "N, tours d'attente :")}
+      <div class="sim-choix">
+        <button type="button" data-role="pas">⏭ Instruction suivante</button>
+        <button type="button" data-role="finir">⏩ Finir l'attente</button>
+        <button type="button" data-role="run">▶ Lancer</button>
+        <button type="button" data-role="reset">↺ Redémarrer</button>
+      </div>`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { attente: 3, pc: 0, r0: 0, r1: 0, r2: 0, z: 0, oe: 0, out: 0, tops: 0, basculements: 0, basculementsLances: 0, joue: false, flou: false, pas: 0 };
+    c.etat = e;
+    let enCours = -1;
+
+    const periode = () => 3 * e.attente + 5; // tops entre deux passages à « boucle »
+    function redemarrer() {
+      Object.assign(e, { pc: 0, r0: 0, r1: 0, r2: 0, z: 0, oe: 0, out: 0, tops: 0, basculements: 0, basculementsLances: 0, joue: false, flou: false, pas: 0 });
+      enCours = -1;
+    }
+    function executer() {
+      const k = e.pc;
+      const ins = CODE_BLINK[k];
+      let t = ins.t;
+      e.pc = k + 1;
+      switch (k) {
+        case 0: e.r0 = 0xd0000000; break;
+        case 1: e.r1 = 1; e.z = 0; break;
+        case 2: e.r1 = 1 << 25; break;
+        case 3: e.oe = (e.oe | e.r1) >>> 0; break;
+        case 4: e.out = (e.out ^ e.r1) >>> 0; e.basculements++; if (e.joue) e.basculementsLances++; break;
+        case 5: e.r2 = e.attente; break;
+        case 6: e.r2 -= 1; e.z = +(e.r2 === 0); break;
+        case 7: if (!e.z) { e.pc = 6; } else t = 1; break;
+        case 8: e.pc = 4; break;
+      }
+      e.tops += t;
+      enCours = k;
+      return k;
+    }
+    /* Saute la boucle d'attente d'un coup, en comptant les bons tops. budget : tops disponibles (ou Infinity) */
+    function avancerAttente(budget) {
+      if (e.pc === 7 && e.r2 > 0) { e.pc = 6; e.tops += 2; budget -= 2; }
+      if (e.pc !== 6) return budget;
+      const cout = 3 * e.r2 - 1;
+      if (cout <= budget) {
+        e.tops += cout; e.r2 = 0; e.z = 1; e.pc = 8; enCours = 7;
+        return budget - cout;
+      }
+      const tours = Math.max(0, Math.min(e.r2 - 1, Math.floor(budget / 3)));
+      e.r2 -= tours; e.tops += 3 * tours; enCours = 7;
+      return 0;
+    }
+    const ledAllumee = () => !!((e.oe >>> 25) & 1 && (e.out >>> 25) & 1);
+
+    function afficher() {
+      const lignes = CODE_BLINK.map((l, k) => `
+        <tr class="${k === e.pc ? "pc" : ""} ${k === enCours ? "lue" : ""}">
+          <td class="adr">${hex8(0x10000300 + 2 * k).slice(6)}</td>
+          <td class="code">${l.e ? `<span class="etiq">${l.e}</span> ` : ""}${l.a.replace("=N", "=" + nombreFr(e.attente))}</td>
+        </tr>`).join("");
+      const allume = ledAllumee();
+      scene.innerHTML = `
+        <div class="cpu asm">
+          <div class="cpu-memoire">
+            <div class="cpu-titre">Le programme</div>
+            <table><thead><tr><th>Adr.</th><th>Instruction</th></tr></thead><tbody>${lignes}</tbody></table>
+            <p class="asm-com">${enCours >= 0 ? `<b>${CODE_BLINK[enCours].a.replace("=N", "=" + nombreFr(e.attente))}</b> : ${CODE_BLINK[enCours].c}` : "Le processeur attend ta première instruction."}</p>
+          </div>
+          <div class="cpu-coeur">
+            <div class="cpu-bloc"><span>r0</span><b>${hex8(e.r0)}</b><small>${e.r0 ? "adresse du SIO" : "—"}</small></div>
+            <div class="cpu-bloc"><span>r1</span><b>${hex8(e.r1)}</b><small>${e.r1 === 1 << 25 ? "le bit 25" : "= " + e.r1}</small></div>
+            <div class="cpu-bloc"><span>r2 (attente)</span><b>${hex8(e.r2)}</b><small>= ${nombreFr(e.r2)}</small></div>
+            <div class="cpu-bloc"><span>Drapeau Z</span><b>${e.z}</b><small>${e.z ? "le dernier calcul a donné 0" : "pas zéro"}</small></div>
+            <div class="cpu-bloc"><span>GPIO_OE</span><b>${hex8(e.oe)}</b><small>${(e.oe >>> 25) & 1 ? "GP25 est une sortie" : "GP25 est une entrée"}</small></div>
+            <div class="cpu-bloc"><span>GPIO_OUT</span><b>${hex8(e.out)}</b><small>bit 25 = ${(e.out >>> 25) & 1}</small></div>
+            <div class="cpu-bloc"><span>Tops d'horloge</span><b>${nombreFr(e.tops, 0)}</b><small>soit ${duree(e.tops / F_PICO)} à 125 MHz</small></div>
+            <div class="cpu-bloc sortie"><span>LED de la carte (GP25)</span>
+              <svg viewBox="0 0 80 60" role="img" aria-label="La LED est ${e.flou ? "à moitié allumée" : allume ? "allumée" : "éteinte"}">
+                <circle cx="40" cy="30" r="20" class="gp-led ${e.flou ? "floue" : allume ? "allume verte" : ""}" />
+              </svg>
+            </div>
+          </div>
+        </div>`;
+    }
+    function decrireLance() {
+      const p = periode() / F_PICO;
+      if (e.flou) return `La LED change d'état toutes les ${duree(p)}, soit ${nombreFr(Math.round(1 / p), 0)} fois par seconde. Bien trop vite pour tes yeux : elle a l'air à moitié allumée !`;
+      return `La LED change d'état toutes les ${duree(p)} (${nombreFr(periode(), 0)} tops d'horloge). Temps écoulé : ${duree(e.tops / F_PICO)}.`;
+    }
+    function pas() {
+      const k = executer();
+      afficher();
+      let t = `${CODE_BLINK[k].a.replace("=N", "=" + nombreFr(e.attente))} : ${CODE_BLINK[k].c}.`;
+      if (k === 3) t += " La broche est prête.";
+      if (k === 4) t += ledAllumee() ? " La LED s'allume !" : " La LED s'éteint.";
+      if (k === 7 && !e.z && e.r2 > 3) t += ` Encore ${nombreFr(e.r2)} tours : le bouton « Finir l'attente » les fait d'un coup.`;
+      if (k === 7 && e.z) t += " r2 vaut 0 : on ne saute pas, l'attente est finie.";
+      msg.textContent = t;
+    }
+    function majBoutons() {
+      activer(cmd, "attente", e.attente);
+      cmd.querySelector('[data-role="run"]').textContent = e.joue ? "⏸ Pause" : "▶ Lancer";
+    }
+
+    let dernierMsg = 0;
+    boucle((dt) => {
+      if (!e.joue) return;
+      let budget = Math.min(dt, 0.1) * F_PICO;
+      // l'installation (avant la boucle) se fait à la main
+      while (e.pc < 4 && budget > 0) budget -= CODE_BLINK[executer()].t;
+      if (periode() / F_PICO < 0.02) {
+        // trop rapide pour être dessiné : on compte les changements sans tout exécuter
+        const n = Math.floor(budget / periode());
+        e.tops += n * periode();
+        e.basculements += n; e.basculementsLances += n;
+        if (n % 2) e.out = (e.out ^ e.r1) >>> 0;
+        e.flou = true;
+      } else {
+        e.flou = false;
+        let garde = 1000;
+        while (budget > 0 && garde-- > 0) {
+          if (e.pc === 6 || (e.pc === 7 && e.r2 > 0)) budget = avancerAttente(budget);
+          else budget -= CODE_BLINK[executer()].t;
+        }
+      }
+      afficher();
+      dernierMsg += dt;
+      if (dernierMsg > 0.25) { dernierMsg = 0; msg.textContent = decrireLance(); }
+    });
+
+    cmd.querySelector('[data-role="pas"]').addEventListener("click", () => { e.joue = false; e.flou = false; majBoutons(); pas(); });
+    cmd.querySelector('[data-role="finir"]').addEventListener("click", () => {
+      e.joue = false; e.flou = false; majBoutons();
+      if (e.pc === 6 || (e.pc === 7 && e.r2 > 0)) {
+        const avant = e.tops;
+        avancerAttente(Infinity);
+        afficher();
+        msg.textContent = `Attente finie : r2 est descendu jusqu'à 0, en ${nombreFr(e.tops - avant, 0)} tops d'horloge, soit ${duree((e.tops - avant) / F_PICO)} à 125 MHz.`;
+      } else msg.textContent = "Ce bouton sert pendant la boucle d'attente (les lignes subs et bne). Avance jusque-là d'abord.";
+    });
+    cmd.querySelector('[data-role="run"]').addEventListener("click", () => {
+      e.joue = !e.joue; e.basculementsLances = 0; dernierMsg = 1; majBoutons();
+      if (!e.joue) { e.flou = false; afficher(); msg.textContent = "Pause. " + decrireLance().replace(/ Bien trop.*$/, ""); }
+    });
+    cmd.querySelector('[data-role="reset"]').addEventListener("click", () => {
+      redemarrer(); majBoutons(); afficher();
+      msg.textContent = "Redémarrage : les registres sont remis à 0, le processeur repart de la première instruction.";
+    });
+    cmd.querySelectorAll("[data-attente]").forEach((b) => b.addEventListener("click", () => {
+      e.attente = +b.dataset.attente; redemarrer(); majBoutons(); afficher();
+      msg.textContent = `N = ${nombreFr(e.attente)} : chaque attente durera ${nombreFr(periode(), 0)} tops d'horloge, soit ${duree(periode() / F_PICO)}. Le programme repart du début.`;
+    }));
+    redemarrer(); majBoutons(); afficher();
+    msg.textContent = "Le processeur est prêt. Clique sur « Instruction suivante » pour exécuter la première ligne.";
+  }
+
+  DEFIS["asm-sortie"] = (d) => d.sim === "pico-asm" && ((d.oe >>> 25) & 1) === 1;
+  DEFIS["asm-led"] = (d) => d.sim === "pico-asm" && d.basculements >= 1;
+  DEFIS["asm-tour"] = (d) => d.sim === "pico-asm" && d.attente === 3 && d.basculements >= 2;
+  DEFIS["asm-flou"] = (d) => d.sim === "pico-asm" && d.attente === 1000 && d.flou;
+  DEFIS["asm-demi"] = (d) => d.sim === "pico-asm" && d.attente === 20000000 && d.basculementsLances >= 2;
+
+  /* ---------- 11.4 Du Blink au transistor : le zoom ---------- */
+
+  function zoomNiveaux() {
+    const cadreZoom = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" class="zoom-cible" />`;
+    return [
+      { t: "La carte Pico", taille: "5 cm", mod: "module 6",
+        d: "La Pico entière : 5 cm de long. Le programme Blink tourne dans le carré noir du milieu, la puce RP2040.",
+        svg: `<rect x="40" y="50" width="320" height="130" rx="8" class="gp-carte" />
+          <rect x="22" y="95" width="30" height="40" rx="3" class="gp-usb" />
+          ${Array.from({ length: 20 }, (_, k) => `<circle cx="${58 + k * 15.5}" cy="62" r="3.5" class="gp-trou" /><circle cx="${58 + k * 15.5}" cy="168" r="3.5" class="gp-trou" />`).join("")}
+          <circle cx="78" cy="100" r="7" class="gp-led allume verte" />
+          <rect x="250" y="98" width="30" height="30" rx="3" class="gp-rp" />
+          <rect x="170" y="88" width="52" height="52" rx="4" class="gp-rp" />
+          <text x="196" y="118" text-anchor="middle" class="gp-rp-nom">RP2040</text>
+          ${cadreZoom(164, 82, 64, 64)}` },
+      { t: "La puce RP2040", taille: "7 mm", mod: "fiche 11.1",
+        d: "La puce mesure 7 mm de côté. Dans son boîtier noir, un carré de silicium d'environ 1,5 mm porte deux cœurs, la mémoire et tous les périphériques.",
+        svg: `<rect x="110" y="20" width="180" height="180" rx="8" class="zoom-boitier" />
+          ${Array.from({ length: 14 }, (_, k) => `<rect x="${121 + k * 11.5}" y="12" width="6" height="10" class="zoom-patte" /><rect x="${121 + k * 11.5}" y="198" width="6" height="10" class="zoom-patte" /><rect x="102" y="${31 + k * 11.5}" width="10" height="6" class="zoom-patte" /><rect x="288" y="${31 + k * 11.5}" width="10" height="6" class="zoom-patte" />`).join("")}
+          <rect x="140" y="50" width="120" height="120" rx="3" class="zoom-silicium" />
+          <rect x="146" y="56" width="40" height="34" class="zoom-coeur" /><rect x="190" y="56" width="40" height="34" class="zoom-coeur" />
+          <rect x="146" y="96" width="108" height="30" class="zoom-sram" /><rect x="146" y="132" width="108" height="32" class="zoom-peri" />
+          ${cadreZoom(143, 53, 46, 40)}` },
+      { t: "Un cœur Cortex-M0+", taille: "0,3 mm", mod: "module 10",
+        d: "Un cœur de processeur : comme Renard-1, avec un compteur de programme, un décodeur d'instructions, 16 registres de 32 bits et une UAL. Le Blink passe par là, instruction après instruction.",
+        svg: `<rect x="40" y="20" width="320" height="180" rx="8" class="zoom-silicium" />
+          <rect x="60" y="36" width="120" height="50" rx="4" class="zoom-coeur" /><text x="120" y="66" text-anchor="middle" class="zoom-texte">Décodeur</text>
+          <rect x="200" y="36" width="140" height="50" rx="4" class="zoom-coeur" /><text x="270" y="58" text-anchor="middle" class="zoom-texte">Compteur de</text><text x="270" y="74" text-anchor="middle" class="zoom-texte">programme</text>
+          <rect x="60" y="104" width="160" height="80" rx="4" class="zoom-sram" /><text x="140" y="140" text-anchor="middle" class="zoom-texte">Registres</text><text x="140" y="158" text-anchor="middle" class="zoom-texte petit">r0 à r15, 32 bits</text>
+          <rect x="240" y="104" width="100" height="80" rx="4" class="zoom-peri" /><text x="290" y="148" text-anchor="middle" class="zoom-texte">UAL</text>
+          ${cadreZoom(236, 100, 108, 88)}` },
+      { t: "L'UAL", taille: "50 µm", mod: "module 8",
+        d: "Dans l'UAL, l'additionneur : 32 additionneurs complets en chaîne, la retenue de l'un allant au suivant. Exactement comme notre additionneur 4 bits, en 8 fois plus long.",
+        svg: `${Array.from({ length: 7 }, (_, k) => `<rect x="${30 + k * 50}" y="80" width="38" height="50" rx="4" class="zoom-peri" /><text x="${49 + k * 50}" y="112" text-anchor="middle" class="zoom-texte">${k === 3 ? "…" : "+"}</text>${k < 6 ? `<path d="M${68 + k * 50} 120 H${80 + k * 50}" class="zoom-fleche" />` : ""}`).join("")}
+          <text x="200" y="60" text-anchor="middle" class="zoom-texte">32 additionneurs complets</text>
+          <text x="200" y="160" text-anchor="middle" class="zoom-texte petit">la retenue passe de l'un à l'autre</text>
+          ${cadreZoom(326, 76, 46, 58)}` },
+      { t: "Un additionneur complet", taille: "5 µm", mod: "module 8",
+        d: "Un additionneur complet : deux OU exclusif, deux ET et un OU. Cinq portes logiques, comme au module 8.",
+        svg: `${symbolePorte("oux", 110, 70, [1, 0, 1])}${symbolePorte("oux", 250, 70, [1, 1, 0])}
+          ${symbolePorte("et", 110, 160, [1, 0, 0])}${symbolePorte("et", 250, 150, [1, 1, 1])}${symbolePorte("ou", 340, 175, [1, 0, 1])}
+          <text x="40" y="60" class="zoom-texte petit">A, B</text><text x="200" y="35" class="zoom-texte petit">retenue</text>
+          ${cadreZoom(200, 112, 100, 76)}` },
+      { t: "Une porte, en transistors", taille: "0,5 µm", mod: "module 7",
+        d: "Dans la puce, une porte ET, c'est une porte NON-ET suivie d'une porte NON. La NON-ET, en CMOS : 2 transistors en parallèle vers le +, 2 transistors en série vers le −. Comme au module 7.",
+        svg: `<text x="200" y="20" text-anchor="middle" class="zoom-texte petit">+ (VDD)</text>
+          <path d="M140 28 H260 M140 28 V50 M260 28 V50 M140 90 V110 H260 V90 M200 110 V130 M200 170 V180 M200 210 V214" class="zoom-fil" />
+          ${[[140, 70, "P"], [260, 70, "P"], [200, 150, "N"], [200, 195, "N"]].map(([x, y, t]) => `<rect x="${x - 14}" y="${y - 20}" width="28" height="40" rx="4" class="zoom-mos ${t === "N" ? "n" : "p"}" /><text x="${x}" y="${y + 5}" text-anchor="middle" class="zoom-texte petit">${t}</text>`).join("")}
+          <path d="M200 110 H330" class="zoom-fil" /><text x="335" y="114" class="zoom-texte petit">sortie</text>
+          <text x="200" y="232" text-anchor="middle" class="zoom-texte petit">− (GND)</text>
+          ${cadreZoom(182, 172, 36, 46)}` },
+      { t: "Un transistor MOS", taille: "40 nm", mod: "modules 5 et 7",
+        d: "Tout au fond : un transistor MOS. La grille commande le passage entre la source et le drain, comme la base de ton transistor du module 5. Sa grille fait 40 nanomètres : on en aligne plus de 1 500 dans l'épaisseur d'un cheveu !",
+        svg: `<rect x="40" y="120" width="320" height="90" class="zoom-substrat" />
+          <rect x="70" y="120" width="90" height="40" rx="6" class="zoom-dope" /><rect x="240" y="120" width="90" height="40" rx="6" class="zoom-dope" />
+          <rect x="155" y="108" width="90" height="10" class="zoom-oxyde" /><rect x="160" y="60" width="80" height="48" rx="3" class="zoom-grille" />
+          <path d="M160 135 H240" class="zoom-canal" />
+          <text x="115" y="145" text-anchor="middle" class="zoom-texte petit">source</text><text x="285" y="145" text-anchor="middle" class="zoom-texte petit">drain</text>
+          <text x="200" y="90" text-anchor="middle" class="zoom-texte">grille</text>
+          <text x="200" y="40" text-anchor="middle" class="zoom-texte petit">40 nm</text><path d="M160 48 H240" class="zoom-fleche double" />
+          <text x="200" y="200" text-anchor="middle" class="zoom-texte petit">silicium</text>` },
+    ];
+  }
+
+  function simZoom(hote) {
+    const N = zoomNiveaux();
+    const c = cadre(
+      "Le grand zoom",
+      "Du Blink jusqu'au transistor : zoome dans la Pico, étage par étage."
+    );
+    const scene = c.querySelector(".sim-scene");
+    scene.classList.add("sim-logique");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `<div class="sim-choix">
+      <button type="button" data-role="moins">🔍 − Dézoomer</button>
+      <button type="button" data-role="plus">🔍 + Zoomer</button></div>`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { niveau: 0, max: 0, fond: N.length - 1 };
+    c.etat = e;
+    function maj() {
+      const n = N[e.niveau];
+      e.max = Math.max(e.max, e.niveau);
+      scene.innerHTML = `
+        <div class="zoom-entete"><b>${e.niveau + 1}/${N.length} · ${n.t}</b><span>taille : ${n.taille} · tu connais : ${n.mod}</span></div>
+        <svg viewBox="0 0 400 240" role="img" aria-label="${n.t}">${n.svg}</svg>
+        <ol class="zoom-echelle">${N.map((x, k) => `<li class="${k === e.niveau ? "actif" : ""} ${k <= e.max ? "vu" : ""}">${x.taille}</li>`).join("")}</ol>`;
+      cmd.querySelector('[data-role="moins"]').disabled = e.niveau === 0;
+      cmd.querySelector('[data-role="plus"]').disabled = e.niveau === N.length - 1;
+      msg.textContent = n.d + (e.niveau === N.length - 1 ? " Fin du voyage : c'est le transistor du début du parcours." : "");
+    }
+    cmd.querySelector('[data-role="plus"]').addEventListener("click", () => { if (e.niveau < N.length - 1) { e.niveau++; maj(); } });
+    cmd.querySelector('[data-role="moins"]').addEventListener("click", () => { if (e.niveau > 0) { e.niveau--; maj(); } });
+    maj();
+  }
+
+  DEFIS["zoom-fond"] = (d) => d.sim === "zoom" && d.niveau === d.fond;
+
   /* ---------- Déclaration des simulateurs ---------- */
 
   S.ajouter("inter-logique", simInterLogique);
@@ -1807,6 +2285,10 @@
   S.ajouter("bascule-d", simBasculeD);
   S.ajouter("compteur", simCompteur);
   S.ajouter("cpu", simCpu);
+  S.ajouter("rp2040", simRp2040);
+  S.ajouter("gpio-registres", simGpioRegistres);
+  S.ajouter("pico-asm", simPicoAsm);
+  S.ajouter("zoom", simZoom);
 
   /* Pour les modules suivants */
   window.CircuitsLogique = { PORTES, symbolePorte, tableVerite, poussoir, boutonEntree, majBoutonEntree, deleguer, rangeeBits, majRangee, brancherRangee, enBinaire, afficheur7, CHIFFRES, CHIFFRES_4511, chronogramme, noter, impulsion, INSTR };

@@ -171,5 +171,12 @@ nav:
       - "10.3 · Les sauts et les boucles": module-10/boucles.md
       - "10.4 · Programmer en binaire": module-10/programmer.md
       - "Bilan du module 10": module-10/bilan.md
+  - "Module 11 · La Pico vue de l'intérieur":
+      - module-11/index.md
+      - "11.1 · La carte de la puce": module-11/puce.md
+      - "11.2 · Les registres des broches": module-11/registres.md
+      - "11.3 · Le Blink en langage machine": module-11/blink-machine.md
+      - "11.4 · Du Blink au transistor": module-11/zoom.md
+      - "Bilan du module 11": module-11/bilan.md
   - Glossaire: glossaire.md
   - Réglages: reglages.md

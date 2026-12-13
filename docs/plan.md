@@ -28,7 +28,7 @@ chacun s'appuie sur le précédent.
 | [8 · La logique combinatoire](module-8/index.md) | Le binaire, l'additionneur, le décodeur, l'afficheur 7 segments | La calculatrice faite main | ✅ Rédigé |
 | [9 · La mémoire](module-9/index.md) | Bascules, horloge, registres, compteurs | Le compteur de 0 à 9 | ✅ Rédigé |
 | [10 · Un mini processeur](module-10/index.md) | L'UAL, les registres, le programme, les sauts | Ton premier programme en langage machine | ✅ Rédigé |
-| 11 · La Pico vue de l'intérieur | Le RP2040, la mémoire, les GPIO | Le Blink, vu par le processeur | 🚧 En préparation |
+| [11 · La Pico vue de l'intérieur](module-11/index.md) | Le RP2040, la mémoire, les GPIO | Le Blink, vu par le processeur | ✅ Rédigé |
 
 ## Le fil rouge
 

@@ -3,6 +3,9 @@
 **Additionneur**
 :   Circuit qui additionne des nombres binaires. Le **demi-additionneur** additionne deux bits (OU exclusif + ET), l'**additionneur complet** trois (avec la retenue).
 
+**Adresse**
+:   Le numéro d'une case de la mémoire. Pour un processeur, certaines adresses ne sont pas de la mémoire mais des registres qui commandent les broches.
+
 **Afficheur 7 segments**
 :   Sept LED allongées (a à g) disposées en 8, pour dessiner les chiffres.
 
@@ -42,6 +45,9 @@
 
 **CMOS**
 :   La façon dont sont fabriquées presque toutes les puces modernes : des transistors montés par paires, l'un vers le +, l'autre vers le −. Au repos, une porte CMOS ne consomme presque rien.
+
+**Cœur**
+:   Un processeur, à l'intérieur d'une puce. La RP2040 de la Pico en a deux.
 
 **Compteur**
 :   Circuit qui ajoute 1 à chaque top d'horloge. Fait de bascules, chacune deux fois plus lente que la précédente.
@@ -121,6 +127,9 @@
 **Loi d'Ohm**
 :   \(U = R \times I\) : la tension aux bornes d'une résistance est égale à sa valeur multipliée par le courant qui la traverse.
 
+**Mémoire flash**
+:   Mémoire qui garde ses données sans courant, et qu'on peut réécrire. Le programme de la Pico y est rangé.
+
 **Microcontrôleur**
 :   Un petit ordinateur complet dans une seule puce, avec des broches pour commander des LED, des moteurs, lire des capteurs… L'Arduino Uno et la Raspberry Pi Pico en ont un.
 
@@ -144,6 +153,9 @@
 
 **Parallèle**
 :   Composants branchés côte à côte, entre les deux mêmes points. Ils ont la même tension.
+
+**Périphérique**
+:   Un circuit de la puce, à côté des cœurs, qui s'occupe d'une tâche : les broches (GPIO), le PWM, l'ADC, le timer, l'USB…
 
 **Photorésistance (LDR)**
 :   Résistance qui diminue quand elle reçoit de la lumière : quelques kΩ en plein jour, jusqu'à 1 MΩ dans le noir.
@@ -171,7 +183,7 @@
 :   Quand le contact d'un bouton se ferme, il rebondit quelques fois en quelques millisecondes. Un compteur peut compter chaque rebond.
 
 **Registre**
-:   Plusieurs bascules D avec la même horloge : elles gardent un nombre.
+:   Plusieurs bascules D avec la même horloge : elles gardent un nombre. Dans un microcontrôleur, certains registres commandent directement les broches.
 
 **Résistance**
 :   La difficulté qu'a le courant à traverser une matière. Se mesure en ohms (Ω).
@@ -183,11 +195,17 @@
 **Retenue**
 :   Ce qu'on « retient » dans une addition quand une colonne dépasse : en binaire, 1 + 1 = 10, on pose 0 et on retient 1.
 
+**ROM**
+:   *Read Only Memory* : mémoire gravée en usine, qu'on peut lire mais pas modifier.
+
 **Saturation**
 :   État d'un transistor ouvert en grand, qui se comporte comme un interrupteur fermé.
 
 **Série**
 :   Composants branchés l'un après l'autre. Ils sont traversés par le même courant.
+
+**SRAM**
+:   La mémoire vive d'une puce, faite de bascules : rapide, mais elle s'efface quand on coupe le courant.
 
 **Table de vérité**
 :   Le tableau qui donne la sortie d'un circuit logique pour toutes les combinaisons d'entrées. Avec \(n\) entrées, il a \(2^n\) lignes.
@@ -197,6 +215,9 @@
 
 **Tension de seuil**
 :   Tension minimale pour qu'une diode ou une LED laisse passer le courant : environ 0,7 V pour une diode, 2 V pour une LED rouge, 3 V pour une bleue.
+
+**Timer**
+:   Un compteur qui avance à un rythme précis (chaque microseconde sur la Pico), pour mesurer le temps.
 
 **Transistor**
 :   Composant à trois pattes qui sert d'interrupteur commandé (ou d'amplificateur) : un petit courant en commande un gros.

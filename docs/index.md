@@ -142,8 +142,7 @@ comment elle « réfléchit » : des portes logiques jusqu'au processeur de la P
 
     Le RP2040, sa mémoire et ses GPIO : la boucle est bouclée.
 
-    *Bientôt*
-    { .a-venir }
+    [:octicons-arrow-right-24: C'est parti](module-11/index.md)
 
 </div>
 
