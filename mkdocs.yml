@@ -150,5 +150,12 @@ nav:
       - "7.3 · Les portes en puce": module-7/puces.md
       - "7.4 · La famille des portes": module-7/famille.md
       - "Bilan du module 7": module-7/bilan.md
+  - "Module 8 · La logique combinatoire":
+      - module-8/index.md
+      - "8.1 · Compter en binaire": module-8/binaire.md
+      - "8.2 · Le demi-additionneur": module-8/demi-additionneur.md
+      - "8.3 · L'additionneur 4 bits": module-8/additionneur.md
+      - "8.4 · L'afficheur 7 segments": module-8/sept-segments.md
+      - "Bilan du module 8": module-8/bilan.md
   - Glossaire: glossaire.md
   - Réglages: reglages.md

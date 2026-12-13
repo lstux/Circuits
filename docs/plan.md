@@ -25,7 +25,7 @@ chacun s'appuie sur le précédent.
 | Module | Ce qu'on découvre | Expérience phare | État |
 |---|---|---|---|
 | [7 · Les portes logiques](module-7/index.md) | ET, OU, NON, tables de vérité, puces 74HC | Le coffre-fort à code | ✅ Rédigé |
-| 8 · La logique combinatoire | Le binaire, l'additionneur, le décodeur, l'afficheur 7 segments | Une calculatrice qui additionne | 🚧 En préparation |
+| [8 · La logique combinatoire](module-8/index.md) | Le binaire, l'additionneur, le décodeur, l'afficheur 7 segments | La calculatrice faite main | ✅ Rédigé |
 | 9 · La mémoire | Bascules, horloge, registres, compteurs | Un compteur qui avance tout seul | 🚧 En préparation |
 | 10 · Un mini processeur | L'ALU, les registres, le programme, pas à pas | Un processeur 4 bits simulé | 🚧 En préparation |
 | 11 · La Pico vue de l'intérieur | Le RP2040, la mémoire, les GPIO | Le Blink, vu par le processeur | 🚧 En préparation |

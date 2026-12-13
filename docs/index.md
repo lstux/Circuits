@@ -118,8 +118,7 @@ comment elle « réfléchit » : des portes logiques jusqu'au processeur de la P
 
     Le binaire, l'additionneur et l'afficheur 7 segments.
 
-    *Bientôt*
-    { .a-venir }
+    [:octicons-arrow-right-24: C'est parti](module-8/index.md)
 
 -   :material-memory:{ .lg } **9 · La mémoire**
 

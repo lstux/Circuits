@@ -706,6 +706,451 @@
   DEFIS["coffre-ouvert"] = (d) => d.sim === "coffre" && d.ouvert === 1;
   DEFIS["coffre-8"] = (d) => d.sim === "coffre" && d.vus.length === 8;
 
+  /* =====================================================================
+   * Module 8 · La logique combinatoire
+   * ===================================================================== */
+
+  /* Un rangée de bits cliquables (poids 8 4 2 1…), dans le panneau de commandes */
+  function rangeeBits(nom, n, legende) {
+    let s = `<div class="sim-choix sim-bits" data-rangee="${nom}">${legende ? `<span class="sim-legende">${legende}</span>` : ""}`;
+    for (let k = n - 1; k >= 0; k--) s += `<button type="button" class="sim-bit" data-bit="${nom}${k}" aria-label="bit de poids ${1 << k}"><small>${1 << k}</small><b>0</b></button>`;
+    return s + "</div>";
+  }
+  function majRangee(cmd, nom, n, valeur) {
+    for (let k = 0; k < n; k++) {
+      const b = cmd.querySelector(`[data-bit="${nom}${k}"]`);
+      if (!b) continue;
+      const v = (valeur >> k) & 1;
+      b.querySelector("b").textContent = v;
+      b.classList.toggle("actif", !!v);
+      b.setAttribute("aria-pressed", !!v);
+    }
+  }
+  function brancherRangee(cmd, nom, action) {
+    cmd.querySelectorAll(`[data-bit^="${nom}"]`).forEach((b) => b.addEventListener("click", () => {
+      action(parseInt(b.dataset.bit.slice(nom.length), 10));
+    }));
+  }
+  const enBinaire = (v, n) => v.toString(2).padStart(n, "0");
+
+  /* L'afficheur 7 segments : segments a à g (+ le point) */
+  const CHIFFRES = { 0: "abcdef", 1: "bc", 2: "abdeg", 3: "abcdg", 4: "bcfg", 5: "acdfg", 6: "acdefg", 7: "abc", 8: "abcdefg", 9: "abcdfg" };
+  /* La 74HC4511 dessine le 6 et le 9 sans « queue » */
+  const CHIFFRES_4511 = Object.assign({}, CHIFFRES, { 6: "cdefg", 9: "abcfg" });
+  function afficheur7(x, y, allumes, cliquable) {
+    const seg = {
+      a: "M-22 -52 L22 -52 L28 -46 L22 -40 L-22 -40 L-28 -46 Z",
+      b: "M30 -44 L36 -38 L36 -6 L30 0 L24 -6 L24 -38 Z",
+      c: "M30 4 L36 10 L36 42 L30 48 L24 42 L24 10 Z",
+      d: "M-22 44 L22 44 L28 50 L22 56 L-22 56 L-28 50 Z",
+      e: "M-30 4 L-24 10 L-24 42 L-30 48 L-36 42 L-36 10 Z",
+      f: "M-30 -44 L-24 -38 L-24 -6 L-30 0 L-36 -6 L-36 -38 Z",
+      g: "M-22 -4 L22 -4 L28 2 L22 8 L-22 8 L-28 2 Z",
+    };
+    return `
+      <g transform="translate(${x},${y})">
+        <rect x="-52" y="-70" width="104" height="144" rx="8" class="sim-7s-boitier" />
+        ${Object.keys(seg).map((k) => `<path d="${seg[k]}" class="sim-7s-seg ${allumes.includes(k) ? "allume" : ""} ${cliquable ? "sim-cliquable" : ""}" ${cliquable ? `data-role="seg-${k}" tabindex="0" role="button" aria-label="segment ${k}" aria-pressed="${allumes.includes(k)}"` : ""} />
+          ${cliquable ? `<text x="${k === "b" || k === "c" ? 44 : k === "e" || k === "f" ? -44 : 0}" y="${{ a: -58, b: -20, c: 28, d: 70, e: 28, f: -20, g: -12 }[k]}" text-anchor="middle" class="sim-7s-lettre">${k}</text>` : ""}`).join("")}
+      </g>`;
+  }
+
+  /* ---------- 8.1 Compter en binaire ---------- */
+
+  function simBinaire(hote) {
+    const n = parseInt(hote.dataset.bits || "4", 10);
+    const c = cadre(
+      "Compter avec des lampes",
+      `Chaque lampe vaut le double de sa voisine de droite. Allume-les pour fabriquer un nombre : ${n === 4 ? "de 0 à 15" : "de 0 à 255"}.`
+    );
+    const scene = c.querySelector(".sim-scene");
+    scene.classList.add("sim-logique");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `${rangeeBits("x", n)}
+      <div class="sim-choix"><button type="button" data-role="plus1">+1</button><button type="button" data-role="zero">Tout éteindre</button></div>`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { bits: n, valeur: 0, vus: [] };
+    c.etat = e;
+    const L = n === 4 ? 110 : 60;
+
+    function dessiner() {
+      let lampes = "";
+      for (let k = n - 1; k >= 0; k--) {
+        const x = 30 + (n - 1 - k) * L + L / 2;
+        const v = (e.valeur >> k) & 1;
+        lampes += `
+          <g class="sim-cliquable" data-role="b${k}" tabindex="0" role="button" aria-label="Lampe de poids ${1 << k}" aria-pressed="${!!v}">
+            <rect x="${x - L / 2 + 4}" y="10" width="${L - 8}" height="${n === 4 ? 150 : 130}" fill="transparent" />
+            <circle cx="${x}" cy="60" r="${n === 4 ? 34 : 22}" class="sim-lampe-bit ${v ? "allume" : ""}" />
+            <text x="${x}" y="${n === 4 ? 72 : 68}" text-anchor="middle" class="sim-chiffre-bit">${v}</text>
+            <text x="${x}" y="${n === 4 ? 125 : 110}" text-anchor="middle" class="sim-poids">${1 << k}</text>
+          </g>`;
+      }
+      const somme = [];
+      for (let k = n - 1; k >= 0; k--) if ((e.valeur >> k) & 1) somme.push(1 << k);
+      const W = 60 + n * L;
+      scene.innerHTML = `
+        <svg viewBox="0 0 ${W} 190" role="img" aria-label="${n} lampes qui forment un nombre en binaire">
+          ${lampes}
+          <text x="${W / 2}" y="${n === 4 ? 175 : 160}" text-anchor="middle" class="sim-grand">${enBinaire(e.valeur, n)} = ${somme.length ? somme.join(" + ") + (somme.length > 1 ? " = " + e.valeur : "") : "0"}</text>
+        </svg>`;
+    }
+    function maj() {
+      vus(e.vus, e.valeur);
+      majRangee(cmd, "x", n, e.valeur);
+      dessiner();
+      msg.textContent = e.valeur === (1 << n) - 1
+        ? `Toutes les lampes sont allumées : ${e.valeur}, le plus grand nombre qu'on peut écrire avec ${n} bits. Un de plus, et il faudrait une ${n + 1}e lampe !`
+        : `En binaire, ${enBinaire(e.valeur, n)} ; en décimal, ${e.valeur}. On additionne les poids des lampes allumées.`;
+    }
+    deleguer(scene, Array.from({ length: n }, (_, k) => `b${k}`), (r) => { e.valeur ^= 1 << parseInt(r.slice(1), 10); maj(); });
+    brancherRangee(cmd, "x", (k) => { e.valeur ^= 1 << k; maj(); });
+    cmd.querySelector('[data-role="plus1"]').addEventListener("click", () => { e.valeur = (e.valeur + 1) % (1 << n); maj(); });
+    cmd.querySelector('[data-role="zero"]').addEventListener("click", () => { e.valeur = 0; maj(); });
+    maj();
+  }
+
+  DEFIS["bin-5"] = (d) => d.sim === "binaire" && d.valeur === 5;
+  DEFIS["bin-13"] = (d) => d.sim === "binaire" && d.valeur === 13;
+  DEFIS["bin-max"] = (d) => d.sim === "binaire" && d.bits === 4 && d.valeur === 15;
+  DEFIS["bin-compte"] = (d) => d.sim === "binaire" && d.bits === 4 && d.vus.length >= 16;
+  DEFIS["bin-100"] = (d) => d.sim === "binaire" && d.valeur === 100;
+
+  /* ---------- 8.2 Le demi-additionneur ---------- */
+
+  function simDemiAdd(hote) {
+    const c = cadre(
+      "Le demi-additionneur",
+      "Deux portes suffisent pour additionner deux bits. Change A et B, et lis le résultat : la retenue R et la somme S."
+    );
+    const scene = c.querySelector(".sim-scene");
+    scene.classList.add("sim-logique");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `<div class="sim-choix">${boutonEntree("A")}${boutonEntree("B")}</div>`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { a: 0, b: 0, s: 0, r: 0, vus: [] };
+    c.etat = e;
+
+    function dessiner() {
+      const f = (v) => `sim-fil-logique ${v ? "niveau-1" : "niveau-0"}`;
+      scene.innerHTML = `
+        <svg viewBox="0 0 520 220" role="img" aria-label="Un OU exclusif et une porte ET qui additionnent A et B">
+          <text x="30" y="60" class="sim-nom-entree ${e.a ? "niveau-1" : ""}">A = ${e.a}</text>
+          <text x="30" y="110" class="sim-nom-entree ${e.b ? "niveau-1" : ""}">B = ${e.b}</text>
+          <path class="${f(e.a)}" d="M90 55 H200 M130 55 V145 H200" />
+          <path class="${f(e.b)}" d="M90 105 H180 V85 H200 M160 105 V175 H200" />
+          <circle cx="130" cy="55" r="5" class="sim-noeud ${e.a ? "niveau-1" : ""}" />
+          <circle cx="160" cy="105" r="5" class="sim-noeud ${e.b ? "niveau-1" : ""}" />
+          ${symbolePorte("oux", 250, 70, [e.a, e.b, e.s])}
+          ${symbolePorte("et", 250, 160, [e.a, e.b, e.r])}
+          <path class="${f(e.s)}" d="M300 70 H383 V82" />
+          <path class="${f(e.r)}" d="M300 160 H383 V172" />
+          <g transform="translate(390,30)">${dessinLed(0, 0, LEDS.jaune.hex)}</g>
+          <g transform="translate(390,120)">${dessinLed(0, 0, LEDS.rouge.hex)}</g>
+          <text x="430" y="40" class="sim-nom-entree ${e.s ? "niveau-1" : ""}">S = ${e.s}</text>
+          <text x="430" y="58" class="sim-etiquette">somme</text>
+          <text x="430" y="130" class="sim-nom-entree ${e.r ? "niveau-1" : ""}">R = ${e.r}</text>
+          <text x="430" y="148" class="sim-etiquette">retenue</text>
+          <text x="250" y="25" text-anchor="middle" class="sim-etiquette">OU exclusif</text>
+          <text x="250" y="210" text-anchor="middle" class="sim-etiquette">ET</text>
+        </svg>
+        <div class="sim-cote">
+          ${tableVerite(["A", "B", "R S"], LIGNES2.map(([a, b]) => [a, b, `${a & b}${a ^ b}`]), e.a * 2 + e.b, e.vus)}
+          <p class="sim-legende-table">${e.a} + ${e.b} = ${e.a + e.b}, qui s'écrit <strong>${e.r}${e.s}</strong> en binaire.</p>
+        </div>`;
+      scene.querySelectorAll(".sim-led").forEach((l, k) => eclairerLed(l, (k === 0 ? e.s : e.r) ? 0.85 : 0));
+    }
+    function maj() {
+      e.s = e.a ^ e.b; e.r = e.a & e.b;
+      vus(e.vus, `${e.a}${e.b}`);
+      majBoutonEntree(cmd, "A", e.a); majBoutonEntree(cmd, "B", e.b);
+      dessiner();
+      msg.textContent = e.a && e.b
+        ? "1 + 1 = 2, qui s'écrit 10 en binaire : on pose 0 (la somme S) et on retient 1 (la retenue R). Comme 5 + 5 = 10 en décimal !"
+        : `${e.a} + ${e.b} = ${e.a + e.b} : pas de retenue. Le OU exclusif donne la somme, la porte ET donne la retenue.${e.vus.length < 4 ? ` (${e.vus.length} ligne${e.vus.length > 1 ? "s" : ""} sur 4)` : ""}`;
+    }
+    cmd.querySelectorAll("[data-entree]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.entree.toLowerCase(); e[k] ^= 1; maj();
+    }));
+    maj();
+  }
+
+  DEFIS["da-11"] = (d) => d.sim === "demi-add" && d.a === 1 && d.b === 1;
+  DEFIS["da-table"] = (d) => d.sim === "demi-add" && d.vus.length === 4;
+
+  /* ---------- 8.3 L'additionneur complet ---------- */
+
+  function simAddComplet(hote) {
+    const c = cadre(
+      "L'additionneur complet",
+      "Trois entrées : A, B et la retenue qui arrive (Re). Deux demi-additionneurs et une porte OU calculent la somme S et la retenue qui part (Rs)."
+    );
+    const scene = c.querySelector(".sim-scene");
+    scene.classList.add("sim-logique");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `<div class="sim-choix">${boutonEntree("A")}${boutonEntree("B")}${boutonEntree("Re")}</div>`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { a: 0, b: 0, re: 0, s: 0, rs: 0, vus: [] };
+    c.etat = e;
+
+    function dessiner() {
+      const f = (v) => `sim-fil-logique ${v ? "niveau-1" : "niveau-0"}`;
+      const x1 = e.a ^ e.b, et1 = x1 & e.re, et2 = e.a & e.b;
+      const noeud = (x, y, v) => `<circle cx="${x}" cy="${y}" r="5" class="sim-noeud ${v ? "niveau-1" : ""}" />`;
+      scene.innerHTML = `
+        <svg viewBox="0 0 560 290" role="img" aria-label="Un additionneur complet : deux OU exclusifs, deux portes ET et une porte OU">
+          <text x="10" y="50" class="sim-nom-entree ${e.a ? "niveau-1" : ""}">A=${e.a}</text>
+          <text x="10" y="80" class="sim-nom-entree ${e.b ? "niveau-1" : ""}">B=${e.b}</text>
+          <text x="10" y="155" class="sim-nom-entree ${e.re ? "niveau-1" : ""}">Re=${e.re}</text>
+          <path class="${f(e.a)}" d="M60 45 H100 M75 45 V235 H100" />
+          <path class="${f(e.b)}" d="M60 75 H100 M88 75 V265 H100" />
+          <path class="${f(e.re)}" d="M60 150 H238 V105 H250 M238 150 V195 H250" />
+          ${noeud(75, 45, e.a)}${noeud(88, 75, e.b)}${noeud(238, 150, e.re)}
+          ${symbolePorte("oux", 150, 60, [e.a, e.b, x1])}
+          ${symbolePorte("et", 150, 250, [e.a, e.b, et2])}
+          <path class="${f(x1)}" d="M200 60 H222 V75 H250 M222 75 V165 H250" />
+          ${noeud(222, 75, x1)}
+          ${symbolePorte("oux", 300, 90, [x1, e.re, e.s])}
+          ${symbolePorte("et", 300, 180, [x1, e.re, et1])}
+          <path class="${f(et1)}" d="M350 180 H368 V200 H380" />
+          <path class="${f(et2)}" d="M200 250 H368 V230 H380" />
+          ${symbolePorte("ou", 430, 215, [et1, et2, e.rs])}
+          <path class="${f(e.s)}" d="M350 90 H480" />
+          <path class="${f(e.rs)}" d="M480 215 H490" />
+          <text x="488" y="95" class="sim-nom-entree ${e.s ? "niveau-1" : ""}">S=${e.s}</text>
+          <text x="494" y="220" class="sim-nom-entree ${e.rs ? "niveau-1" : ""}">Rs=${e.rs}</text>
+        </svg>
+        <div class="sim-cote">
+          ${tableVerite(["A", "B", "Re", "Rs S"], [0, 1, 2, 3, 4, 5, 6, 7].map((v) => { const a = v >> 2, b = (v >> 1) & 1, r = v & 1, t = a + b + r; return [a, b, r, `${t >> 1}${t & 1}`]; }), e.a * 4 + e.b * 2 + e.re, e.vus)}
+          <p class="sim-legende-table">${e.a} + ${e.b} + ${e.re} = ${e.a + e.b + e.re} = <strong>${e.rs}${e.s}</strong> en binaire.</p>
+        </div>`;
+    }
+    function maj() {
+      const t = e.a + e.b + e.re;
+      e.s = t & 1; e.rs = t >> 1;
+      vus(e.vus, `${e.a}${e.b}${e.re}`);
+      majBoutonEntree(cmd, "A", e.a); majBoutonEntree(cmd, "B", e.b); majBoutonEntree(cmd, "Re", e.re);
+      dessiner();
+      msg.textContent = t === 3
+        ? "1 + 1 + 1 = 3, soit 11 en binaire : on pose 1 et on retient 1. C'est la seule ligne où S et Rs valent 1 tous les deux."
+        : `${e.a} + ${e.b} + ${e.re} = ${t}, soit ${e.rs}${e.s} en binaire. (${e.vus.length} ligne${e.vus.length > 1 ? "s" : ""} sur 8 essayée${e.vus.length > 1 ? "s" : ""})`;
+    }
+    cmd.querySelectorAll("[data-entree]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.entree.toLowerCase(); e[k] ^= 1; maj();
+    }));
+    maj();
+  }
+
+  DEFIS["ac-111"] = (d) => d.sim === "add-complet" && d.a === 1 && d.b === 1 && d.re === 1;
+  DEFIS["ac-table"] = (d) => d.sim === "add-complet" && d.vus.length === 8;
+
+  /* ---------- 8.3 L'additionneur 4 bits (74HC283) ---------- */
+
+  function simAdditionneur(hote) {
+    const c = cadre(
+      "L'additionneur 4 bits",
+      "Écris deux nombres en binaire (de 0 à 15). Quatre additionneurs complets, en chaîne, posent l'addition comme toi sur ton cahier."
+    );
+    const scene = c.querySelector(".sim-scene");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `${rangeeBits("a", 4, "A :")}${rangeeBits("b", 4, "B :")}`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { a: 0, b: 0, somme: 0, deborde: false };
+    c.etat = e;
+
+    function dessiner() {
+      const ret = [0];
+      for (let k = 0; k < 4; k++) ret.push((((e.a >> k) & 1) + ((e.b >> k) & 1) + ret[k]) >> 1);
+      const X = (k) => 330 - k * 60; // colonne du bit k
+      let s = "";
+      for (let k = 0; k < 4; k++) {
+        const a = (e.a >> k) & 1, b = (e.b >> k) & 1, r = ret[k], so = (e.somme >> k) & 1;
+        s += `
+          <text x="${X(k)}" y="20" text-anchor="middle" class="sim-poids">${1 << k}</text>
+          <text x="${X(k)}" y="48" text-anchor="middle" class="sim-retenue ${r ? "niveau-1" : ""}">${k === 0 ? "" : r ? "1" : ""}</text>
+          <text x="${X(k)}" y="82" text-anchor="middle" class="sim-chiffre ${a ? "niveau-1" : ""}">${a}</text>
+          <text x="${X(k)}" y="118" text-anchor="middle" class="sim-chiffre ${b ? "niveau-1" : ""}">${b}</text>
+          <text x="${X(k)}" y="168" text-anchor="middle" class="sim-chiffre ${so ? "niveau-1" : ""}">${so}</text>
+          <rect x="${X(k) - 26}" y="180" width="52" height="34" rx="6" class="sim-bloc-add" />
+          <text x="${X(k)}" y="202" text-anchor="middle" class="sim-etiquette">AC ${k}</text>`;
+        if (k < 3) s += `<path class="sim-fil-logique ${ret[k + 1] ? "niveau-1" : "niveau-0"}" d="M${X(k) - 26} 197 H${X(k + 1) + 26}" />`;
+      }
+      const r4 = ret[4];
+      s += `<text x="${X(4)}" y="48" text-anchor="middle" class="sim-retenue ${r4 ? "niveau-1" : ""}">${r4 ? "1" : ""}</text>
+        <text x="${X(4)}" y="168" text-anchor="middle" class="sim-chiffre ${r4 ? "niveau-1 deborde" : "eteint"}">${r4}</text>
+        <path class="sim-fil-logique ${r4 ? "niveau-1" : "niveau-0"}" d="M${X(3) - 26} 197 H${X(4)} V178" />
+        <text x="${X(4)}" y="20" text-anchor="middle" class="sim-poids">16</text>`;
+      scene.innerHTML = `
+        <svg viewBox="0 0 520 230" role="img" aria-label="L'addition en binaire de ${e.a} et ${e.b}, colonne par colonne, avec les retenues">
+          <text x="20" y="48" class="sim-etiquette">retenues</text>
+          <text x="20" y="82" class="sim-etiquette">A</text>
+          <text x="20" y="118" class="sim-etiquette">+ B</text>
+          <line x1="${X(4) - 25}" y1="132" x2="${X(0) + 25}" y2="132" class="sim-trait-addition" />
+          <text x="20" y="168" class="sim-etiquette">= S</text>
+          ${s}
+          <text x="400" y="82" class="sim-grand">${e.a}</text>
+          <text x="400" y="118" class="sim-grand">+ ${e.b}</text>
+          <text x="400" y="168" class="sim-grand">= ${e.a + e.b}</text>
+        </svg>`;
+    }
+    function maj() {
+      e.somme = e.a + e.b;
+      e.deborde = e.somme > 15;
+      majRangee(cmd, "a", 4, e.a); majRangee(cmd, "b", 4, e.b);
+      dessiner();
+      msg.textContent = e.deborde
+        ? `${e.a} + ${e.b} = ${e.somme} : c'est plus que 15 ! Le résultat ne tient pas sur 4 bits, la dernière retenue sort de l'additionneur (on dit que ça « déborde »). Sans elle, on lirait ${e.somme - 16}.`
+        : `${enBinaire(e.a, 4)} + ${enBinaire(e.b, 4)} = ${enBinaire(e.somme, 4)}, soit ${e.a} + ${e.b} = ${e.somme}. Chaque colonne passe sa retenue à sa voisine de gauche.`;
+    }
+    brancherRangee(cmd, "a", (k) => { e.a ^= 1 << k; maj(); });
+    brancherRangee(cmd, "b", (k) => { e.b ^= 1 << k; maj(); });
+    maj();
+  }
+
+  DEFIS["add-5-3"] = (d) => d.sim === "additionneur" && d.a === 5 && d.b === 3;
+  DEFIS["add-deborde"] = (d) => d.sim === "additionneur" && d.deborde;
+
+  /* ---------- 8.4 L'afficheur 7 segments et son décodeur ---------- */
+
+  function simSeptSegments(hote) {
+    const c = cadre(
+      "L'afficheur 7 segments",
+      "À la main : touche les segments pour dessiner un chiffre. Avec le décodeur : donne-lui un nombre en binaire, il allume les bons segments tout seul."
+    );
+    const scene = c.querySelector(".sim-scene");
+    scene.classList.add("sim-logique");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `
+      ${boutonsChoix([{ v: "main", t: "à la main" }, { v: "decodeur", t: "avec le décodeur 74HC4511" }], "mode", "Mode :")}
+      <div data-role="segs" class="sim-choix"><span class="sim-legende">Segments :</span>${"abcdefg".split("").map((k) => `<button type="button" data-seg="${k}">${k}</button>`).join("")}</div>
+      ${rangeeBits("n", 4, "Entrées D C B A :")}`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { mode: hote.dataset.mode || "main", segments: "", valeur: 0, chiffre: null };
+    c.etat = e;
+
+    function dessiner() {
+      const allumes = e.mode === "main" ? e.segments : e.valeur <= 9 ? CHIFFRES_4511[e.valeur] : "";
+      const puce = e.mode === "decodeur" ? `
+          <rect x="40" y="40" width="120" height="150" rx="6" class="sim-puce" />
+          <text x="100" y="105" text-anchor="middle" class="sim-blanc">74HC4511</text>
+          <text x="100" y="125" text-anchor="middle" class="sim-blanc petit">décodeur</text>
+          ${[3, 2, 1, 0].map((k, i) => `<text x="12" y="${70 + i * 30}" class="sim-nom-entree petit ${(e.valeur >> k) & 1 ? "niveau-1" : ""}">${"ABCD"[k]}=${(e.valeur >> k) & 1}</text><path class="sim-fil-logique ${(e.valeur >> k) & 1 ? "niveau-1" : "niveau-0"}" d="M30 ${75 + i * 30} H40" />`).join("")}
+          ${"abcdefg".split("").map((k, i) => `<path class="sim-fil-logique ${allumes.includes(k) ? "niveau-1" : "niveau-0"}" d="M160 ${55 + i * 20} H${200 + i * 4}" /><text x="166" y="${52 + i * 20}" class="sim-7s-lettre">${k}</text>`).join("")}` : "";
+      scene.innerHTML = `
+        <svg viewBox="0 0 ${e.mode === "decodeur" ? 380 : 220} 230" role="img" aria-label="Un afficheur 7 segments${e.mode === "decodeur" ? " commandé par un décodeur" : ""}">
+          ${puce}
+          ${afficheur7(e.mode === "decodeur" ? 300 : 110, 115, allumes, e.mode === "main")}
+        </svg>`;
+    }
+    function maj() {
+      const tri = (s) => s.split("").sort().join("");
+      e.segments = tri(e.segments);
+      e.chiffre = null;
+      if (e.mode === "main") {
+        for (const [ch, s] of Object.entries(CHIFFRES)) if (tri(s) === e.segments) e.chiffre = +ch;
+        if (e.chiffre === null && e.segments === tri(CHIFFRES_4511[6])) e.chiffre = 6;
+        if (e.chiffre === null && e.segments === tri(CHIFFRES_4511[9])) e.chiffre = 9;
+      } else if (e.valeur <= 9) e.chiffre = e.valeur;
+      activer(cmd, "mode", e.mode);
+      cmd.querySelector('[data-role="segs"]').hidden = e.mode !== "main";
+      cmd.querySelector('[data-rangee="n"]').hidden = e.mode !== "decodeur";
+      cmd.querySelectorAll("[data-seg]").forEach((b) => { const on = e.segments.includes(b.dataset.seg); b.classList.toggle("actif", on); b.setAttribute("aria-pressed", on); });
+      majRangee(cmd, "n", 4, e.valeur);
+      dessiner();
+      if (e.mode === "main") {
+        msg.textContent = !e.segments
+          ? "Tous les segments sont éteints. Chacun est une LED allongée, nommée par une lettre de a à g."
+          : e.chiffre !== null
+            ? `Segments ${e.segments.split("").join(", ")} : on lit le chiffre ${e.chiffre} !`
+            : `Segments ${e.segments.split("").join(", ")} : ce n'est pas (encore) un chiffre.`;
+      } else {
+        msg.textContent = e.valeur <= 9
+          ? `Entrées ${enBinaire(e.valeur, 4)} = ${e.valeur}. Le décodeur allume les segments ${CHIFFRES_4511[e.valeur].split("").join(", ")}.`
+          : `Entrées ${enBinaire(e.valeur, 4)} = ${e.valeur} : ce n'est pas un chiffre de 0 à 9 ! La 74HC4511 ne sait pas l'afficher, alors elle éteint tout.`;
+      }
+    }
+    deleguer(scene, "abcdefg".split("").map((k) => `seg-${k}`), (r) => {
+      const k = r.slice(4);
+      e.segments = e.segments.includes(k) ? e.segments.replace(k, "") : e.segments + k;
+      maj();
+    });
+    cmd.querySelectorAll("[data-seg]").forEach((b) => b.addEventListener("click", () => {
+      const k = b.dataset.seg;
+      e.segments = e.segments.includes(k) ? e.segments.replace(k, "") : e.segments + k;
+      maj();
+    }));
+    cmd.querySelectorAll("[data-mode]").forEach((b) => b.addEventListener("click", () => { e.mode = b.dataset.mode; maj(); }));
+    brancherRangee(cmd, "n", (k) => { e.valeur ^= 1 << k; maj(); });
+    maj();
+  }
+
+  DEFIS["7s-trois"] = (d) => d.sim === "sept-segments" && d.mode === "main" && d.chiffre === 3;
+  DEFIS["7s-huit"] = (d) => d.sim === "sept-segments" && d.mode === "main" && d.chiffre === 8;
+  DEFIS["7s-sept"] = (d) => d.sim === "sept-segments" && d.mode === "decodeur" && d.valeur === 7;
+  DEFIS["7s-blanc"] = (d) => d.sim === "sept-segments" && d.mode === "decodeur" && d.valeur > 9;
+
+  /* ---------- Bilan 8 : la calculatrice (additionneur + décodeur + afficheur) ---------- */
+
+  function simCalculatrice(hote) {
+    const c = cadre(
+      "La calculatrice faite main",
+      "Deux nombres en binaire entrent dans l'additionneur 74HC283 ; sa sortie passe dans le décodeur 74HC4511, qui allume l'afficheur."
+    );
+    const scene = c.querySelector(".sim-scene");
+    scene.classList.add("sim-logique");
+    const cmd = c.querySelector(".sim-commandes");
+    cmd.innerHTML = `${rangeeBits("a", 4, "A :")}${rangeeBits("b", 4, "B :")}`;
+    hote.replaceWith(c);
+    const msg = c.querySelector(".sim-message");
+    const e = { a: 0, b: 0, somme: 0, affiche: 0 };
+    c.etat = e;
+
+    function dessiner() {
+      const s4 = e.somme & 15, r4 = e.somme >> 4;
+      const allumes = !r4 && s4 <= 9 ? CHIFFRES_4511[s4] : "";
+      scene.innerHTML = `
+        <svg viewBox="0 0 520 210" role="img" aria-label="Additionneur, décodeur et afficheur : ${e.a} + ${e.b}">
+          <text x="10" y="60" class="sim-nom-entree">A = ${enBinaire(e.a, 4)}</text>
+          <text x="10" y="150" class="sim-nom-entree">B = ${enBinaire(e.b, 4)}</text>
+          <path class="sim-fil-logique ${e.a ? "niveau-1" : "niveau-0"}" d="M110 55 H150" />
+          <path class="sim-fil-logique ${e.b ? "niveau-1" : "niveau-0"}" d="M110 145 H150" />
+          <rect x="150" y="30" width="90" height="140" rx="6" class="sim-puce" />
+          <text x="195" y="95" text-anchor="middle" class="sim-blanc">74HC283</text>
+          <text x="195" y="113" text-anchor="middle" class="sim-blanc petit">additionneur</text>
+          <path class="sim-fil-logique ${s4 ? "niveau-1" : "niveau-0"}" d="M240 100 H280" />
+          <text x="260" y="92" text-anchor="middle" class="sim-etiquette">${enBinaire(s4, 4)}</text>
+          <path class="sim-fil-logique ${r4 ? "niveau-1" : "niveau-0"}" d="M195 170 V195 H300" />
+          <text x="305" y="199" class="sim-etiquette ${r4 ? "alerte" : ""}">retenue ${r4}</text>
+          <rect x="280" y="45" width="90" height="110" rx="6" class="sim-puce" />
+          <text x="325" y="95" text-anchor="middle" class="sim-blanc">74HC4511</text>
+          <text x="325" y="113" text-anchor="middle" class="sim-blanc petit">décodeur</text>
+          <path class="sim-fil-logique ${allumes ? "niveau-1" : "niveau-0"}" d="M370 100 H395" />
+          ${afficheur7(450, 95, allumes, false)}
+        </svg>`;
+    }
+    function maj() {
+      e.somme = e.a + e.b;
+      e.affiche = e.somme <= 9 ? e.somme : -1;
+      majRangee(cmd, "a", 4, e.a); majRangee(cmd, "b", 4, e.b);
+      dessiner();
+      msg.textContent = e.somme <= 9
+        ? `${e.a} + ${e.b} = ${e.somme}. L'additionneur sort ${enBinaire(e.somme, 4)}, le décodeur en fait un ${e.somme} sur l'afficheur.`
+        : `${e.a} + ${e.b} = ${e.somme} : deux chiffres ! Notre afficheur n'en a qu'un, et le décodeur ne sait afficher que 0 à 9 : il éteint tout. Pour aller plus loin, il faudrait un deuxième afficheur… et un peu plus de logique.`;
+    }
+    brancherRangee(cmd, "a", (k) => { e.a ^= 1 << k; maj(); });
+    brancherRangee(cmd, "b", (k) => { e.b ^= 1 << k; maj(); });
+    maj();
+  }
+
+  DEFIS["calc-4-5"] = (d) => d.sim === "calculatrice" && d.a === 4 && d.b === 5;
+  DEFIS["calc-trop"] = (d) => d.sim === "calculatrice" && d.somme > 9;
+
+
   /* ---------- Déclaration des simulateurs ---------- */
 
   S.ajouter("inter-logique", simInterLogique);
@@ -713,7 +1158,13 @@
   S.ajouter("puce", simPuce);
   S.ajouter("portes", simPortes);
   S.ajouter("coffre", simCoffre);
+  S.ajouter("binaire", simBinaire);
+  S.ajouter("demi-add", simDemiAdd);
+  S.ajouter("add-complet", simAddComplet);
+  S.ajouter("additionneur", simAdditionneur);
+  S.ajouter("sept-segments", simSeptSegments);
+  S.ajouter("calculatrice", simCalculatrice);
 
   /* Pour les modules suivants */
-  window.CircuitsLogique = { PORTES, symbolePorte, tableVerite, poussoir, boutonEntree, majBoutonEntree, deleguer };
+  window.CircuitsLogique = { PORTES, symbolePorte, tableVerite, poussoir, boutonEntree, majBoutonEntree, deleguer, rangeeBits, majRangee, brancherRangee, enBinaire, afficheur7, CHIFFRES, CHIFFRES_4511 };
 })();

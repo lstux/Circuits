@@ -1,5 +1,11 @@
 # Glossaire
 
+**Additionneur**
+:   Circuit qui additionne des nombres binaires. Le **demi-additionneur** additionne deux bits (OU exclusif + ET), l'**additionneur complet** trois (avec la retenue).
+
+**Afficheur 7 segments**
+:   Sept LED allongées (a à g) disposées en 8, pour dessiner les chiffres.
+
 **Ampère (A)**
 :   L'unité du courant. 1 A = 1 000 milliampères (mA).
 
@@ -8,6 +14,9 @@
 
 **Base, collecteur, émetteur**
 :   Les trois pattes d'un transistor. Un petit courant dans la **base** laisse passer un grand courant du **collecteur** vers l'**émetteur**.
+
+**Binaire**
+:   Façon d'écrire les nombres avec seulement 0 et 1. Chaque bit vaut le double de son voisin de droite : 1, 2, 4, 8…
 
 **Bit**
 :   Un chiffre binaire : 0 ou 1. Huit bits font un **octet**.
@@ -48,6 +57,9 @@
 :   Liaison directe entre les deux bornes d'une source (pile, batterie) sans rien pour
     freiner le courant. Dangereux : ça chauffe.
 
+**Décodeur**
+:   Circuit qui transforme un code (par exemple un nombre binaire) en autre chose (par exemple les segments d'un chiffre). La 74HC4511 en est un.
+
 **Diode**
 :   Composant qui ne laisse passer le courant que dans un sens.
 
@@ -66,6 +78,9 @@
 
 **GPIO**
 :   *General Purpose Input/Output* : une broche de microcontrôleur que le programme peut commander (sortie) ou lire (entrée).
+
+**Hexadécimal**
+:   Écriture des nombres en base 16 : 0 à 9 puis A à F. Un chiffre hexadécimal = 4 bits.
 
 **HIGH, LOW**
 :   Les deux niveaux logiques d'une broche : HIGH (1) = la tension d'alimentation (5 V ou 3,3 V), LOW (0) = 0 V.
@@ -93,6 +108,9 @@
 
 **Niveau logique**
 :   Une tension qui représente un 0 ou un 1 pour un circuit numérique.
+
+**Octet**
+:   Un paquet de 8 bits : un nombre de 0 à 255.
 
 **Ohm (Ω)**
 :   L'unité de la résistance. 1 kΩ = 1 000 Ω, 1 MΩ = 1 000 000 Ω.
@@ -125,6 +143,9 @@
 
 **Résistance de tirage**
 :   Une résistance (souvent 10 kΩ) qui relie une entrée au − (*pull-down*) ou au + (*pull-up*), pour qu'elle ne reste jamais « en l'air ».
+
+**Retenue**
+:   Ce qu'on « retient » dans une addition quand une colonne dépasse : en binaire, 1 + 1 = 10, on pose 0 et on retient 1.
 
 **Saturation**
 :   État d'un transistor ouvert en grand, qui se comporte comme un interrupteur fermé.

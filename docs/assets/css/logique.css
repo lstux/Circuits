@@ -95,3 +95,48 @@
 /* Les boutons d'entrée dessinés dans un schéma logique */
 .sim-bouton-entree { fill: #ecf0f1; stroke: #95a5a6; stroke-width: 2; }
 .sim-bouton-entree.niveau-1 { fill: #fdebd0; stroke: #f39c12; }
+
+/* ---------- Module 8 ---------- */
+
+/* Les bits cliquables (poids au-dessus, valeur dessous) */
+.sim-commandes .sim-bits button.sim-bit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2.8rem;
+  min-height: 2.8rem;
+  padding: .15rem .4rem;
+  line-height: 1.1;
+}
+.sim-bit small { font-size: .55rem; opacity: .8; }
+.sim-bit b { font-size: .9rem; }
+
+/* Les lampes du binaire */
+.sim-lampe-bit { fill: #ecf0f1; stroke: #95a5a6; stroke-width: 3; transition: fill .15s; }
+.sim-lampe-bit.allume { fill: #ffd54f; stroke: #f39c12; filter: drop-shadow(0 0 8px #ffd54f); }
+.sim-scene .sim-chiffre-bit { font-size: 30px; font-weight: 800; fill: #2c3e50; pointer-events: none; }
+.sim-scene .sim-poids { font-size: 16px; font-weight: 700; fill: #7f8c8d; }
+
+/* Les nœuds (là où un fil se divise) */
+.sim-noeud { fill: #95a5a6; }
+.sim-noeud.niveau-1 { fill: #f39c12; }
+.sim-cadre-bloc { fill: none; stroke: #bdc3c7; stroke-dasharray: 6 5; stroke-width: 2; }
+
+/* L'addition posée */
+.sim-scene .sim-chiffre { font-size: 28px; font-weight: 800; fill: #7f8c8d; font-family: var(--md-code-font-family, monospace); }
+.sim-scene .sim-chiffre.niveau-1 { fill: #e67e22; }
+.sim-scene .sim-chiffre.eteint { fill: transparent; }
+.sim-scene .sim-chiffre.deborde { fill: #c0392b; }
+.sim-scene .sim-retenue { font-size: 18px; font-weight: 800; fill: #c0392b; }
+.sim-trait-addition { stroke: #2c3e50; stroke-width: 3; }
+.sim-bloc-add { fill: #fffbea; stroke: #2c3e50; stroke-width: 2; }
+.sim-scene .sim-etiquette.alerte { fill: #c0392b; font-weight: 700; }
+
+/* L'afficheur 7 segments */
+.sim-7s-boitier { fill: #1e2330; }
+.sim-7s-seg { fill: #3a2626; transition: fill .15s; }
+.sim-7s-seg.allume { fill: #ff3b30; filter: drop-shadow(0 0 4px #ff3b30); }
+.sim-scene .sim-7s-lettre { font-size: 11px; fill: #95a5a6; pointer-events: none; }
+
+/* Une commande masquée l'est vraiment (les .sim-choix sont en flex) */
+.sim-commandes [hidden] { display: none !important; }
