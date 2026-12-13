@@ -147,6 +147,9 @@
     "blink-250": (d) => d.sim === "blink" && d.ms === 250 && d.joue,
   };
 
+  /* Les défis déclarés par d'autres fichiers (logique.js : window.CircuitsDefis) */
+  Object.assign(DEFIS, window.CircuitsDefis || {});
+
   const NIVEAUX = [
     { n: 1, icone: "🌱", nom: "Je découvre", age: "dès 8 ans" },
     { n: 2, icone: "💡", nom: "Je comprends", age: "dès 10 ans" },

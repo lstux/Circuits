@@ -1,8 +1,15 @@
 # Le parcours
 
-Le parcours compte **six modules**. Chacun part d'une expérience concrète, et chacun
-s'appuie sur le précédent. Le but final : comprendre ce qui se passe quand une Arduino
-ou une Raspberry Pi Pico fait clignoter une LED.
+Le parcours compte **deux parties**. Chaque module part d'une expérience concrète, et
+chacun s'appuie sur le précédent.
+
+- **Partie 1 · De la pile au Blink** (modules 1 à 6) : comprendre ce qui se passe quand
+  une Arduino ou une Raspberry Pi Pico fait clignoter une LED.
+- **Partie 2 · Du transistor au processeur** (modules 7 à 11) : comprendre comment des
+  transistors deviennent des portes logiques, puis une calculatrice, une mémoire, un
+  processeur… jusqu'à la puce de la Pico.
+
+## Partie 1 · De la pile au Blink
 
 | Module | Ce qu'on découvre | Expérience phare | État |
 |---|---|---|---|
@@ -13,17 +20,35 @@ ou une Raspberry Pi Pico fait clignoter une LED.
 | [5 · Le transistor](module-5/index.md) | Un interrupteur commandé par un petit courant | Veilleuse automatique, clignotant à 2 transistors | ✅ Rédigé |
 | [6 · Vers le microcontrôleur](module-6/index.md) | Niveaux logiques, broches GPIO, limite de courant | Blink sur Arduino et sur Pico | ✅ Rédigé |
 
+## Partie 2 · Du transistor au processeur
+
+| Module | Ce qu'on découvre | Expérience phare | État |
+|---|---|---|---|
+| [7 · Les portes logiques](module-7/index.md) | ET, OU, NON, tables de vérité, puces 74HC | Le coffre-fort à code | ✅ Rédigé |
+| 8 · La logique combinatoire | Le binaire, l'additionneur, le décodeur, l'afficheur 7 segments | Une calculatrice qui additionne | 🚧 En préparation |
+| 9 · La mémoire | Bascules, horloge, registres, compteurs | Un compteur qui avance tout seul | 🚧 En préparation |
+| 10 · Un mini processeur | L'ALU, les registres, le programme, pas à pas | Un processeur 4 bits simulé | 🚧 En préparation |
+| 11 · La Pico vue de l'intérieur | Le RP2040, la mémoire, les GPIO | Le Blink, vu par le processeur | 🚧 En préparation |
+
 ## Le fil rouge
 
 ```text
  pile + ampoule ──► résistance ──► LED ──► condensateur ──► transistor ──► microcontrôleur
    (module 1)      (module 2)   (module 3)   (module 4)      (module 5)       (module 6)
+
+ transistor ──► portes ──► additionneur ──► mémoire ──► processeur ──► la Pico
+ (module 5)   (module 7)   (module 8)     (module 9)   (module 10)   (module 11)
 ```
 
-Au module 6, on refait le célèbre programme *Blink* et on relie **chaque ligne de code**
+Dans la partie 1, au module 6, on refait le célèbre programme *Blink* et on relie **chaque ligne de code**
 à ce qu'on a appris : la broche qui passe à 3,3 V ou 5 V, c'est la pile du module 1 ;
 la résistance qui protège la LED, c'est le module 2 ; la LED qui ne s'allume que dans
 un sens, c'est le module 3, et ainsi de suite.
+
+Dans la partie 2, on ouvre la puce : on assemble des transistors en portes, les portes
+en circuits qui calculent et qui se souviennent, et on termine par un processeur qui
+exécute un programme, pas à pas. Au module 11, on retrouve le Blink, vu cette fois de
+l'intérieur de la Pico.
 
 ## Une règle d'or : on ne casse rien exprès
 

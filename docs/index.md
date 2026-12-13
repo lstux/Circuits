@@ -97,6 +97,59 @@ restent les mêmes. Tu pourras changer d'avis dans les [Réglages](reglages.md).
 
 </div>
 
+## La suite : du transistor au processeur
+
+Tu as fait clignoter ta LED ? Dans la deuxième partie, on ouvre la puce pour comprendre
+comment elle « réfléchit » : des portes logiques jusqu'au processeur de la Pico.
+
+<div class="grid cards" markdown>
+
+-   :material-gate-and:{ .lg } **7 · Les portes logiques**
+
+    ---
+
+    ET, OU, NON : des transistors qui prennent des décisions, puis des puces 74HC.
+
+    [:octicons-arrow-right-24: C'est parti](module-7/index.md)
+
+-   :material-calculator-variant:{ .lg } **8 · La logique combinatoire**
+
+    ---
+
+    Le binaire, l'additionneur et l'afficheur 7 segments.
+
+    *Bientôt*
+    { .a-venir }
+
+-   :material-memory:{ .lg } **9 · La mémoire**
+
+    ---
+
+    Bascules, horloge, registres et compteurs.
+
+    *Bientôt*
+    { .a-venir }
+
+-   :material-cpu-64-bit:{ .lg } **10 · Un mini processeur**
+
+    ---
+
+    Un processeur 4 bits qui exécute un programme sous tes yeux.
+
+    *Bientôt*
+    { .a-venir }
+
+-   :material-raspberry-pi:{ .lg } **11 · La Pico vue de l'intérieur**
+
+    ---
+
+    Le RP2040, sa mémoire et ses GPIO : la boucle est bouclée.
+
+    *Bientôt*
+    { .a-venir }
+
+</div>
+
 <div class="duo-scene" markdown>
 ![Le renard et la hase, tout étonnés devant la LED qui clignote](assets/mascottes/duo-blink.webp)
 </div>

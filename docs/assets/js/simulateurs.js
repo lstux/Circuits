@@ -2488,17 +2488,36 @@
     envoyer();
   }
 
-  function demarrer() {
-    document.querySelectorAll("div.sim[data-sim]").forEach((hote) => {
-      const nom = hote.dataset.sim;
-      const f = SIMULATEURS[nom];
-      if (!f) return;
-      const suivant = hote.nextSibling, parent = hote.parentNode;
-      f(hote);
-      const c = suivant ? suivant.previousSibling : parent.lastChild;
-      if (c && c.classList && c.classList.contains("sim-cadre") && !SIGNAL_MAISON.includes(nom)) suivre(c, nom);
-    });
+  function lancer(hote) {
+    const nom = hote.dataset.sim;
+    const f = SIMULATEURS[nom];
+    if (!f) return;
+    const suivant = hote.nextSibling, parent = hote.parentNode;
+    f(hote);
+    const c = suivant ? suivant.previousSibling : parent.lastChild;
+    if (c && c.classList && c.classList.contains("sim-cadre") && !SIGNAL_MAISON.includes(nom)) suivre(c, nom);
   }
+
+  let demarre = false;
+  function demarrer() {
+    demarre = true;
+    document.querySelectorAll("div.sim[data-sim]").forEach(lancer);
+  }
+
+  /*
+   * Les outils partagés avec les autres fichiers de simulateurs (logique.js, pour la
+   * deuxième partie du parcours). CircuitsSim.ajouter(nom, fonction) déclare un
+   * simulateur de plus : il démarre comme les autres, et prévient les parcours de la
+   * même façon (c.etat + message).
+   */
+  window.CircuitsSim = {
+    el, fmt, fmtCourt, mA, ohms, bip, cadre, signaler, boucle, fluxer,
+    PILE, LEDS, dessinLed, eclairerLed, dessinResistance, dessinNpn, boutonsChoix, activer,
+    ajouter(nom, f) {
+      SIMULATEURS[nom] = f;
+      if (demarre) document.querySelectorAll(`div.sim[data-sim="${nom}"]`).forEach(lancer);
+    },
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", demarrer);

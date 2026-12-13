@@ -55,6 +55,7 @@ plugins:
 extra_css:
   - assets/css/circuits.css
   - assets/css/bac-a-sable.css
+  - assets/css/logique.css
 
 markdown_extensions:
   - admonition
@@ -83,6 +84,7 @@ extra_javascript:
   - assets/js/duo.js
   - assets/js/reglages.js
   - assets/js/simulateurs.js
+  - assets/js/logique.js
   - assets/js/parcours.js
   - assets/js/bac-a-sable.js
   - assets/js/mathjax.js
@@ -141,5 +143,12 @@ nav:
       - "6.4 · Blink sur Arduino": module-6/blink-arduino.md
       - "6.5 · Blink sur Raspberry Pi Pico": module-6/blink-pico.md
       - "Bilan du module 6": module-6/bilan.md
+  - "Module 7 · Les portes logiques":
+      - module-7/index.md
+      - "7.1 · Deux boutons, deux idées": module-7/et-ou.md
+      - "7.2 · Des portes en transistors": module-7/portes-transistors.md
+      - "7.3 · Les portes en puce": module-7/puces.md
+      - "7.4 · La famille des portes": module-7/famille.md
+      - "Bilan du module 7": module-7/bilan.md
   - Glossaire: glossaire.md
   - Réglages: reglages.md
