@@ -22,6 +22,12 @@
 :   Fermé : la boucle est complète, le courant passe. Ouvert : la boucle est coupée,
     plus rien ne circule.
 
+**Circuit intégré (CI)**
+:   Une puce : un petit boîtier qui contient tout un circuit (des portes, une mémoire, un processeur…). Les 74HC du module 7 sont des circuits intégrés.
+
+**CMOS**
+:   La façon dont sont fabriquées presque toutes les puces modernes : des transistors montés par paires, l'un vers le +, l'autre vers le −. Au repos, une porte CMOS ne consomme presque rien.
+
 **Condensateur**
 :   Composant qui stocke un peu d'électricité, comme un petit réservoir. Les condensateurs **chimiques** ont un sens (patte longue = +).
 
@@ -51,6 +57,9 @@
 
 **Farad (F)**
 :   L'unité de la capacité. 1 µF (microfarad) = un millionième de farad.
+
+**Fiche technique (datasheet)**
+:   Le document publié par le fabricant d'un composant : brochage, tensions, courants maximum… Gratuit, en anglais.
 
 **Gain (β)**
 :   Le nombre par lequel un transistor multiplie le courant de base (100 à 800 pour un BC547).
@@ -100,6 +109,9 @@
 **Pont diviseur**
 :   Deux résistances en série qui partagent une tension en deux morceaux.
 
+**Porte logique**
+:   Un petit circuit qui reçoit des 0 et des 1 et donne un 0 ou un 1 selon une règle : **ET**, **OU**, **NON**, **NON-ET**, **NON-OU**, **OU exclusif**.
+
 **Potentiomètre**
 :   Résistance réglable avec un bouton, munie d'un curseur.
 
@@ -111,11 +123,17 @@
 :   La difficulté qu'a le courant à traverser une matière. Se mesure en ohms (Ω).
     Voir le module 2.
 
+**Résistance de tirage**
+:   Une résistance (souvent 10 kΩ) qui relie une entrée au − (*pull-down*) ou au + (*pull-up*), pour qu'elle ne reste jamais « en l'air ».
+
 **Saturation**
 :   État d'un transistor ouvert en grand, qui se comporte comme un interrupteur fermé.
 
 **Série**
 :   Composants branchés l'un après l'autre. Ils sont traversés par le même courant.
+
+**Table de vérité**
+:   Le tableau qui donne la sortie d'un circuit logique pour toutes les combinaisons d'entrées. Avec \(n\) entrées, il a \(2^n\) lignes.
 
 **Tension**
 :   La « poussée » électrique entre deux points. Se note U, se mesure en volts.

@@ -1,0 +1,97 @@
+/* Simulateurs de la deuxième partie : portes, puces, mémoire, processeur (logique.js) */
+
+/* La scène : le schéma, et à côté (ou dessous sur téléphone) le symbole et la table */
+.sim-scene.sim-logique {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem 1rem;
+  align-items: center;
+  justify-content: center;
+}
+.sim-scene.sim-logique > svg { flex: 1 1 20rem; max-width: 34rem; }
+.sim-cote { flex: 0 1 13rem; display: flex; flex-direction: column; align-items: center; gap: .3rem; }
+.sim-scene svg.sim-symbole { width: 9rem; max-width: 100%; }
+.sim-porte-grande { flex: 1 1 18rem; max-width: 26rem; }
+
+/* Les fils logiques : gris à 0, orange à 1 */
+.sim-fil-logique { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .15s; }
+.sim-fil-logique.niveau-0 { stroke: #95a5a6; }
+.sim-fil-logique.niveau-1 { stroke: #f39c12; }
+.sim-fil.debranche { stroke-dasharray: 4 4; opacity: .6; }
+
+/* Les portes */
+.sim-porte { fill: #fffbea; stroke: #2c3e50; stroke-width: 3; stroke-linejoin: round; }
+.sim-porte-trait { fill: none; stroke: #2c3e50; stroke-width: 3; }
+.sim-boite-mystere { fill: #6c3483; stroke: #4a235a; stroke-width: 3; }
+.sim-scene .sim-mystere { fill: #fff; font-size: 36px; font-weight: 800; }
+.sim-scene .sim-nom-entree { font-size: 16px; font-weight: 800; fill: #7f8c8d; }
+.sim-scene .sim-nom-entree.niveau-1 { fill: #e67e22; }
+.sim-scene .sim-nom-entree.petit { font-size: 13px; }
+
+/* Transistor qui conduit */
+.sim-npn-porte.conduit .sim-npn-cercle { fill: #d5f5e3; stroke: #27ae60; }
+
+/* La puce DIP 14 */
+.sim-puce { fill: #2c3e50; }
+.sim-encoche { fill: #1b2631; }
+.sim-point-puce { fill: #95a5a6; }
+.sim-patte-puce { fill: #bdc3c7; stroke: #7f8c8d; stroke-width: 1; }
+.sim-patte-puce.vcc { fill: #e74c3c; }
+.sim-patte-puce.gnd { fill: #34495e; }
+.sim-patte-puce.entree { fill: #f5b041; }
+.sim-patte-puce.sortie { fill: #58d68d; }
+.sim-scene .sim-num-patte { font-size: 11px; fill: #ecf0f1; font-weight: 700; }
+.sim-scene .sim-blanc.petit { font-size: 11px; }
+.sim-rail { stroke-width: 4; }
+.sim-rail.plus { stroke: #e74c3c; }
+.sim-rail.moins { stroke: #2c3e50; }
+
+/* Les légendes des choix d'entrée de la puce */
+.sim-choix[data-legende]::before {
+  content: attr(data-legende);
+  font-weight: 700;
+  margin-right: .3rem;
+  font-size: .7rem;
+}
+
+/* Les boutons d'entrée (A, B…) : grands, faciles à toucher */
+.sim-commandes button.sim-entree {
+  min-width: 4.2rem;
+  min-height: 2.6rem;
+  font-size: .8rem;
+  font-weight: 800;
+}
+.sim-commandes button.sim-entree b {
+  display: inline-block;
+  min-width: 1.4em;
+  margin-left: .3em;
+  padding: 0 .3em;
+  border-radius: .3em;
+  background: rgba(0, 0, 0, .12);
+}
+
+/* La table de vérité */
+.md-typeset table.sim-verite {
+  display: table;
+  margin: 0;
+  font-size: .75rem;
+  border-collapse: collapse;
+  text-align: center;
+  min-width: 8rem;
+}
+.md-typeset table.sim-verite th,
+.md-typeset table.sim-verite td { padding: .2rem .7rem; border: 1px solid var(--md-default-fg-color--lightest); text-align: center; }
+.md-typeset table.sim-verite th.sortie { background: rgba(243, 156, 18, .18); }
+.md-typeset table.sim-verite tr.actif td { background: rgba(243, 156, 18, .25); font-weight: 800; }
+.md-typeset table.sim-verite td.inconnu { color: var(--md-default-fg-color--light); }
+.md-typeset table.sim-verite td.sortie.v1 { color: #d35400; font-weight: 800; }
+.md-typeset .sim-legende-table { margin: 0; font-size: .65rem; color: var(--md-default-fg-color--light); text-align: center; }
+
+@media screen and (max-width: 30em) {
+  .sim-cote { flex-basis: 100%; }
+  .sim-commandes button.sim-entree { min-width: 5rem; min-height: 3rem; }
+}
+
+/* Les boutons d'entrée dessinés dans un schéma logique */
+.sim-bouton-entree { fill: #ecf0f1; stroke: #95a5a6; stroke-width: 2; }
+.sim-bouton-entree.niveau-1 { fill: #fdebd0; stroke: #f39c12; }
