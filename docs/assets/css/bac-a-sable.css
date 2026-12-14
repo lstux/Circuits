@@ -1,4 +1,11 @@
-/* ================= Le bac à sable (simulateur libre) ================= */
+/* ================= Le bac à sable (simulateur libre) =================
+
+   Mise en page selon la largeur du bac à sable (requêtes de conteneur) :
+   - étroit (téléphone) : barre d'outils, plan de travail, réglages en dessous ;
+     la boîte de composants s'ouvre par-dessus le plan de travail ;
+   - moyen (tablette, ≥ 640 px) : la boîte de composants est une colonne à gauche ;
+   - large (ordinateur, ≥ 1000 px) : les réglages passent dans une colonne à droite.
+*/
 
 .bas {
   --bas-fond: #fffaf0;
@@ -6,8 +13,10 @@
   --bas-fil: #4b5563;
   --bas-texte: #2b2b2b;
   --bas-bille: #ffab00;
+  --bas-hauteur: min(62vh, 540px);
+  container: bas / inline-size;
   margin: 1rem 0 1.5rem;
-  padding: .7rem;
+  padding: .6rem;
   border: 2px solid var(--md-accent-fg-color);
   border-radius: .8rem;
   background: var(--md-code-bg-color);
@@ -20,13 +29,6 @@
   --bas-texte: #e8e8e8;
 }
 
-/* Boîte à outils */
-.bas-outils {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem;
-  margin-bottom: .5rem;
-}
 .bas button {
   font: inherit;
   color: var(--md-default-fg-color);
@@ -37,6 +39,7 @@
   cursor: pointer;
   transition: background .15s, border-color .15s;
   touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 .bas button:hover { border-color: var(--md-accent-fg-color); }
 .bas button.actif {
@@ -44,19 +47,110 @@
   border-color: var(--md-accent-fg-color);
   color: #fff;
 }
-.bas-outils button {
+.bas button[hidden] { display: none; }
+.bas button svg { overflow: visible; }
+.bas button.actif svg .bas-patte { stroke: #fff; }
+
+/* ---------- Barre du haut ---------- */
+.bas-barre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .35rem;
+  margin-bottom: .45rem;
+}
+.bas-play {
+  font-weight: 800;
+  font-size: .8rem;
+  padding: .35rem 1rem !important;
+  min-height: 2.4rem;
+}
+.bas-outils-base { display: flex; gap: .3rem; }
+.bas-outils-base button,
+.bas-categorie-outils button {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: .1rem;
-  width: 4.6rem;
-  padding: .25rem .2rem .3rem;
+  justify-content: center;
+  gap: .05rem;
+  padding: .2rem .35rem .25rem;
   border-radius: .6rem;
   font-size: .58rem;
   line-height: 1.1;
+  min-width: 3.6rem;
 }
-.bas-outils button svg { width: 2.6rem; height: 1.7rem; overflow: visible; }
-.bas-outils button.actif svg .bas-patte { stroke: #fff; }
+.bas-outils-base svg,
+.bas-categorie-outils svg { width: 2.4rem; height: 1.5rem; }
+.bas-ouvrir-palette { max-width: 6.5rem; }
+.bas-palette-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.bas-palette-icone svg { display: block; }
+.bas-barre-droite { display: flex; gap: .3rem; margin-left: auto; }
+.bas-barre-droite button { min-width: 2.4rem; font-size: .8rem; padding: .2rem .55rem; }
+.bas-txt { font-size: .66rem; }
+
+/* Commandes secondaires (Exemples, temps…) */
+.bas-plus {
+  display: none;
+  flex-wrap: wrap;
+  gap: .4rem .6rem;
+  align-items: center;
+  margin-bottom: .45rem;
+  padding: .45rem .55rem;
+  border-radius: .6rem;
+  background: var(--md-default-bg-color);
+}
+.bas-plus-ouvert .bas-plus { display: flex; }
+.bas-plus label { display: flex; gap: .3rem; align-items: center; font-weight: 700; }
+.bas select {
+  font: inherit;
+  font-weight: 400;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1.5px solid var(--md-default-fg-color--lighter);
+  border-radius: .4rem;
+  padding: .25rem .3rem;
+  max-width: 14rem;
+}
+
+/* ---------- L'atelier : boîte de composants, plan de travail, réglages ---------- */
+.bas-atelier { position: relative; }
+
+.bas-palette {
+  display: none;
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 0;
+  right: 0;
+  max-height: calc(var(--bas-hauteur) - 1rem);
+  overflow-y: auto;
+  padding: .5rem .6rem .7rem;
+  border-radius: .6rem;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+  overscroll-behavior: contain;
+}
+.bas-palette-ouverte .bas-palette { display: block; animation: bas-descente .18s ease-out both; }
+@keyframes bas-descente { from { transform: translateY(-.6rem); opacity: 0; } }
+.bas-palette-tete { display: flex; justify-content: space-between; align-items: center; margin-bottom: .2rem; }
+.bas-palette-tete strong { font-size: .8rem; }
+.bas-palette-tete button { padding: .15rem .55rem; }
+.bas-categorie { margin-top: .35rem; }
+.bas-categorie-nom {
+  display: block;
+  font-size: .58rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--md-default-fg-color--light);
+  margin-bottom: .2rem;
+}
+.bas-categorie-outils {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(4.4rem, 1fr));
+  gap: .3rem;
+}
+.bas-categorie-outils button { min-height: 3.2rem; }
 
 /* Plan de travail */
 .bas-zone {
@@ -69,11 +163,12 @@
 .bas .bas-svg {
   display: block;
   width: 100%;
-  height: min(62vh, 540px);
-  min-height: 300px;
+  height: var(--bas-hauteur);
+  min-height: 280px;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
   font-family: var(--md-text-font-family, sans-serif);
   cursor: grab;
   outline: none;
@@ -105,12 +200,25 @@
 .bas-lettre { font-size: 17px; font-weight: 800; fill: #444; pointer-events: none; }
 .bas-signe { font-size: 15px; font-weight: 800; fill: #c0392b; pointer-events: none; }
 
+/* Le transistor */
+.bas-boitier { fill: #fff; stroke: #555; stroke-width: 2; }
+.bas-trait { fill: none; stroke: #333; stroke-width: 2.5; stroke-linecap: round; }
+.bas-trait-epais { stroke-width: 4.5; }
+.bas-fleche { fill: #333; }
+.bas-broche { font-size: 11px; font-weight: 800; fill: #6b7280; pointer-events: none; paint-order: stroke; stroke: var(--bas-fond); stroke-width: 3px; }
+
 .bas-libre { fill: var(--bas-fond); stroke: #e74c3c; stroke-width: 2.5; }
 .bas-relie { fill: var(--bas-fil); }
 .bas-jonction { fill: var(--bas-fil); }
 .bas-poignee { fill: var(--md-accent-fg-color); fill-opacity: .35; stroke: var(--md-accent-fg-color); stroke-width: 2; cursor: move; }
 .bas-depart { fill: none; stroke: var(--md-accent-fg-color); stroke-width: 3; stroke-dasharray: 4 4; }
 .bas-el.fantome { opacity: .45; pointer-events: none; }
+
+/* Au doigt : de plus grandes zones à toucher */
+@media (pointer: coarse) {
+  .bas-hit { stroke-width: 38; }
+  .bas-outils-base button, .bas-categorie-outils button { min-height: 2.9rem; }
+}
 
 /* Surcharge : ça clignote en rouge */
 .bas-el.surcharge .bas-corps { animation: bas-alerte .35s ease-in-out infinite alternate; }
@@ -153,21 +261,65 @@
   100% { opacity: 0; transform: translateY(-14px) rotate(-6deg); }
 }
 
-/* Petits panneaux posés sur le plan de travail */
-.bas-aide {
+/* ---------- Ce qui est posé sur le plan de travail ---------- */
+.bas-haut {
   position: absolute;
   top: .4rem;
-  left: .5rem;
-  right: 6.5rem;
+  left: .4rem;
+  right: 5.6rem;
+  pointer-events: none;
+  z-index: 2;
+}
+.bas-aide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3rem .5rem;
   font-size: .62rem;
   color: var(--md-default-fg-color--light);
-  pointer-events: none;
 }
+.bas-aide button { pointer-events: auto; font-weight: 700; padding: .25rem .7rem; }
+.bas-avec-choix .bas-aide { display: none; }
+
+/* Le bandeau du composant choisi */
+.bas-choix {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .2rem .5rem;
+  padding: .3rem .35rem .35rem .6rem;
+  border-radius: .6rem;
+  background: var(--md-default-bg-color);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+  max-width: 30rem;
+}
+.bas-choix[hidden] { display: none; }
+.bas-choix-nom { font-size: .7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bas-choix-mesure {
+  grid-column: 1 / -1;
+  font-size: .6rem;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bas-choix-actions { display: flex; gap: .2rem; }
+.bas-choix-actions button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: .8rem;
+  line-height: 1;
+}
+
 .bas-temps {
   position: absolute;
-  top: .4rem;
+  top: .45rem;
   right: .6rem;
-  font: 700 .7rem var(--md-code-font-family, monospace);
+  font: 700 .66rem var(--md-code-font-family, monospace);
   color: var(--md-default-fg-color--light);
   pointer-events: none;
 }
@@ -177,11 +329,12 @@
   bottom: .5rem;
   display: flex;
   flex-direction: column;
-  gap: .25rem;
+  gap: .3rem;
+  z-index: 2;
 }
 .bas-zoom button {
-  width: 2rem;
-  height: 2rem;
+  width: 2.2rem;
+  height: 2.2rem;
   padding: 0;
   border-radius: 50%;
   font-size: .95rem;
@@ -196,19 +349,19 @@
   color: #fff;
   font-size: .64rem;
   pointer-events: none;
-  z-index: 2;
+  z-index: 3;
 }
 
 /* Le gag du renard ou de la hase */
 .bas-gag {
   position: absolute;
   left: .5rem;
-  right: 3rem;
+  right: 3.2rem;
   bottom: .5rem;
   display: flex;
   align-items: flex-end;
   gap: .4rem;
-  z-index: 3;
+  z-index: 4;
   animation: bas-arrivee .45s cubic-bezier(.2, 1.4, .4, 1) both;
 }
 .bas-gag[hidden] { display: none; }
@@ -240,47 +393,29 @@
   to { transform: none; opacity: 1; }
 }
 
-/* Commandes et panneau de réglages */
-.bas-commandes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .4rem .6rem;
-  align-items: center;
-  margin-top: .55rem;
-}
-.bas-commandes label { display: flex; gap: .3rem; align-items: center; font-weight: 700; }
-.bas select {
-  font: inherit;
-  font-weight: 400;
-  color: var(--md-default-fg-color);
-  background: var(--md-default-bg-color);
-  border: 1.5px solid var(--md-default-fg-color--lighter);
-  border-radius: .4rem;
-  padding: .2rem .3rem;
-  max-width: 13rem;
-}
-.bas-play { font-weight: 800; padding: .35rem 1rem !important; font-size: .8rem; }
-
+/* ---------- Panneau de réglages ---------- */
 .bas-panneau {
-  margin-top: .6rem;
+  margin-top: .5rem;
   padding: .55rem .7rem;
   border-radius: .6rem;
   background: var(--md-default-bg-color);
   min-height: 3rem;
 }
-.bas-panneau-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; margin-bottom: .3rem; }
+.bas-panneau.bas-clin { animation: bas-clin .8s ease-out; }
+@keyframes bas-clin { from { box-shadow: 0 0 0 3px var(--md-accent-fg-color); } to { box-shadow: 0 0 0 0 transparent; } }
+.bas-panneau-tete { display: flex; align-items: center; gap: .5rem; }
 .bas-panneau-tete strong { font-size: .8rem; }
 .bas-panneau-icone svg { width: 2.4rem; height: 1.6rem; display: block; overflow: visible; }
 .bas-astuce { color: var(--md-default-fg-color--light); font-size: .66rem; }
 .md-typeset .bas-panneau p { margin: .2rem 0; }
-.bas-reglage { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: .3rem 0; }
-.bas-legende { font-weight: 700; min-width: 6.5rem; }
-.bas-reglage button { padding: .2rem .55rem; }
-.bas-reglage input[type="range"] { flex: 1 1 12rem; max-width: 20rem; accent-color: var(--md-accent-fg-color); }
+.bas-reglage { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin: .35rem 0; }
+.bas-legende { font-weight: 700; min-width: 100%; }
+.bas-reglage button { padding: .25rem .6rem; }
+.bas-reglage input[type="range"] { flex: 1 1 12rem; max-width: 22rem; accent-color: var(--md-accent-fg-color); height: 1.8rem; }
 .bas-autre input {
   font: inherit;
   width: 5.5rem;
-  padding: .15rem .3rem;
+  padding: .2rem .3rem;
   border: 1.5px solid var(--md-default-fg-color--lighter);
   border-radius: .4rem;
   background: var(--md-default-bg-color);
@@ -299,7 +434,65 @@
 .md-typeset .bas-message { min-height: 1.4em; margin: .5rem 0 0; font-size: .7rem; word-break: break-all; }
 .md-typeset .bas-message:empty { display: none; }
 
-/* Plein écran (marche aussi sur iPhone, sans l'API Fullscreen) */
+/* ---------- Téléphone ---------- */
+@container bas (max-width: 639px) {
+  .bas-txt { display: none; }
+  .bas-play { flex: 1 1 auto; min-height: 2.6rem; }
+  .bas-outils-base { order: 2; flex: 1 1 100%; }
+  .bas-outils-base button { flex: 1 1 0; }
+  .bas-ouvrir-palette { max-width: none; }
+  .bas-avec-choix .bas-haut { right: .4rem; }
+  .bas-avec-choix .bas-temps { display: none; }
+  .bas-gag img { width: 4.5rem; flex-basis: 4.5rem; }
+  .bas-gag.bas-gag-scene img { width: 6.5rem; flex-basis: 6.5rem; }
+  .bas-gag { right: .5rem; }
+  .bas-gag-bulle { margin-bottom: .4rem; }
+}
+@media (max-width: 600px) {
+  .bas { padding: .45rem; margin-left: -.4rem; margin-right: -.4rem; --bas-hauteur: 56vh; }
+}
+
+/* ---------- Tablette et plus : la boîte de composants à gauche ---------- */
+@container bas (min-width: 640px) {
+  .bas-plus { display: flex; }
+  .bas-btn-plus, .bas-ouvrir-palette, .bas-palette-tete { display: none !important; }
+  .bas-atelier {
+    display: grid;
+    grid-template-columns: 9.6rem minmax(0, 1fr);
+    gap: .5rem;
+    align-items: start;
+  }
+  .bas-palette {
+    display: block;
+    position: static;
+    max-height: var(--bas-hauteur);
+    min-height: 280px;
+    box-shadow: none;
+    padding: .35rem .45rem;
+    animation: none !important;
+  }
+  .bas-categorie:first-of-type { margin-top: 0; }
+  .bas-categorie-outils { grid-template-columns: 1fr 1fr; }
+  .bas-categorie-outils button { min-width: 0; }
+  .bas-panneau { grid-column: 1 / -1; margin-top: 0; }
+  .bas-legende { min-width: 7rem; }
+}
+
+/* ---------- Ordinateur : les réglages à droite ---------- */
+@container bas (min-width: 1000px) {
+  .bas-atelier { grid-template-columns: 9.6rem minmax(0, 1fr) 15rem; }
+  .bas-panneau {
+    grid-column: auto;
+    height: var(--bas-hauteur);
+    min-height: 280px;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+  .bas-legende { min-width: 100%; }
+  .bas-btn-reglages { display: none !important; }
+}
+
+/* ---------- Plein écran (marche aussi sur iPhone, sans l'API Fullscreen) ---------- */
 .bas.bas-plein {
   position: fixed;
   inset: 0;
@@ -309,20 +502,24 @@
   border: none;
   display: flex;
   flex-direction: column;
-  overflow: auto;
+  overflow: hidden;
   background: var(--md-default-bg-color);
+  padding: max(.4rem, env(safe-area-inset-top)) max(.4rem, env(safe-area-inset-right)) max(.4rem, env(safe-area-inset-bottom)) max(.4rem, env(safe-area-inset-left));
+  --bas-hauteur: 100%;
 }
-.bas.bas-plein .bas-zone { flex: 1 1 auto; min-height: 50vh; display: flex; }
-.bas.bas-plein .bas-svg { height: auto; flex: 1 1 auto; }
+.bas-plein .bas-atelier { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.bas-plein .bas-zone { flex: 1 1 auto; min-height: 0; display: flex; }
+.bas-plein .bas-svg { height: auto; flex: 1 1 auto; min-height: 0; }
+.bas-plein .bas-panneau { flex: 0 0 auto; max-height: 34vh; overflow-y: auto; }
+.bas-plein .bas-palette { max-height: calc(100% - 1rem); }
+.bas-plein .bas-message { display: none; }
+@container bas (min-width: 640px) {
+  .bas-plein .bas-atelier { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+  .bas-plein .bas-palette { max-height: none; height: 100%; min-height: 0; box-sizing: border-box; }
+  .bas-plein .bas-zone { height: 100%; }
+}
+@container bas (min-width: 1000px) {
+  .bas-plein .bas-atelier { grid-template-rows: minmax(0, 1fr); }
+  .bas-plein .bas-panneau { height: 100%; max-height: none; }
+}
 html.bas-sans-defilement { overflow: hidden; }
-
-@media (max-width: 600px) {
-  .bas { padding: .45rem; margin-left: -.4rem; margin-right: -.4rem; }
-  .bas-outils { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .2rem; -webkit-overflow-scrolling: touch; }
-  .bas-outils button { flex: 0 0 auto; width: 4rem; }
-  .bas .bas-svg { height: 58vh; }
-  .bas-gag img { width: 4.5rem; flex-basis: 4.5rem; }
-  .bas-gag.bas-gag-scene img { width: 7.5rem; flex-basis: 7.5rem; }
-  .bas-gag { right: .5rem; }
-  .bas-legende { min-width: 100%; }
-}
