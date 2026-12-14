@@ -95,3 +95,207 @@
 /* Les boutons d'entrée dessinés dans un schéma logique */
 .sim-bouton-entree { fill: #ecf0f1; stroke: #95a5a6; stroke-width: 2; }
 .sim-bouton-entree.niveau-1 { fill: #fdebd0; stroke: #f39c12; }
+
+/* ---------- Module 8 ---------- */
+
+/* Les bits cliquables (poids au-dessus, valeur dessous) */
+.sim-commandes .sim-bits button.sim-bit {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 2.8rem;
+  min-height: 2.8rem;
+  padding: .15rem .4rem;
+  line-height: 1.1;
+}
+.sim-bit small { font-size: .55rem; opacity: .8; }
+.sim-bit b { font-size: .9rem; }
+
+/* Les lampes du binaire */
+.sim-lampe-bit { fill: #ecf0f1; stroke: #95a5a6; stroke-width: 3; transition: fill .15s; }
+.sim-lampe-bit.allume { fill: #ffd54f; stroke: #f39c12; filter: drop-shadow(0 0 8px #ffd54f); }
+.sim-scene .sim-chiffre-bit { font-size: 30px; font-weight: 800; fill: #2c3e50; pointer-events: none; }
+.sim-scene .sim-poids { font-size: 16px; font-weight: 700; fill: #7f8c8d; }
+
+/* Les nœuds (là où un fil se divise) */
+.sim-noeud { fill: #95a5a6; }
+.sim-noeud.niveau-1 { fill: #f39c12; }
+.sim-cadre-bloc { fill: none; stroke: #bdc3c7; stroke-dasharray: 6 5; stroke-width: 2; }
+
+/* L'addition posée */
+.sim-scene .sim-chiffre { font-size: 28px; font-weight: 800; fill: #7f8c8d; font-family: var(--md-code-font-family, monospace); }
+.sim-scene .sim-chiffre.niveau-1 { fill: #e67e22; }
+.sim-scene .sim-chiffre.eteint { fill: transparent; }
+.sim-scene .sim-chiffre.deborde { fill: #c0392b; }
+.sim-scene .sim-retenue { font-size: 18px; font-weight: 800; fill: #c0392b; }
+.sim-trait-addition { stroke: #2c3e50; stroke-width: 3; }
+.sim-bloc-add { fill: #fffbea; stroke: #2c3e50; stroke-width: 2; }
+.sim-scene .sim-etiquette.alerte { fill: #c0392b; font-weight: 700; }
+
+/* L'afficheur 7 segments */
+.sim-7s-boitier { fill: #1e2330; }
+.sim-7s-seg { fill: #3a2626; transition: fill .15s; }
+.sim-7s-seg.allume { fill: #ff3b30; filter: drop-shadow(0 0 4px #ff3b30); }
+.sim-scene .sim-7s-lettre { font-size: 11px; fill: #95a5a6; pointer-events: none; }
+
+/* Une commande masquée l'est vraiment (les .sim-choix sont en flex) */
+.sim-commandes [hidden] { display: none !important; }
+
+/* ---------- Module 9 ---------- */
+
+/* Les boutons-poussoirs qu'on appuie un instant */
+.sim-commandes button.sim-poussoir { min-height: 2.6rem; font-weight: 700; }
+.sim-commandes button.sim-poussoir.appuye {
+  background: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: #fff;
+  transform: translateY(2px);
+}
+
+/* Les chronogrammes */
+.sim-trace-logique { fill: none; stroke: #e67e22; stroke-width: 3; stroke-linejoin: round; }
+.sim-scene .sim-chiffre-bit.petit { font-size: 22px; }
+
+/* ---------- Module 10 : le mini-processeur ---------- */
+
+.cpu {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: .8rem;
+  align-items: start;
+  width: 100%;
+}
+@media screen and (max-width: 44em) { .cpu { grid-template-columns: 1fr; } }
+.cpu-titre { font-weight: 800; font-size: .75rem; margin-bottom: .2rem; }
+.md-typeset .cpu-memoire table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: .62rem;
+  border-collapse: collapse;
+}
+.md-typeset .cpu-memoire th,
+.md-typeset .cpu-memoire td { padding: .1rem .35rem; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .cpu-memoire td.adr { text-align: right; color: var(--md-default-fg-color--light); }
+.md-typeset .cpu-memoire td.bin { font-family: var(--md-code-font-family, monospace); white-space: nowrap; }
+.md-typeset .cpu-memoire td.bin .op { color: #c0392b; font-weight: 700; }
+.md-typeset .cpu-memoire select { font-size: .62rem; padding: 0 .1rem; max-width: 4.6rem; }
+.md-typeset .cpu-memoire tr.pc td { background: rgba(243, 156, 18, .22); }
+.md-typeset .cpu-memoire tr.pc td.adr::before { content: "▶ "; color: #e67e22; }
+.md-typeset .cpu-memoire tr.lue td { background: rgba(52, 152, 219, .25); }
+.md-typeset .cpu-memoire tr.ecrite td { background: rgba(46, 204, 113, .3); }
+.cpu-coeur { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.md-typeset ol.cpu-phases {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: .3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: .62rem;
+}
+.md-typeset ol.cpu-phases li {
+  flex: 1;
+  margin: 0;
+  padding: .2rem .3rem;
+  border-radius: .4rem;
+  text-align: center;
+  background: var(--md-default-fg-color--lightest);
+}
+.md-typeset ol.cpu-phases li.actif { background: #f39c12; color: #1e2330; font-weight: 800; }
+.cpu-bloc {
+  display: flex;
+  flex-direction: column;
+  padding: .35rem .5rem;
+  border: 2px solid var(--md-default-fg-color--lightest);
+  border-radius: .5rem;
+  background: var(--md-default-bg-color);
+  font-size: .62rem;
+  transition: border-color .2s, box-shadow .2s;
+}
+.cpu-bloc b { font-family: var(--md-code-font-family, monospace); font-size: .85rem; }
+.cpu-bloc small { color: var(--md-default-fg-color--light); }
+.cpu-bloc.actif { border-color: #f39c12; box-shadow: 0 0 0 3px rgba(243, 156, 18, .3); }
+.cpu-bloc.sortie { grid-column: 1 / -1; align-items: center; }
+.cpu-bloc.sortie svg { width: 9rem; }
+.cpu-led::before { content: "●"; margin-right: .3em; color: #7f8c8d; }
+.cpu-led.allume::before { color: #ff3b30; text-shadow: 0 0 6px #ff3b30; }
+
+/* ---------- Module 11 : la Pico vue de l'intérieur ---------- */
+
+/* 11.1 La carte de la puce */
+.rp-puce { fill: #2d3436; }
+.rp-bloc rect { stroke: #fff; stroke-width: 1.5; transition: filter .15s, stroke .15s; }
+.sim-scene .rp-bloc text { font-size: 12px; font-weight: 700; fill: #1e2330; pointer-events: none; }
+.rp-coeur rect { fill: #f8c471; }
+.rp-memoire rect { fill: #85c1e9; }
+.rp-bus rect { fill: #d5dbdb; }
+.rp-temps rect { fill: #c39bd3; }
+.rp-broches rect { fill: #82e0aa; }
+.rp-bloc.vu rect { filter: saturate(.5); }
+.rp-bloc.choisi rect { stroke: #e67e22; stroke-width: 4; filter: none; }
+.rp-bloc .rp-coche { font-size: 11px; fill: #1e8449; }
+.sim-scene .rp-nom { font-size: 22px; font-weight: 800; fill: #ecf0f1; letter-spacing: 2px; }
+.sim-scene .rp-legende { font-size: 11px; fill: #bdc3c7; }
+
+/* 11.2 Les registres des broches */
+.sim-scene .gp-nom { font-size: 11px; font-weight: 800; fill: var(--md-default-fg-color); }
+.sim-scene .gp-adr { font-weight: 400; fill: var(--md-default-fg-color--light); }
+.gp-bit rect { fill: #ecf0f1; stroke: #95a5a6; stroke-width: 1; }
+.gp-bit text { font-size: 10px; font-family: var(--md-code-font-family, monospace); fill: #2c3e50; pointer-events: none; }
+.gp-bit.un rect { fill: #f39c12; stroke: #d35400; }
+.gp-bit.choisi rect { stroke: #c0392b; stroke-width: 2.5; }
+.gp-bit.inutile rect { fill: #d5d8dc; opacity: .5; }
+.sim-scene .gp-num { font-size: 9px; fill: var(--md-default-fg-color--light); }
+.gp-carte { fill: #1e8449; stroke: #145a32; stroke-width: 2; }
+.gp-usb { fill: #bdc3c7; stroke: #7f8c8d; stroke-width: 2; }
+.gp-rp { fill: #2d3436; }
+.sim-scene .gp-rp-nom { font-size: 9px; font-weight: 700; fill: #ecf0f1; }
+.gp-trou { fill: #f7dc6f; stroke: #b7950b; stroke-width: 1; }
+.gp-trou.choisi { fill: #f39c12; stroke: #c0392b; stroke-width: 2; }
+.sim-scene .gp-etiquette { font-size: 10px; font-weight: 700; fill: var(--md-default-fg-color); }
+.gp-carte ~ .gp-etiquette { paint-order: stroke; stroke: var(--md-default-bg-color); stroke-width: 3px; }
+.sim-scene .gp-etiquette.fort { font-size: 12px; fill: #c0392b; }
+.gp-resistance { fill: #e5c69e; stroke: #8d6e63; stroke-width: 1.5; }
+.gp-led { fill: #f5b7b1; stroke: #922b21; stroke-width: 2; transition: fill .1s; }
+.gp-led.allume { fill: #ff3b30; filter: drop-shadow(0 0 8px #ff3b30); }
+.gp-led.verte { stroke: #1d8348; }
+.gp-led.allume.verte { fill: #2ecc71; filter: drop-shadow(0 0 8px #2ecc71); }
+.gp-led.floue { fill: #a9dfbf; stroke: #1d8348; filter: drop-shadow(0 0 3px #2ecc71); }
+
+/* 11.3 Le Blink en assembleur */
+.cpu.asm > * { min-width: 0; }
+.md-typeset .cpu.asm td.code { font-family: var(--md-code-font-family, monospace); white-space: pre-wrap; word-break: break-word; }
+.md-typeset .cpu.asm td.code .etiq { color: #8e44ad; font-weight: 700; }
+.md-typeset .cpu.asm .cpu-bloc { min-width: 0; }
+.md-typeset .cpu.asm .cpu-bloc b { font-size: .68rem; overflow-wrap: anywhere; }
+.md-typeset p.asm-com { margin: .4rem 0 0; font-size: .62rem; }
+.cpu.asm .cpu-bloc.sortie svg { width: 4rem; }
+
+/* 11.4 Le grand zoom */
+.zoom-entete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem; width: 100%; font-size: .7rem; }
+.zoom-entete span { color: var(--md-default-fg-color--light); }
+.sim-scene .zoom-entete + svg { width: 100%; max-width: 30rem; }
+.zoom-cible { fill: none; stroke: #e67e22; stroke-width: 3; stroke-dasharray: 6 4; }
+.zoom-boitier { fill: #2d3436; }
+.zoom-patte { fill: #bdc3c7; }
+.zoom-silicium { fill: #5d6d7e; stroke: #34495e; stroke-width: 2; }
+.zoom-coeur { fill: #f8c471; }
+.zoom-sram { fill: #85c1e9; }
+.zoom-peri { fill: #82e0aa; }
+.sim-scene .zoom-texte { font-size: 14px; font-weight: 700; fill: #1e2330; }
+.sim-scene .zoom-texte.petit { font-size: 11px; font-weight: 600; fill: var(--md-default-fg-color); }
+.zoom-fleche { stroke: #e67e22; stroke-width: 3; fill: none; }
+.zoom-fil { stroke: var(--md-default-fg-color); stroke-width: 2.5; fill: none; }
+.zoom-mos { stroke: #2c3e50; stroke-width: 2; }
+.zoom-mos.p { fill: #f5b7b1; }
+.zoom-mos.n { fill: #aed6f1; }
+.zoom-substrat { fill: #d5dbdb; }
+.zoom-dope { fill: #aed6f1; }
+.zoom-oxyde { fill: #fdfefe; stroke: #95a5a6; }
+.zoom-grille { fill: #c0392b; }
+.zoom-canal { stroke: #f39c12; stroke-width: 4; stroke-dasharray: 5 4; fill: none; }
+.md-typeset ol.zoom-echelle { display: flex; flex-wrap: wrap; gap: .2rem; margin: .3rem 0 0; padding: 0; list-style: none; font-size: .58rem; }
+.md-typeset ol.zoom-echelle li { margin: 0; padding: .1rem .35rem; border-radius: .3rem; background: var(--md-default-fg-color--lightest); }
+.md-typeset ol.zoom-echelle li.vu { background: rgba(243, 156, 18, .25); }
+.md-typeset ol.zoom-echelle li.actif { background: #f39c12; color: #1e2330; font-weight: 800; }

@@ -118,8 +118,7 @@ comment elle « réfléchit » : des portes logiques jusqu'au processeur de la P
 
     Le binaire, l'additionneur et l'afficheur 7 segments.
 
-    *Bientôt*
-    { .a-venir }
+    [:octicons-arrow-right-24: C'est parti](module-8/index.md)
 
 -   :material-memory:{ .lg } **9 · La mémoire**
 
@@ -127,8 +126,7 @@ comment elle « réfléchit » : des portes logiques jusqu'au processeur de la P
 
     Bascules, horloge, registres et compteurs.
 
-    *Bientôt*
-    { .a-venir }
+    [:octicons-arrow-right-24: C'est parti](module-9/index.md)
 
 -   :material-cpu-64-bit:{ .lg } **10 · Un mini processeur**
 
@@ -136,8 +134,7 @@ comment elle « réfléchit » : des portes logiques jusqu'au processeur de la P
 
     Un processeur 4 bits qui exécute un programme sous tes yeux.
 
-    *Bientôt*
-    { .a-venir }
+    [:octicons-arrow-right-24: C'est parti](module-10/index.md)
 
 -   :material-raspberry-pi:{ .lg } **11 · La Pico vue de l'intérieur**
 
@@ -145,8 +142,7 @@ comment elle « réfléchit » : des portes logiques jusqu'au processeur de la P
 
     Le RP2040, sa mémoire et ses GPIO : la boucle est bouclée.
 
-    *Bientôt*
-    { .a-venir }
+    [:octicons-arrow-right-24: C'est parti](module-11/index.md)
 
 </div>
 

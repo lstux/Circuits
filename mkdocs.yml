@@ -150,5 +150,33 @@ nav:
       - "7.3 · Les portes en puce": module-7/puces.md
       - "7.4 · La famille des portes": module-7/famille.md
       - "Bilan du module 7": module-7/bilan.md
+  - "Module 8 · La logique combinatoire":
+      - module-8/index.md
+      - "8.1 · Compter en binaire": module-8/binaire.md
+      - "8.2 · Le demi-additionneur": module-8/demi-additionneur.md
+      - "8.3 · L'additionneur 4 bits": module-8/additionneur.md
+      - "8.4 · L'afficheur 7 segments": module-8/sept-segments.md
+      - "Bilan du module 8": module-8/bilan.md
+  - "Module 9 · La mémoire":
+      - module-9/index.md
+      - "9.1 · La bascule qui se souvient": module-9/bascule-rs.md
+      - "9.2 · L'horloge": module-9/horloge.md
+      - "9.3 · La bascule D et le registre": module-9/bascule-d.md
+      - "9.4 · Le compteur": module-9/compteur.md
+      - "Bilan du module 9": module-9/bilan.md
+  - "Module 10 · Un mini processeur":
+      - module-10/index.md
+      - "10.1 · Les pièces du processeur": module-10/pieces.md
+      - "10.2 · Le programme en mémoire": module-10/programme.md
+      - "10.3 · Les sauts et les boucles": module-10/boucles.md
+      - "10.4 · Programmer en binaire": module-10/programmer.md
+      - "Bilan du module 10": module-10/bilan.md
+  - "Module 11 · La Pico vue de l'intérieur":
+      - module-11/index.md
+      - "11.1 · La carte de la puce": module-11/puce.md
+      - "11.2 · Les registres des broches": module-11/registres.md
+      - "11.3 · Le Blink en langage machine": module-11/blink-machine.md
+      - "11.4 · Du Blink au transistor": module-11/zoom.md
+      - "Bilan du module 11": module-11/bilan.md
   - Glossaire: glossaire.md
   - Réglages: reglages.md
