@@ -119,7 +119,7 @@ l'afficheur de la fiche 8.4 :
 **Le renard** : 7, 8, 9, 0 ! Dès que le compteur arrive à 10, la porte ET le remet à zéro, si vite qu'on ne voit jamais le 10. Une seule porte, et mon compteur sait compter comme moi.
 { .v-kids }
 
-**Le renard** : 7, 8, 9, 0. Le 10 dure quelques nanosecondes, personne ne le voit. Une seule porte ET, et mon compteur compte en décimal. Andrea a dit « pas mal ». Je l'ai noté dans mon carnet, c'est rare.
+**Le renard** : 7, 8, 9, 0. Le 10 dure quelques nanosecondes, personne ne le voit. Une seule porte ET, et mon compteur compte en décimal. La hase a dit « pas mal ». Je l'ai noté dans mon carnet, c'est rare.
 { .v-friends }
 </div>
 
@@ -157,7 +157,7 @@ Badge « Gardiens de la mémoire »
 **Le renard** : on construit un **processeur** ? Le nôtre ? Je veux qu'il s'appelle Renard-1.
 { .v-kids }
 
-**Le renard** : on construit un **processeur** ? Je propose de l'appeler Gab-1. Andrea propose « le processeur qui parle trop ». On votera.
+**Le renard** : on construit un **processeur** ? Je propose de l'appeler Renard-1. La hase propose « le processeur qui parle trop ». On votera.
 { .v-friends }
 </div>
 

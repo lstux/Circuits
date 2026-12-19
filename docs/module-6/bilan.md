@@ -18,7 +18,7 @@ plus de la magie : c'est de l'électronique, et tu la comprends.
 **La hase** : on a fait tout le chemin, de la pile à la carte programmée. Je relis tout le parcours ?
 { .v-kids }
 
-**La hase** : on a fait tout le chemin, de la pile à la carte programmée. Je relis tout le parcours. Gab, tu as le droit de dire « on a réussi » une fois. Une seule.
+**La hase** : on a fait tout le chemin, de la pile à la carte programmée. Je relis tout le parcours. Renard, tu as le droit de dire « on a réussi » une fois. Une seule.
 { .v-friends }
 
 **La hase** : on a fait tout le chemin, de la pile à la carte programmée. Je relis tout le parcours ? Les enfants ont fait le résumé, il est meilleur que le mien.
@@ -53,7 +53,7 @@ Voici le circuit Blink, et ce que chaque module t'a appris à son sujet :
 **Le renard** : six modules, des dizaines de paris, et j'en ai perdu au moins la moitié. Mais chaque pari perdu m'a appris quelque chose !
 { .v-kids }
 
-**Le renard** : six modules, des dizaines de paris, j'en ai perdu au moins la moitié. Andrea dit les trois quarts. Mais chaque pari perdu m'a appris quelque chose !
+**Le renard** : six modules, des dizaines de paris, j'en ai perdu au moins la moitié. La hase dit les trois quarts. Mais chaque pari perdu m'a appris quelque chose !
 { .v-friends }
 
 **Le renard** : six modules, des dizaines de paris, et les enfants en ont gagné plus que moi. Mais chaque pari perdu m'a appris quelque chose !
@@ -202,7 +202,7 @@ transistor.
 **La hase** : de la pile et l'ampoule jusqu'au Blink : on a tout compris, ensemble.
 { .v-kids }
 
-**La hase** : de la pile et l'ampoule jusqu'au Blink : on a tout compris, ensemble. Même toi, Gab. Je suis presque fière.
+**La hase** : de la pile et l'ampoule jusqu'au Blink : on a tout compris, ensemble. Même toi, renard. Je suis presque fière.
 { .v-friends }
 
 **La hase** : de la pile et l'ampoule jusqu'au Blink : on a tout compris, ensemble. Et cette fois, je m'en souviendrai.

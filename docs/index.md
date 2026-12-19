@@ -17,13 +17,13 @@ quand tu n'as pas le matériel.
 { .v-kids }
 
 Une Arduino ou une Raspberry Pi Pico qui fait clignoter une LED, ça a l'air magique.
-Gab est sûr que c'est de la magie, Andrea est sûre que non. Pour les départager, on va
+Le renard est sûr que c'est de la magie, la hase est sûre que non. Pour les départager, on va
 voir ce qui se passe vraiment dans les fils, la résistance et la LED. Des expériences à
 faire de tes mains, et des simulateurs quand tu n'as pas le matériel.
 { .v-friends }
 
 Une Arduino ou une Raspberry Pi Pico qui fait clignoter une LED, ça a l'air magique.
-Gab a promis à ses neveux de leur expliquer comment ça marche, et Andrea prétend qu'elle
+Le renard a promis à ses neveux de leur expliquer comment ça marche, et la hase prétend qu'elle
 le sait déjà. On va vérifier ensemble ce qui se passe vraiment dans les fils, la
 résistance et la LED. Des expériences à faire de tes mains, et des simulateurs quand tu
 n'as pas le matériel.

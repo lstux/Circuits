@@ -4,9 +4,9 @@
  * Trois jeux, repris des cours Slovingo d'Eric :
  *   kids    : le renard et la hase enfants (Slovingo-sk-fr-kids). C'est le jeu par défaut,
  *             celui des images de docs/assets/mascottes/.
- *   friends : Gab et Andrea, ados (Slovingo-sk-fr-friends). Images dans mascottes/friends/,
+ *   friends : le renard et la hase ados (Slovingo-sk-fr-friends). Images dans mascottes/friends/,
  *             toutes les poses du duo kids (complet: true).
- *   sk-fr   : Gab et Andrea, adultes (Slovingo-sk-fr). Images dans mascottes/sk-fr/. Pas encore
+ *   sk-fr   : le renard et la hase adultes (Slovingo-sk-fr). Images dans mascottes/sk-fr/. Pas encore
  *             proposé dans le site (complet: false) tant que ses images ne sont pas toutes faites.
  *
  * Le choix est gardé dans le navigateur (localStorage, clé circuits.duo). Un petit script
@@ -17,7 +17,6 @@
  *   - remplace les images des mascottes par celles du jeu choisi. Si la pose n'existe pas
  *     encore dans ce jeu, on prend la pose la plus proche du même jeu (FAMILLE), pour ne
  *     jamais mélanger un renard enfant et un renard ado sur la même page ;
- *   - renomme « Le renard » et « La hase » en tête des bulles (Gab et Andrea) ;
  *   - dans une bulle qui a des répliques par jeu, n'affiche que celle du jeu choisi :
  *         **Le renard** : réplique des enfants
  *         { .v-kids }
@@ -30,7 +29,6 @@
  *
  * Exposé pour les autres scripts (bac à sable, gags…) : window.CircuitsDuo
  *   .jeu()            "kids" | "friends" | "sk-fr"
- *   .nom("renard")    "Le renard" ou "Gab" (idem "hase")
  *   .image("renard-oups")  URL de la meilleure image pour ce jeu
  *   .choisir("friends")    change de jeu (et met la page à jour)
  *   et l'évènement "circuits:duo" sur document quand le jeu change.
@@ -44,28 +42,22 @@
     kids: {
       titre: "Les petits",
       age: "dès 8 ans",
-      renard: "Le renard",
-      hase: "La hase",
       dossier: "",
       texte: "Le renard et la hase, deux copains qui débutent, curieux de tout.",
     },
     friends: {
       titre: "Les ados",
       age: "dès 12 ans",
-      renard: "Gab",
-      hase: "Andrea",
       dossier: "friends/",
       complet: true,
-      texte: "Gab, bavard et ironique, et Andrea, pragmatique, qui trouve que les renards parlent trop.",
+      texte: "Un renard bavard et ironique, et une hase pragmatique, qui trouve que les renards parlent trop.",
     },
     "sk-fr": {
       titre: "Les grands",
       age: "ados et adultes",
-      renard: "Gab",
-      hase: "Andrea",
       dossier: "sk-fr/",
       complet: false,
-      texte: "Gab, qui découvre en même temps que ses neveux, et Andrea, qui croit tout savoir.",
+      texte: "Un renard qui découvre en même temps que ses neveux, et une hase qui croit tout savoir.",
     },
   };
 
@@ -142,19 +134,6 @@
     if (img.getAttribute("src") !== src) img.setAttribute("src", src);
   }
 
-  function majNoms(racine) {
-    const j = JEUX[jeu];
-    racine.querySelectorAll(".bulle strong").forEach(function (b) {
-      if (!b.dataset.qui) {
-        const t = b.textContent.trim();
-        if (t === "Le renard") b.dataset.qui = "renard";
-        else if (t === "La hase") b.dataset.qui = "hase";
-        else return;
-      }
-      b.textContent = j[b.dataset.qui];
-    });
-  }
-
   /* Répliques par jeu : dans chaque parent, on montre celle du jeu, sinon celle de kids. */
   function majRepliques(racine) {
     const parents = new Set();
@@ -213,7 +192,6 @@
   function appliquer() {
     document.documentElement.dataset.duo = jeu;
     document.querySelectorAll('img[src*="assets/mascottes/"]').forEach(majImage);
-    majNoms(document);
     majRepliques(document);
     remplirChoix();
     document.documentElement.dataset.duoPret = "1";
@@ -229,7 +207,6 @@
 
   window.CircuitsDuo = {
     jeu: function () { return jeu; },
-    nom: function (qui) { return (JEUX[jeu] || JEUX.kids)[qui] || qui; },
     image: function (pose) { return baseMascottes() + poseJeu(pose, jeu) + ".webp"; },
     choisir: choisir,
     jeux: JEUX,
@@ -245,7 +222,7 @@
           const imgs = n.tagName === "IMG" ? [n] : n.querySelectorAll('img[src*="assets/mascottes/"]');
           imgs.forEach(function (img) { if (img.getAttribute("src")) majImage(img); });
           if (n.querySelector && n.querySelector(".bulle strong, .v-kids, .choix-duo")) {
-            majNoms(n); majRepliques(n); remplirChoix();
+            majRepliques(n); remplirChoix();
           }
         });
       });

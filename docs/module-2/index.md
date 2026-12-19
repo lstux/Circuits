@@ -11,7 +11,7 @@ sans l'abîmer.
 **Le renard** : la résistance, c'est le composant qu'on va retrouver **partout**, jusque sur l'Arduino et la Pico du module 6. Prends le temps de bien la connaître !
 { .v-kids }
 
-**Le renard** : la résistance, on va la croiser **partout**, jusque sur l'Arduino et la Pico du module 6. Andrea dit que je devrais l'écouter, la résistance. Elle dit pareil d'elle-même, d'ailleurs.
+**Le renard** : la résistance, on va la croiser **partout**, jusque sur l'Arduino et la Pico du module 6. La hase dit que je devrais l'écouter, la résistance. Elle dit pareil d'elle-même, d'ailleurs.
 { .v-friends }
 
 **Le renard** : la résistance, c'est le composant qu'on va retrouver **partout**, jusque sur l'Arduino et la Pico du module 6. Lola en a déjà trouvé trois dans la vieille radio de mamie. Prends le temps de bien la connaître !

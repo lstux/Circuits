@@ -18,7 +18,7 @@ microcontrôleur de piloter le monde réel.
 **La hase** : on relit nos notes sur le transistor avant le quiz ?
 { .v-kids }
 
-**La hase** : on relit nos notes sur le transistor avant le quiz. Gab a promis de ne pas commenter chaque ligne. On verra.
+**La hase** : on relit nos notes sur le transistor avant le quiz. Le renard a promis de ne pas commenter chaque ligne. On verra.
 { .v-friends }
 
 **La hase** : on relit nos notes sur le transistor avant le quiz ? Je les ai mises au propre pour les enfants.
@@ -43,7 +43,7 @@ microcontrôleur de piloter le monde réel.
 **Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Même mon doigt peut allumer une LED !
 { .v-kids }
 
-**Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Un peu comme une petite remarque d'Andrea qui me fait changer d'avis.
+**Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Un peu comme une petite remarque de la hase qui me fait changer d'avis.
 { .v-friends }
 
 **Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Même le doigt de Lola peut allumer une LED !
@@ -172,7 +172,7 @@ Badge « Chefs d'orchestre du transistor »
 **Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Et je parie qu'il y a des transistors dedans !
 { .v-kids }
 
-**Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Je parie qu'il y a des transistors dedans. Andrea, ne dis rien, laisse-moi gagner un pari.
+**Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Je parie qu'il y a des transistors dedans. La hase, ne dis rien, laisse-moi gagner un pari.
 { .v-friends }
 
 **Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Hugo parie qu'il y a des transistors dedans. Moi aussi, pour une fois on est d'accord.

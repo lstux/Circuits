@@ -131,7 +131,7 @@ Le principe ressemble au clignotant du module 4 :
 <div class="bulle renard" markdown>
 ![Le renard sur sa plaque d'essai](../assets/mascottes/renard-plaque.webp)
 
-**Le renard** : mon cœur de circuit bat ! Je l'ai appelé Tic. Andrea dit qu'il faudrait un Tac. Je lui ai dit que Tac, c'est quand la sortie est à 0.
+**Le renard** : mon cœur de circuit bat ! Je l'ai appelé Tic. La hase dit qu'il faudrait un Tac. Je lui ai dit que Tac, c'est quand la sortie est à 0.
 { .v-friends }
 
 **Le renard** : mon cœur de circuit bat ! Je lui ai donné un nom : Tic-Tac.

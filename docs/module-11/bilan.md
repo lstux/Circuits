@@ -17,7 +17,7 @@ carré noir n'a plus de secret pour toi.
 **La hase** : dernière page de mon carnet. Je relis ?
 { .v-kids }
 
-**La hase** : dernière page du carnet. Gab, tu as le droit de dire « je l'avais dit ». Une fois.
+**La hase** : dernière page du carnet. Renard, tu as le droit de dire « je l'avais dit ». Une fois.
 { .v-friends }
 </div>
 

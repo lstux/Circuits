@@ -55,7 +55,7 @@ ajoute Re. Chacun peut produire une retenue ; une porte **OU** les réunit.
 **Le renard** : 1 + 1 + 1 = 11 : on pose 1, on retient 1. Mon idée marchait ! Deux demi-additionneurs et un OU, ça fait un additionneur complet.
 { .v-kids }
 
-**Le renard** : 1 + 1 + 1 = 11 : on pose 1, on retient 1. Mon idée marchait. Andrea, je te laisse le noter dans ton carnet, je suis trop ému.
+**Le renard** : 1 + 1 + 1 = 11 : on pose 1, on retient 1. Mon idée marchait. La hase, je te laisse le noter dans ton carnet, je suis trop ému.
 { .v-friends }
 </div>
 

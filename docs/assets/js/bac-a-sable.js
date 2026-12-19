@@ -1249,15 +1249,6 @@
       setTimeout(() => g.remove(), 4200);
     }
 
-    /* Le duo choisi dans les Réglages (duo.js) : prénoms et images des ados ou des grands. */
-    function perso(t) {
-      const D = window.CircuitsDuo;
-      if (!D || D.jeu() === "kids") return t;
-      return t.replace(/\b[Ll]e renard\b/g, D.nom("renard"))
-              .replace(/\b[Ll]a hase\b/g, D.nom("hase"))
-              .replace(/\brenard\b/g, D.nom("renard"));
-    }
-
     function gagSuivant() {
       gagCourant = filesGags.shift() || null;
       if (!gagCourant) { gagBoite.hidden = true; return; }
@@ -1265,11 +1256,11 @@
       const img = gagBoite.querySelector("img");
       const scene = gag.img.startsWith("duo") || gag.img.startsWith("gag");
       img.src = window.CircuitsDuo ? window.CircuitsDuo.image(gag.img) : MASCOTTES + gag.img + ".webp";
-      img.alt = perso(gag.img.startsWith("hase") ? "La hase" : gag.img.startsWith("duo") ? "Le renard et la hase" : "Le renard");
+      img.alt = gag.img.startsWith("hase") ? "La hase" : gag.img.startsWith("duo") ? "Le renard et la hase" : "Le renard";
       gagBoite.classList.toggle("bas-gag-scene", scene);
       gagBoite.querySelector('[data-gag="reparer"]').hidden = !gagCourant.e;
-      gagBoite.querySelector(".bas-gag-titre").textContent = perso(gag.titre);
-      gagBoite.querySelector(".bas-gag-texte").textContent = perso(gag.texte);
+      gagBoite.querySelector(".bas-gag-titre").textContent = gag.titre;
+      gagBoite.querySelector(".bas-gag-texte").textContent = gag.texte;
       gagBoite.hidden = false;
     }
 
@@ -1946,7 +1937,7 @@
           elements.forEach(reparer);
           apresModif(false);
           afficherPanneau();
-          dire(perso("Tout est réparé. La hase a ressorti son tournevis !"));
+          dire("Tout est réparé. La hase a ressorti son tournevis !");
           if (casses) {
             filesGags.length = 0;
             filesGags.push({ e: null, gag: { img: "hase-tournevis", titre: "Tout est réparé !",

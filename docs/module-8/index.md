@@ -15,7 +15,7 @@ moment, sans aucune mémoire. La mémoire, ce sera pour le module 9.
 **Le renard** : compter, je sais faire : j'ai dix doigts ! Enfin, huit, plus deux qui ont un peu fondu dans le bac à sable. Mais ils comptent quand même.
 { .v-kids }
 
-**Le renard** : compter, je sais faire : j'ai dix doigts. Andrea dit qu'une puce n'en a que deux, 0 et 1. Pauvre puce. Ça doit être long d'arriver à cent.
+**Le renard** : compter, je sais faire : j'ai dix doigts. La hase dit qu'une puce n'en a que deux, 0 et 1. Pauvre puce. Ça doit être long d'arriver à cent.
 { .v-friends }
 </div>
 

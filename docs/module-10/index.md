@@ -16,7 +16,7 @@ pour plus tard. Mais tu peux aussi **jouer au processeur** avec des cartes en pa
 **Le renard** : notre processeur s'appelle **Renard-1**, c'est décidé. Il est petit, mais il est malin.
 { .v-kids }
 
-**Le renard** : notre processeur s'appelle **Gab-1**. On a voté. Andrea a perdu, à une voix près : la mienne.
+**Le renard** : notre processeur s'appelle **Renard-1**. On a voté. La hase a perdu, à une voix près : la mienne.
 { .v-friends }
 </div>
 
