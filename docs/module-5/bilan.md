@@ -46,7 +46,7 @@ microcontrôleur de piloter le monde réel.
 **Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Un peu comme une petite remarque de la hase qui me fait changer d'avis.
 { .v-friends }
 
-**Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Même le doigt de Lola peut allumer une LED !
+**Le renard** : moi je retiens qu'un tout petit courant peut en commander un gros. Même le doigt d'un enfant peut allumer une LED !
 { .v-sk-fr }
 </div>
 
@@ -175,7 +175,7 @@ Badge « Chefs d'orchestre du transistor »
 **Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Je parie qu'il y a des transistors dedans. La hase, ne dis rien, laisse-moi gagner un pari.
 { .v-friends }
 
-**Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Hugo parie qu'il y a des transistors dedans. Moi aussi, pour une fois on est d'accord.
+**Le renard** : au module 6, on rencontre enfin l'Arduino et la Pico. Les enfants parient qu'il y a des transistors dedans. Moi aussi, pour une fois on est d'accord.
 { .v-sk-fr }
 </div>
 

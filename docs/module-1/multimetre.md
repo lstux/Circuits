@@ -121,7 +121,7 @@
 **Le renard** : molette sur **A**, pointes sur la pile… *Clac !* Dans l'histoire, le fusible de mon multimètre a grillé. La hase a soupiré « les renards, ça ne lit jamais les encadrés rouges » et elle est allée en racheter un. Le simulateur, lui, affiche STOP. C'était exactement la position interdite !
 { .v-friends }
 
-**Le renard** : molette sur **A**, pointes sur la pile… *Clac !* Dans l'histoire, le fusible du multimètre a grillé, et Lola m'a montré l'encadré rouge du doigt, sans un mot. Le simulateur, lui, affiche STOP. C'était exactement la position interdite !
+**Le renard** : molette sur **A**, pointes sur la pile… *Clac !* Dans l'histoire, le fusible du multimètre a grillé, et les enfants m'ont montré l'encadré rouge du doigt, sans un mot. Le simulateur, lui, affiche STOP. C'était exactement la position interdite !
 { .v-sk-fr }
 </div>
 </div>

@@ -16,7 +16,7 @@ sans aucun programme !
 **Le renard** : à la fin de ce module, on aura une LED qui s'éteint **toute seule, doucement**, comme une veilleuse. Et un clignotant sans aucun programme. Sans programme ! Avoue, la hase, que c'est un peu magique.
 { .v-friends }
 
-**Le renard** : à la fin de ce module, on aura une LED qui s'éteint **toute seule, doucement**, comme la veilleuse de Lola. Et un clignotant sans aucun programme. J'ai déjà promis aux enfants que ça marcherait du premier coup…
+**Le renard** : à la fin de ce module, on aura une LED qui s'éteint **toute seule, doucement**, comme la veilleuse des enfants. Et un clignotant sans aucun programme. J'ai déjà promis aux enfants que ça marcherait du premier coup…
 { .v-sk-fr }
 </div>
 

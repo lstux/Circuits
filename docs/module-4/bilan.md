@@ -21,7 +21,7 @@ clignotants.
 **La hase** : on relit nos notes sur le condensateur avant le quiz. C'est court, renard, promis.
 { .v-friends }
 
-**La hase** : on relit nos notes sur le condensateur avant le quiz ? Hugo a fait des dessins dans les marges, ça compte aussi.
+**La hase** : on relit nos notes sur le condensateur avant le quiz ? Les enfants ont fait des dessins dans les marges, ça compte aussi.
 { .v-sk-fr }
 </div>
 
@@ -156,7 +156,7 @@ Badge « Gardiens du réservoir »
 **La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure. Plus que ce que le renard sait faire avec son téléphone.
 { .v-friends }
 
-**La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure. Utile pour la veilleuse de Lola !
+**La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure. Utile pour la veilleuse des enfants !
 { .v-sk-fr }
 </div>
 

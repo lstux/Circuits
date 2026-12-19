@@ -178,7 +178,7 @@ circuit, mesurer une tension et reconnaître un conducteur.
 **Le renard** : une LED ! Enfin un pas de plus vers l'Arduino. J'en parle depuis le début, je sais. On y va ?
 { .v-friends }
 
-**Le renard** : une LED ! Hugo et Lola en réclament depuis le premier jour. On y va ?
+**Le renard** : une LED ! Les enfants en réclament depuis le premier jour. On y va ?
 { .v-sk-fr }
 </div>
 

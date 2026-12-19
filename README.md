@@ -51,7 +51,7 @@ mkdocs build --strict # vérification avant de pousser
   **Le renard** : la réplique des ados (un renard bavard et ironique).
   { .v-friends }
 
-  **Le renard** : la réplique des grands (le renard, oncle de Hugo et Lola).
+  **Le renard** : la réplique des grands (le renard, l'oncle des enfants).
   { .v-sk-fr }
   ```
 

@@ -43,7 +43,7 @@ ce qu'il faut pour comprendre la LED qui clignote sur une Arduino.
 **Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Et que j'ai perdu au moins trois paris dans ce module. La hase les a comptés, évidemment.
 { .v-friends }
 
-**Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Lola a gagné tous ses paris, moi aucun. On ne lui dit pas, sinon elle va prendre la grosse tête.
+**Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Les enfants ont gagné tous leurs paris, moi aucun. On ne leur dit pas, sinon ils vont prendre la grosse tête.
 { .v-sk-fr }
 </div>
 

@@ -14,7 +14,7 @@ magiques : les **diodes**, qui ne laissent passer le courant que dans un sens, e
 **La hase** : une LED ne s'allume que dans un sens. Le renard trouve ça injuste. Moi, je voudrais surtout savoir pourquoi. Indice : c'est une **diode**.
 { .v-friends }
 
-**La hase** : une LED ne s'allume que dans un sens… Hugo l'a branchée à l'envers trois fois. Je savais pourquoi, évidemment. Bon, je ne m'en souviens plus très bien. Indice : c'est une **diode** !
+**La hase** : une LED ne s'allume que dans un sens… Les enfants l'ont branchée à l'envers trois fois. Je savais pourquoi, évidemment. Bon, je ne m'en souviens plus très bien. Indice : c'est une **diode** !
 { .v-sk-fr }
 </div>
 

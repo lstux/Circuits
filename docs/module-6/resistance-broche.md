@@ -75,7 +75,7 @@ découvrir qu'une broche ne peut donner **qu'un tout petit courant**.
 **Le renard** : *Crac !* Dans l'histoire, ma broche a rendu l'âme et ma LED aussi. Deux d'un coup, record battu. La hase a déjà sorti son carnet pour noter le score. Toi, en vrai, tu gardes toujours la résistance.
 { .v-friends }
 
-**Le renard** : *Crac !* Dans l'histoire, la broche a rendu l'âme et la LED aussi. Deux d'un coup ! Lola tient le compte de mes catastrophes sur le frigo. Toi, en vrai, tu gardes toujours la résistance.
+**Le renard** : *Crac !* Dans l'histoire, la broche a rendu l'âme et la LED aussi. Deux d'un coup ! Les enfants tiennent le compte de mes catastrophes sur le frigo. Toi, en vrai, tu gardes toujours la résistance.
 { .v-sk-fr }
 </div>
 

@@ -42,7 +42,7 @@ Bravo ! Tu sais maintenant freiner le courant, le calculer, et protéger une LED
 **Le renard** : et moi, je retiens qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… La hase dit que c'est vrai pour à peu près toutes mes intuitions.
 { .v-friends }
 
-**Le renard** : et moi, je retiens qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… Lola l'avait deviné avant moi. Je ne m'en remets pas !
+**Le renard** : et moi, je retiens qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… Les enfants l'avaient deviné avant moi. Je ne m'en remets pas !
 { .v-sk-fr }
 </div>
 
@@ -171,7 +171,7 @@ Badge « Dompteurs de courant »
 **Le renard** : au module 3, on regarde la LED de plus près. Je veux comprendre pourquoi ma verte s'allumait en retard. Elle me snobait, j'en suis sûr.
 { .v-friends }
 
-**Le renard** : au module 3, on regarde la LED de plus près. Hugo veut savoir pourquoi la verte s'allumait en retard. Moi aussi, mais je fais semblant de savoir.
+**Le renard** : au module 3, on regarde la LED de plus près. Les enfants veulent savoir pourquoi la verte s'allumait en retard. Moi aussi, mais je fais semblant de savoir.
 { .v-sk-fr }
 </div>
 
