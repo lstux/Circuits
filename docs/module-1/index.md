@@ -13,7 +13,7 @@ On en utilise tous les jours, mais on ne la voit jamais. Dans ce premier module,
 **La hase** : salut. Le renard et moi, on débute en électronique, comme toi. Lui est persuadé que ça va être facile. Moi, je parie qu'on va se tromper souvent. Tant mieux : c'est comme ça qu'on comprend.
 { .v-friends }
 
-**La hase** : bonjour ! Le renard a promis à Hugo et Lola de leur expliquer l'électricité. Il n'y connaît rien, moi un peu plus… enfin, je crois. On découvre tout ensemble, avec toi.
+**La hase** : bonjour ! Le renard a promis aux enfants de leur expliquer l'électricité. Il n'y connaît rien, moi un peu plus… enfin, je crois. On découvre tout ensemble, avec toi.
 { .v-sk-fr }
 </div>
 
