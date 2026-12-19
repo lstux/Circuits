@@ -16,7 +16,7 @@ Bravo ! Tu sais maintenant freiner le courant, le calculer, et protéger une LED
 **La hase** : on fait le point avant le quiz. Je relis mon carnet, dites-moi si j'oublie quelque chose.
 { .v-kids }
 
-**La hase** : on fait le point avant le quiz. Je relis mon carnet. Gab, tu peux te taire deux minutes ? Merci.
+**La hase** : on fait le point avant le quiz. Je relis mon carnet. Renard, tu peux te taire deux minutes ? Merci.
 { .v-friends }
 
 **La hase** : on fait le point avant le quiz. Je relis mon carnet, les enfants vérifient que je n'invente rien.
@@ -39,7 +39,7 @@ Bravo ! Tu sais maintenant freiner le courant, le calculer, et protéger une LED
 **Le renard** : et moi, je retiens surtout qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… je ne m'en remets pas !
 { .v-kids }
 
-**Le renard** : et moi, je retiens qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… Andrea dit que c'est vrai pour à peu près toutes mes intuitions.
+**Le renard** : et moi, je retiens qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… La hase dit que c'est vrai pour à peu près toutes mes intuitions.
 { .v-friends }
 
 **Le renard** : et moi, je retiens qu'il ne faut jamais faire confiance à mon intuition sans vérifier. Deux freins côte à côte qui freinent moins… Lola l'avait deviné avant moi. Je ne m'en remets pas !

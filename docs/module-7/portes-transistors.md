@@ -26,7 +26,7 @@ vraies briques des puces.
 **Le renard** : alors on remplace les deux boutons de la fiche 7.1 par deux transistors, et c'est fini ! Mais avant, la notice parle d'une porte bizarre, la porte **NON**, avec un seul transistor. Elle fait l'inverse de ce qu'on lui dit. Comme moi le matin.
 { .v-kids }
 
-**Le renard** : alors on remplace les deux boutons de la fiche 7.1 par deux transistors, et c'est plié. Mais d'abord, la notice parle d'une porte **NON**, qui fait l'inverse de ce qu'on lui demande. Andrea dit que c'est mon portrait craché.
+**Le renard** : alors on remplace les deux boutons de la fiche 7.1 par deux transistors, et c'est plié. Mais d'abord, la notice parle d'une porte **NON**, qui fait l'inverse de ce qu'on lui demande. La hase dit que c'est mon portrait craché.
 { .v-friends }
 </div>
 

@@ -18,7 +18,7 @@ fait un processeur.
 **La hase** : je relis mon carnet ?
 { .v-kids }
 
-**La hase** : je relis mon carnet. Gab, ton record de paris perdus est à jour aussi.
+**La hase** : je relis mon carnet. Renard, ton record de paris perdus est à jour aussi.
 { .v-friends }
 </div>
 
@@ -118,7 +118,7 @@ plaques reliées par leurs lignes + et −), puis :
 **Le renard** : 4 + 5 = 9, et c'est écrit en vrai chiffre ! J'ai fabriqué une calculatrice avec des portes. Bon, elle est grosse comme une boîte à chaussures et elle ne sait faire que des additions, mais c'est la mienne.
 { .v-kids }
 
-**Le renard** : 4 + 5 = 9, en vrai chiffre. J'ai fabriqué une calculatrice. Elle est grosse comme une boîte à chaussures, elle ne fait que des additions, et Andrea dit que son téléphone fait mieux. Son téléphone, elle ne l'a pas fabriqué.
+**Le renard** : 4 + 5 = 9, en vrai chiffre. J'ai fabriqué une calculatrice. Elle est grosse comme une boîte à chaussures, elle ne fait que des additions, et la hase dit que son téléphone fait mieux. Son téléphone, elle ne l'a pas fabriqué.
 { .v-friends }
 </div>
 

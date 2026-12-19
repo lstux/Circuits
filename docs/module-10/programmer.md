@@ -87,7 +87,7 @@ montrer **12**.
 **Le renard** : 12 ! J'ai écrit mon premier programme en langage machine. En vrai binaire, comme les pionniers de l'informatique !
 { .v-kids }
 
-**Le renard** : 12. Mon premier programme en langage machine. Andrea dit que les pionniers de l'informatique faisaient ça avec des cartes perforées. Moi, j'avais des menus déroulants. On ne va pas chipoter.
+**Le renard** : 12. Mon premier programme en langage machine. La hase dit que les pionniers de l'informatique faisaient ça avec des cartes perforées. Moi, j'avais des menus déroulants. On ne va pas chipoter.
 { .v-friends }
 </div>
 

@@ -13,7 +13,7 @@ quand il fait noir**, et un **clignotant à deux LED**, entièrement fait main, 
 aucun programme !
 { .v-kids }
 
-**La hase** : dans ce module, on fabrique une **veilleuse qui s'allume toute seule quand il fait noir**, et un **clignotant à deux LED**, sans aucun programme. Et non, Gab, ce n'est toujours pas de la magie.
+**La hase** : dans ce module, on fabrique une **veilleuse qui s'allume toute seule quand il fait noir**, et un **clignotant à deux LED**, sans aucun programme. Et non, renard, ce n'est toujours pas de la magie.
 { .v-friends }
 
 **La hase** : dans ce module, on fabrique une **veilleuse qui s'allume toute seule quand il fait noir**, et un **clignotant à deux LED**, sans aucun programme. J'en avais une comme ça quand j'étais petite. Enfin, je crois que c'était la même.

@@ -118,7 +118,7 @@ Pas besoin de puces : avec 3 ou 4 joueurs, on peut **être** le processeur.
 **Le renard** : j'étais le compteur de programme. J'ai oublié d'ajouter 1, et on a lu `LDA 14` dix fois de suite. Le meneur a tapé dans ses mains jusqu'à en avoir mal. Un vrai bug !
 { .v-kids }
 
-**Le renard** : j'étais le compteur de programme. J'ai oublié d'ajouter 1, et on a relu `LDA 14` dix fois. Andrea, qui faisait l'horloge, a tapé dans ses mains jusqu'à ce que je comprenne. Un vrai bug, et c'était moi.
+**Le renard** : j'étais le compteur de programme. J'ai oublié d'ajouter 1, et on a relu `LDA 14` dix fois. La hase, qui faisait l'horloge, a tapé dans ses mains jusqu'à ce que je comprenne. Un vrai bug, et c'était moi.
 { .v-friends }
 </div>
 

@@ -13,10 +13,10 @@ vérifier que vous avez tout retenu, puis fabriquer une vraie lampe de poche.
 **La hase** : avant le quiz, on fait le point. Je relis mes notes à voix haute, vous me dites si j'oublie quelque chose ?
 { .v-kids }
 
-**La hase** : avant le quiz, on fait le point. Je relis mes notes, Gab m'interrompt toutes les dix secondes, comme d'habitude. Toi, dis-moi si j'oublie quelque chose.
+**La hase** : avant le quiz, on fait le point. Je relis mes notes, le renard m'interrompt toutes les dix secondes, comme d'habitude. Toi, dis-moi si j'oublie quelque chose.
 { .v-friends }
 
-**La hase** : avant le quiz, on fait le point. Je relis mes notes, les enfants me disent si j'oublie quelque chose. Gab aussi, s'il suit.
+**La hase** : avant le quiz, on fait le point. Je relis mes notes, les enfants me disent si j'oublie quelque chose. Le renard aussi, s'il suit.
 { .v-sk-fr }
 </div>
 

@@ -39,18 +39,19 @@ mkdocs build --strict # vérification avant de pousser
   ```
 
 - Le lecteur choisit son duo (kids, friends ou sk-fr, repris des cours Slovingo) à
-  l'accueil ou dans `docs/reglages.md` : `docs/assets/js/duo.js` change alors les images,
-  renomme « Le renard » / « La hase » en Gab / Andrea, et peut afficher une réplique par
-  jeu. Sans réplique pour le jeu choisi, c'est celle de kids qui s'affiche :
+  l'accueil ou dans `docs/reglages.md` : `docs/assets/js/duo.js` change alors les images
+  et peut afficher une réplique par jeu. Les personnages n'ont pas de prénom : ce sont
+  toujours « le renard » et « la hase ». Sans réplique pour le jeu choisi, c'est celle de
+  kids qui s'affiche :
 
   ```markdown
   **Le renard** : la réplique des petits.
   { .v-kids }
 
-  **Le renard** : la réplique des ados (Gab, bavard et ironique).
+  **Le renard** : la réplique des ados (un renard bavard et ironique).
   { .v-friends }
 
-  **Le renard** : la réplique des grands (Gab, l'oncle de Hugo et Lola).
+  **Le renard** : la réplique des grands (le renard, oncle de Hugo et Lola).
   { .v-sk-fr }
   ```
 

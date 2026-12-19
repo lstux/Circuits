@@ -115,7 +115,7 @@ mystère**. Cette fiche se fait entièrement dans les simulateurs.
 **Le renard** : un jeu ! Une porte est cachée dans une boîte violette. On a le droit de changer A et B, et de regarder la sortie. Puis il faut deviner laquelle c'est. Je suis très fort aux devinettes !
 { .v-kids }
 
-**Le renard** : un jeu ! Une porte cachée dans une boîte, on change A et B, on regarde la sortie, et on devine. Je suis très fort aux devinettes. Andrea a ri. Je ne vois pas pourquoi.
+**Le renard** : un jeu ! Une porte cachée dans une boîte, on change A et B, on regarde la sortie, et on devine. Je suis très fort aux devinettes. La hase a ri. Je ne vois pas pourquoi.
 { .v-friends }
 </div>
 

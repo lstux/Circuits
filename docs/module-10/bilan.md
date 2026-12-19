@@ -18,7 +18,7 @@ dit, à chaque instruction, quoi faire. Plus rien n'est magique.
 **La hase** : je relis mon carnet ?
 { .v-kids }
 
-**La hase** : je relis mon carnet. Gab, ton processeur s'appelle toujours Gab-1. Je n'ai pas fait de recours. Pour l'instant.
+**La hase** : je relis mon carnet. Renard, ton processeur s'appelle toujours Renard-1. Je n'ai pas fait de recours. Pour l'instant.
 { .v-friends }
 </div>
 

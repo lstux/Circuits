@@ -55,7 +55,7 @@ pour le temps, vert pour les broches).
 **Le renard** : il y en a **deux** ! Deux cœurs, deux processeurs. Le « 2 » de RP2040, c'est ça. Renard-1 a deux grands frères.
 { .v-kids }
 
-**Le renard** : deux cœurs. Gab-1 n'est pas tout seul, il a deux grands frères. Qui ont 32 bits. Et 16 registres. Bon, d'accord, Gab-1 est le petit dernier.
+**Le renard** : deux cœurs. Renard-1 n'est pas tout seul, il a deux grands frères. Qui ont 32 bits. Et 16 registres. Bon, d'accord, Renard-1 est le petit dernier.
 { .v-friends }
 </div>
 

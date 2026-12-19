@@ -17,7 +17,7 @@ ce qu'il faut pour comprendre la LED qui clignote sur une Arduino.
 **La hase** : on relit nos notes du module 3 avant le quiz ?
 { .v-kids }
 
-**La hase** : on relit nos notes du module 3 avant le quiz. Oui, Gab, toutes les notes.
+**La hase** : on relit nos notes du module 3 avant le quiz. Oui, renard, toutes les notes.
 { .v-friends }
 
 **La hase** : on relit nos notes du module 3 avant le quiz ? Les miennes sont les plus complètes, évidemment.
@@ -40,7 +40,7 @@ ce qu'il faut pour comprendre la LED qui clignote sur une Arduino.
 **Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Et que j'ai perdu au moins trois paris dans ce module !
 { .v-kids }
 
-**Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Et que j'ai perdu au moins trois paris dans ce module. Andrea les a comptés, évidemment.
+**Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Et que j'ai perdu au moins trois paris dans ce module. La hase les a comptés, évidemment.
 { .v-friends }
 
 **Le renard** : moi, je retiens que la lumière ne se mélange pas comme la peinture. Lola a gagné tous ses paris, moi aucun. On ne lui dit pas, sinon elle va prendre la grosse tête.

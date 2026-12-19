@@ -18,7 +18,7 @@ clignotants.
 **La hase** : on relit nos notes sur le condensateur avant le quiz ?
 { .v-kids }
 
-**La hase** : on relit nos notes sur le condensateur avant le quiz. C'est court, Gab, promis.
+**La hase** : on relit nos notes sur le condensateur avant le quiz. C'est court, renard, promis.
 { .v-friends }
 
 **La hase** : on relit nos notes sur le condensateur avant le quiz ? Hugo a fait des dessins dans les marges, ça compte aussi.
@@ -42,7 +42,7 @@ clignotants.
 **Le renard** : moi je retiens qu'il ne faut pas parier contre les courbes. Elles ont toujours raison !
 { .v-kids }
 
-**Le renard** : moi je retiens qu'il ne faut pas parier contre les courbes. Elles ont toujours raison. Comme Andrea, mais en plus poli.
+**Le renard** : moi je retiens qu'il ne faut pas parier contre les courbes. Elles ont toujours raison. Comme la hase, mais en plus poli.
 { .v-friends }
 
 **Le renard** : moi je retiens qu'il ne faut pas parier contre les courbes. Elles ont toujours raison, comme les enfants quand ils me corrigent.
@@ -153,7 +153,7 @@ Badge « Gardiens du réservoir »
 **La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure.
 { .v-kids }
 
-**La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure. Plus que ce que Gab sait faire avec son téléphone.
+**La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure. Plus que ce que le renard sait faire avec son téléphone.
 { .v-friends }
 
 **La hase** : on sait garder l'électricité, la vider doucement, et prévoir combien de temps ça dure. Utile pour la veilleuse de Lola !
@@ -169,7 +169,7 @@ Badge « Gardiens du réservoir »
 **Le renard** : au module 5, un interrupteur qu'on commande avec l'électricité. Un interrupteur qui obéit, enfin quelqu'un qui m'écoute.
 { .v-friends }
 
-**Le renard** : au module 5, un interrupteur qu'on commande avec l'électricité. Andrea dit qu'elle connaît. Je vérifierai.
+**Le renard** : au module 5, un interrupteur qu'on commande avec l'électricité. La hase dit qu'elle connaît. Je vérifierai.
 { .v-sk-fr }
 </div>
 

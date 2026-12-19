@@ -18,7 +18,7 @@ qu'on va faire dans les modules suivants.
 **La hase** : je relis mon carnet ?
 { .v-kids }
 
-**La hase** : je relis mon carnet. Gab, tu peux arrêter de compter tes paris gagnés, il n'y en a qu'un.
+**La hase** : je relis mon carnet. Renard, tu peux arrêter de compter tes paris gagnés, il n'y en a qu'un.
 { .v-friends }
 </div>
 
@@ -165,7 +165,7 @@ Badge « Gardiens des portes »
 **La hase** : avec des portes, on sait déjà prendre des décisions. La prochaine étape : leur apprendre à **compter**.
 { .v-kids }
 
-**La hase** : avec des portes, on sait déjà prendre des décisions. Prochaine étape : leur apprendre à **compter**. Gab, ça va t'aider pour tes paris.
+**La hase** : avec des portes, on sait déjà prendre des décisions. Prochaine étape : leur apprendre à **compter**. Renard, ça va t'aider pour tes paris.
 { .v-friends }
 </div>
 

@@ -16,7 +16,7 @@ C'est la logique **séquentielle** : la sortie dépend aussi de ce qui s'est pas
 **Le renard** : une puce qui se souvient… Mais de quoi est faite une mémoire ? D'un tout petit carnet ? D'un condensateur, comme au module 4 ?
 { .v-kids }
 
-**Le renard** : une puce qui se souvient. Moi, je ne me souviens même pas où j'ai posé mon tournevis. Andrea dit qu'il est derrière mon oreille. … Ah oui.
+**Le renard** : une puce qui se souvient. Moi, je ne me souviens même pas où j'ai posé mon tournevis. La hase dit qu'il est derrière mon oreille. … Ah oui.
 { .v-friends }
 </div>
 

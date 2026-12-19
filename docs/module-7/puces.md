@@ -20,7 +20,7 @@ le piège numéro un des puces logiques : l'entrée « en l'air ».
 **Le renard** : voilà la bête : un petit rectangle noir avec **14 pattes**, 7 de chaque côté. Il est écrit 74HC08 dessus. On dirait un mille-pattes qui fait la sieste.
 { .v-kids }
 
-**Le renard** : voilà la bête : un rectangle noir à **14 pattes**, 7 de chaque côté, marqué 74HC08. On dirait un mille-pattes en grève. Andrea dit que ça s'appelle un boîtier DIP. Je préfère mille-pattes.
+**Le renard** : voilà la bête : un rectangle noir à **14 pattes**, 7 de chaque côté, marqué 74HC08. On dirait un mille-pattes en grève. La hase dit que ça s'appelle un boîtier DIP. Je préfère mille-pattes.
 { .v-friends }
 </div>
 
@@ -153,7 +153,7 @@ Puce vue **de dessus**, encoche à gauche :
 **Le renard** : la LED clignote toute seule, n'importe comment ! Et en vrai, quand j'approche la main de la plaque, elle change d'avis. J'ai fabriqué une LED hantée !
 { .v-kids }
 
-**Le renard** : la LED clignote n'importe comment. Et quand j'approche la main, elle change d'avis. J'ai fabriqué une LED hantée. Andrea : « Oui, c'est absurde. Mais maintenant, qu'est-ce qu'on fait ? » On remet la résistance, évidemment.
+**Le renard** : la LED clignote n'importe comment. Et quand j'approche la main, elle change d'avis. J'ai fabriqué une LED hantée. La hase : « Oui, c'est absurde. Mais maintenant, qu'est-ce qu'on fait ? » On remet la résistance, évidemment.
 { .v-friends }
 </div>
 

@@ -15,7 +15,7 @@ un ordinateur entier. C'est ce qu'on va faire, module après module, jusqu'à la
 **Le renard** : alors c'est reparti ? Cette fois, je veux savoir ce qu'il y a **dans** la puce noire de la Pico. Il paraît qu'elle a des millions de transistors. Je vais tous les compter !
 { .v-kids }
 
-**Le renard** : alors c'est reparti ? Cette fois, je veux savoir ce qu'il y a **dans** la puce de la Pico. Des millions de transistors, paraît-il. Andrea dit que je ne finirai jamais de les compter. Elle a sûrement raison, mais j'aime bien les défis perdus d'avance.
+**Le renard** : alors c'est reparti ? Cette fois, je veux savoir ce qu'il y a **dans** la puce de la Pico. Des millions de transistors, paraît-il. La hase dit que je ne finirai jamais de les compter. Elle a sûrement raison, mais j'aime bien les défis perdus d'avance.
 { .v-friends }
 </div>
 
