@@ -46,6 +46,7 @@ theme:
     - search.highlight
 
 hooks:
+  - hooks/parcours.py
   - hooks/pwa.py
 
 plugins:
@@ -86,6 +87,7 @@ extra_javascript:
   - assets/js/simulateurs.js
   - assets/js/logique.js
   - assets/js/parcours.js
+  - assets/js/accueil.js
   - assets/js/bac-a-sable.js
   - assets/js/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
