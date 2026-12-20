@@ -10,6 +10,9 @@
  *       localStorage (circuits.calme) et posée sur <html data-calme="1"> (voir main.html).
  *       Le CSS coupe alors les animations et les transitions, comme le fait déjà
  *       prefers-reduced-motion quand l'appareil le demande.
+ *   <div class="reglage-progression"></div>  le bouton qui efface la progression (fiches,
+ *       badges, dernière fiche ouverte), en deux temps pour éviter un clic malheureux.
+ *       Le niveau choisi (Je découvre…) est gardé. Voir CircuitsProgression dans parcours.js.
  */
 (function () {
   "use strict";
@@ -83,9 +86,35 @@
     });
   }
 
+  function remplirProgression() {
+    document.querySelectorAll(".reglage-progression").forEach(function (boite) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "reglage-bouton";
+      const msg = document.createElement("span");
+      msg.className = "reglage-message";
+      msg.setAttribute("aria-live", "polite");
+      let sur = false;
+      function etat() {
+        b.textContent = sur ? "Oui, tout effacer" : "🧹 Effacer ma progression";
+        b.classList.toggle("danger", sur);
+      }
+      b.addEventListener("click", function () {
+        if (!sur) { sur = true; msg.textContent = "Sûr ? Les fiches réussies et les badges seront perdus."; etat(); return; }
+        if (window.CircuitsProgression) window.CircuitsProgression.effacer();
+        sur = false;
+        msg.textContent = "C'est fait : on repart de zéro.";
+        etat();
+      });
+      etat();
+      boite.append(b, msg);
+    });
+  }
+
   function init() {
     remplirTheme();
     remplirCalme();
+    remplirProgression();
     /* Le bouton du bandeau change aussi le thème : on suit. */
     document.querySelectorAll('input[name="__palette"]').forEach(function (i) {
       i.addEventListener("change", function () { setTimeout(majTheme, 0); });

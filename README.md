@@ -162,3 +162,12 @@ jusqu'en mai 2027. Son successeur, [Zensical](https://zensical.org), relit le m�
 
 - Mascottes : le renard et la hase, repris des dépôts Slovingo et HomePlanner.
 - Contenu sous licence CC BY-SA 4.0.
+
+## Progression et page d'accueil
+
+- La progression (fiches commencées et réussies, badges, dernière fiche ouverte) est
+  gardée dans le navigateur par `docs/assets/js/parcours.js` (clé `circuits.progression.v1`).
+- La page d'accueil la lit avec `docs/assets/js/accueil.js` : bouton « Reprendre », bulle
+  du duo, chiffres, carte du parcours et badges.
+- La liste des modules et des fiches (`assets/parcours.json`) est écrite au build par
+  `hooks/parcours.py` à partir de la navigation de `mkdocs.yml` : rien à tenir à jour.

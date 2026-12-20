@@ -29,21 +29,18 @@ résistance et la LED. Des expériences à faire de tes mains, et des simulateur
 n'as pas le matériel.
 { .v-sk-fr }
 
-[Commencer le module 1](module-1/index.md){ .md-button .md-button--primary }
+[Commencer le module 1](module-1/index.md){ .md-button .md-button--primary .accueil-commencer }
 [Voir le parcours](plan.md){ .md-button }
-[Le bac à sable](bac-a-sable.md){ .md-button }
+[Le bac à sable](bac-a-sable.md){ .md-button .accueil-bac }
 </div>
 ![Le renard et la hase construisent un circuit ensemble](assets/mascottes/duo-atelier.webp)
 </div>
 
-## Avec qui tu apprends ?
-
-Choisis ton duo : les dessins, les prénoms et le ton des bulles changent, les expériences
-restent les mêmes. Tu pourras changer d'avis dans les [Réglages](reglages.md).
-
-<div class="choix-duo"></div>
+<div class="accueil-tableau"></div>
 
 ## Le parcours
+
+<div class="accueil-parcours" markdown>
 
 <div class="grid cards" markdown>
 
@@ -97,10 +94,9 @@ restent les mêmes. Tu pourras changer d'avis dans les [Réglages](reglages.md).
 
 </div>
 
-## La suite : du transistor au processeur
-
-Tu as fait clignoter ta LED ? Dans la deuxième partie, on ouvre la puce pour comprendre
-comment elle « réfléchit » : des portes logiques jusqu'au processeur de la Pico.
+**La suite : du transistor au processeur.** Tu as fait clignoter ta LED ? Dans la
+deuxième partie, on ouvre la puce pour comprendre comment elle « réfléchit » : des portes
+logiques jusqu'au processeur de la Pico.
 
 <div class="grid cards" markdown>
 
@@ -146,12 +142,28 @@ comment elle « réfléchit » : des portes logiques jusqu'au processeur de la P
 
 </div>
 
+</div>
+
+## Mes badges
+
+Un badge à gagner au bout de chaque module, en réussissant toutes ses fiches. Ta progression
+reste dans ce navigateur : rien n'est envoyé nulle part.
+
+<div class="accueil-badges"></div>
+
 <div class="duo-scene" markdown>
 ![Le renard et la hase, tout étonnés devant la LED qui clignote](assets/mascottes/duo-blink.webp)
 </div>
 
 **Voilà où on arrive au module 6** : une LED qui clignote, commandée par un programme.
 Et cette fois, on sait exactement ce qui se passe dans chaque fil.
+
+## Avec qui tu apprends ?
+
+Choisis ton duo : les dessins et le ton des bulles changent, les expériences
+restent les mêmes. Tu pourras changer d'avis dans les [Réglages](reglages.md).
+
+<div class="choix-duo"></div>
 
 ## Trois niveaux, pour tous les âges
 

@@ -284,6 +284,11 @@
     };
     const sauver = () => ecrire(prog);
 
+    /* La dernière fiche ouverte : c'est là que « Reprendre » ramène (page d'accueil). */
+    prog.derniere = { fiche: fiche, module: module, chemin: chemin(location.href), quand: new Date().toISOString() };
+    etatFiche().chemin = chemin(location.href);
+    sauver();
+
     racine.classList.add("parcours-actif");
     racine.style.scrollMarginTop = "4rem";
 
@@ -575,6 +580,16 @@
     }
     maj();
   }
+
+  /* Pour la page d'accueil (accueil.js) et les Réglages : lire ou effacer la progression. */
+  window.CircuitsProgression = {
+    lire: lire,
+    effacer: function () {
+      const p = lire();
+      ecrire({ fiches: {}, badges: {}, niveau: p.niveau, toutVoir: p.toutVoir });
+      marquerLiens();
+    },
+  };
 
   function demarrer() {
     document.querySelectorAll(".parcours[data-fiche]").forEach(demarrerParcours);
